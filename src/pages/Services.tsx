@@ -9,22 +9,35 @@ import { ServicesBuySide } from "@/components/services/ServicesBuySide";
 import { ServicesSellSide } from "@/components/services/ServicesSellSide";
 import { ServicesPerformance } from "@/components/services/ServicesPerformance";
 import { ServicesModeling } from "@/components/services/ServicesModeling";
+import { ServicesValuation } from "@/components/services/ServicesValuation";
 import { ServicesCTA } from "@/components/services/ServicesCTA";
+import { servicePagesCopy } from "@/translations/service-pages";
 
-/** Secções da página, pela ordem em que aparecem (id = âncora). */
+/**
+ * Secções da página, pela ordem em que aparecem (id = âncora; os ids antigos mantêm-se
+ * para os links /services#… existentes). Sem labelKey: nome vem de service-pages.ts.
+ */
 const SECTIONS = [
-  { id: "buy-side", labelKey: "servicespage.buyside" },
   { id: "sell-side", labelKey: "servicespage.sellside" },
-  { id: "performance", labelKey: "servicespage.performance" },
+  { id: "buy-side", labelKey: "servicespage.buyside" },
+  { id: "valuation" },
   { id: "modeling", labelKey: "servicespage.modeling" },
+  { id: "performance", labelKey: "servicespage.performance" },
 ];
 
 const Services = () => {
-  const [activeSection, setActiveSection] = useState("buy-side");
+  const [activeSection, setActiveSection] = useState(SECTIONS[0].id);
   const [mobileNavOpen, setMobileNavOpen] = useState(false);
-  const { t } = useLanguage();
+  const { t, language } = useLanguage();
 
-  const sections = useMemo(() => SECTIONS.map(({ id, labelKey }) => ({ id, label: t(labelKey) })), [t]);
+  const sections = useMemo(
+    () =>
+      SECTIONS.map(({ id, labelKey }) => ({
+        id,
+        label: labelKey ? t(labelKey) : servicePagesCopy[language].valuation.nav,
+      })),
+    [t, language],
+  );
 
   useEffect(() => {
     const handleScroll = () => {
@@ -79,10 +92,11 @@ const Services = () => {
           />
 
           <div className="flex-1 max-w-4xl">
-            <ServicesBuySide />
             <ServicesSellSide />
-            <ServicesPerformance />
+            <ServicesBuySide />
+            <ServicesValuation />
             <ServicesModeling />
+            <ServicesPerformance />
           </div>
         </div>
       </section>

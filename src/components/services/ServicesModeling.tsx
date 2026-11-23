@@ -1,13 +1,16 @@
 import { motion } from "framer-motion";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { AccentTitle } from "@/components/AccentTitle";
+import { buildPath } from "@/lib/routing";
+import { servicePagesCopy } from "@/translations/service-pages";
+import { ServicesMoreLink } from "./ServicesSteps";
 
 export const ServicesModeling = () => {
-  const { t } = useLanguage();
+  const { t, language } = useLanguage();
 
+  // A avaliação tem secção própria (#valuation); aqui ficam os restantes serviços.
   const items = [
     { title: t("servicespage.modeling.item1"), desc: t("servicespage.modeling.item1.desc") },
-    { title: t("servicespage.modeling.item2"), desc: t("servicespage.modeling.item2.desc") },
     { title: t("servicespage.modeling.item3"), desc: t("servicespage.modeling.item3.desc") },
     { title: t("servicespage.modeling.item4"), desc: t("servicespage.modeling.item4.desc") },
   ];
@@ -29,7 +32,7 @@ export const ServicesModeling = () => {
           {t("servicespage.modeling.desc")}
         </p>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
           {items.map((type, index) => (
             <motion.div
               key={type.title}
@@ -39,20 +42,16 @@ export const ServicesModeling = () => {
               transition={{ duration: 0.5, delay: index * 0.08 }}
               className="gradient-border p-7 group"
             >
-              <div className="flex items-start gap-4">
-                <span className="serif-accent text-2xl text-accent shrink-0">0{index + 1}</span>
-                <div>
-                  <h3 className="font-heading font-light text-lg text-primary mb-2 group-hover:text-accent transition-colors">
-                    {type.title}
-                  </h3>
-                  <p className="text-muted-foreground font-body font-light text-sm leading-relaxed">
-                    {type.desc}
-                  </p>
-                </div>
-              </div>
+              <span className="serif-accent text-2xl text-accent">0{index + 1}</span>
+              <h3 className="mt-3 font-heading font-light text-lg text-primary mb-2 group-hover:text-accent transition-colors">
+                {type.title}
+              </h3>
+              <p className="text-muted-foreground font-body font-light text-sm leading-relaxed">{type.desc}</p>
             </motion.div>
           ))}
         </div>
+
+        <ServicesMoreLink to={buildPath(language, "/corporate-finance")} label={servicePagesCopy[language].more.corporateFinance} />
       </motion.div>
     </section>
   );

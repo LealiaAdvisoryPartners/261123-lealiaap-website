@@ -140,7 +140,7 @@ const pt: SellSideCopy = {
     options: [
       { title: "Ainda estou a pensar", text: "Comece pelo princípio: o que pesar antes de decidir." },
       { title: "Quero perceber o processo", text: "Veja, etapa a etapa, como conduzimos uma venda." },
-      { title: "Quero saber quanto vale", text: "Peça a avaliação online, gratuita e sem compromisso." },
+      { title: "Quero saber quanto vale", text: "Peça o relatório preliminar online, gratuito e sem compromisso." },
     ],
   },
   journey: {
@@ -158,9 +158,9 @@ const pt: SellSideCopy = {
     title: "Talvez ainda não saiba se quer vender. É o sítio certo para começar.",
     body: [
       "Há quem venda para passar o testemunho, quem queira um sócio para crescer e quem só queira saber quanto vale o que construiu. Pode vender toda a empresa, só uma parte, ou trazer um investidor que entre no capital.",
-      "O primeiro passo é perceber o valor. A nossa avaliação online é gratuita e sem compromisso: recebe um relatório preliminar com um intervalo de valor indicativo em menos de 3 dias úteis.",
+      "O primeiro passo é perceber o valor. O relatório preliminar online é gratuito e sem compromisso: recebe um intervalo de valor indicativo em menos de 3 dias úteis.",
     ],
-    cta: "Pedir a avaliação gratuita",
+    cta: "Pedir o relatório preliminar gratuito",
   },
   steps: [
     {
@@ -354,7 +354,7 @@ const pt: SellSideCopy = {
       },
       {
         q: "Quanto vale realmente a minha empresa?",
-        a: "Depende sobretudo do EBITDA e da sua qualidade, do crescimento, do peso do fundador no negócio e do setor. Pode começar pela nossa avaliação online gratuita, que lhe dá um intervalo indicativo. O preço final sai sempre da negociação e da concorrência entre compradores.",
+        a: "Depende sobretudo do EBITDA e da sua qualidade, do crescimento, do peso do fundador no negócio e do setor. Pode começar pelo nosso relatório preliminar online, gratuito, que lhe dá um intervalo indicativo. O preço final sai sempre da negociação e da concorrência entre compradores.",
       },
       {
         q: "Vou perder meses afastado do meu negócio?",
@@ -385,7 +385,7 @@ const pt: SellSideCopy = {
   final: {
     title: "O primeiro passo não o compromete a nada.",
     body: "Comece por saber quanto vale a sua empresa, ou fale diretamente com um dos sócios.",
-    ctaValuation: "Pedir a avaliação gratuita",
+    ctaValuation: "Pedir o relatório preliminar gratuito",
     ctaPartner: "Marcar conversa com um sócio",
   },
 };
@@ -419,7 +419,7 @@ const en: SellSideCopy = {
     options: [
       { title: "I’m still thinking it over", text: "Start at the beginning: what to weigh up before deciding." },
       { title: "I want to understand the process", text: "See, step by step, how we run a sale." },
-      { title: "I want to know what it’s worth", text: "Request the free, no-commitment online valuation." },
+      { title: "I want to know what it’s worth", text: "Request the free, no-commitment online preliminary report." },
     ],
   },
   journey: {
@@ -437,9 +437,9 @@ const en: SellSideCopy = {
     title: "Maybe you don’t yet know whether you want to sell. This is the right place to start.",
     body: [
       "Some sell to hand over the reins, some want a partner to grow, and some simply want to know what the business they built is worth. You can sell the whole company, just part of it, or bring in an investor who takes a stake.",
-      "The first step is understanding value. Our online valuation is free and comes with no commitment: you receive a preliminary report with an indicative value range in under 3 business days.",
+      "The first step is understanding value. The online preliminary report is free and comes with no commitment: you receive an indicative value range in under 3 business days.",
     ],
-    cta: "Request the free valuation",
+    cta: "Request the free preliminary report",
   },
   steps: [
     {
@@ -633,7 +633,7 @@ const en: SellSideCopy = {
       },
       {
         q: "What is my company really worth?",
-        a: "It depends mainly on EBITDA and its quality, growth, how much the business relies on the founder, and the sector. You can start with our free online valuation, which gives you an indicative range. The final price always comes from the negotiation and the competition between buyers.",
+        a: "It depends mainly on EBITDA and its quality, growth, how much the business relies on the founder, and the sector. You can start with our free online preliminary report, which gives you an indicative range. The final price always comes from the negotiation and the competition between buyers.",
       },
       {
         q: "Will I spend months away from my business?",
@@ -664,7 +664,7 @@ const en: SellSideCopy = {
   final: {
     title: "The first step commits you to nothing.",
     body: "Start by finding out what your company is worth, or talk directly to one of the partners.",
-    ctaValuation: "Request the free valuation",
+    ctaValuation: "Request the free preliminary report",
     ctaPartner: "Book a call with a partner",
   },
 };
@@ -698,7 +698,7 @@ const es: SellSideCopy = {
     options: [
       { title: "Todavía lo estoy pensando", text: "Empiece por el principio: qué valorar antes de decidir." },
       { title: "Quiero entender el proceso", text: "Vea, etapa a etapa, cómo llevamos una venta." },
-      { title: "Quiero saber cuánto vale", text: "Solicite la valoración online, gratuita y sin compromiso." },
+      { title: "Quiero saber cuánto vale", text: "Solicite el informe preliminar online, gratuito y sin compromiso." },
     ],
   },
   journey: {
@@ -716,9 +716,9 @@ const es: SellSideCopy = {
     title: "Quizá aún no sepa si quiere vender. Es el lugar adecuado para empezar.",
     body: [
       "Hay quien vende para dar el relevo, quien busca un socio para crecer y quien solo quiere saber cuánto vale lo que ha construido. Puede vender toda la empresa, solo una parte, o dar entrada a un inversor en el capital.",
-      "El primer paso es entender el valor. Nuestra valoración online es gratuita y sin compromiso: recibe un informe preliminar con un rango de valor orientativo en menos de 3 días hábiles.",
+      "El primer paso es entender el valor. El informe preliminar online es gratuito y sin compromiso: recibe un rango de valor orientativo en menos de 3 días hábiles.",
     ],
-    cta: "Solicitar la valoración gratuita",
+    cta: "Solicitar el informe preliminar gratuito",
   },
   steps: [
     {
@@ -890,7 +890,7 @@ const es: SellSideCopy = {
     title: "Los socios acompañan el proceso de principio a fin.",
     body: "Antes de Lealia, nuestros socios lideraron más de 50 transacciones, con más de 300 M€ transaccionados, para empresas participadas por fondos de private equity y grupos familiares, desde la originación hasta el cierre.",
     mapLabel: "Países donde nuestros socios han liderado transacciones",
-    hq: "Lisboa · sede",
+    hq: "Lisboa · sede central",
     countries: { portugal: "Portugal", spain: "España", romania: "Rumanía", panama: "Panamá" },
     cta: "Conocer al equipo",
   },
@@ -912,7 +912,7 @@ const es: SellSideCopy = {
       },
       {
         q: "¿Cuánto vale realmente mi empresa?",
-        a: "Depende sobre todo del EBITDA y de su calidad, del crecimiento, del peso del fundador en el negocio y del sector. Puede empezar por nuestra valoración online gratuita, que le da un rango orientativo. El precio final sale siempre de la negociación y de la competencia entre compradores.",
+        a: "Depende sobre todo del EBITDA y de su calidad, del crecimiento, del peso del fundador en el negocio y del sector. Puede empezar por nuestro informe preliminar online, gratuito, que le da un rango orientativo. El precio final sale siempre de la negociación y de la competencia entre compradores.",
       },
       {
         q: "¿Pasaré meses alejado de mi negocio?",
@@ -943,7 +943,7 @@ const es: SellSideCopy = {
   final: {
     title: "El primer paso no le compromete a nada.",
     body: "Empiece por saber cuánto vale su empresa, o hable directamente con uno de los socios.",
-    ctaValuation: "Solicitar la valoración gratuita",
+    ctaValuation: "Solicitar el informe preliminar gratuito",
     ctaPartner: "Reservar una conversación con un socio",
   },
 };

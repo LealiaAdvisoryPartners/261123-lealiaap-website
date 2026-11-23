@@ -263,15 +263,18 @@ const SellSide = () => {
             </div>
             <div className="lg:col-span-6 lg:pt-14">
               <p className="text-lg text-muted-foreground font-body font-light leading-relaxed">{partners.body}</p>
-              <TrackRecordMap partners={partners} />
               <Link
                 to={teamPath}
-                className="group mt-10 inline-flex items-center gap-3 text-primary font-heading font-semibold text-base tracking-wide link-underline"
+                className="group mt-8 inline-flex items-center gap-3 text-primary font-heading font-semibold text-base tracking-wide link-underline"
               >
                 {partners.cta}
                 <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
               </Link>
             </div>
+          </motion.div>
+          {/* Mapa a toda a largura do contentor */}
+          <motion.div {...reveal} className="mt-12 md:mt-16">
+            <TrackRecordMap partners={partners} />
           </motion.div>
         </div>
       </section>

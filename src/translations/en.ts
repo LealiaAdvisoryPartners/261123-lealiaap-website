@@ -12,6 +12,15 @@ export const en = {
   "seo.sell-side.title": "Sell a Company in Portugal & Spain, Step by Step | Lealia",
   "seo.sell-side.description":
     "Thinking of selling your company? We run the whole sale process, from valuation to closing, with partners at every step and full confidentiality. 4 to 9 months.",
+  "seo.buy-side.title": "M&A Buy-side Advisory: Acquisitions in Iberia | Lealia",
+  "seo.buy-side.description":
+    "Support on acquisition strategy, target identification and analysis, deal structuring, NBO/LOI, due diligence and documentation. Expected timeline: 3 to 6 months.",
+  "seo.corporate-finance.title": "Corporate Finance: Business Plans & Feasibility Studies | Lealia",
+  "seo.corporate-finance.description":
+    "Integrated business plans with scenarios, feasibility studies with a go/no-go recommendation and ad hoc financial support, for your current business or new projects.",
+  "seo.performance.title": "Performance Improvement: Profitability & Cash | Lealia Advisory",
+  "seo.performance.description":
+    "Diagnosis, strategy, implementation and monitoring to improve profitability and cash generation, as a standalone project or as preparation for a sale.",
   "seo.team.title": "Our Team | Lealia Advisory Partners",
   "seo.team.description":
     "Meet the Managing Partners of Lealia Advisory Partners, experienced M&A professionals who have completed more than 50 transactions, worth over €300m, in Portugal, Spain and Europe.",
@@ -49,7 +58,7 @@ export const en = {
   "home.services.subheading": "Four disciplines. One conviction: the right counsel changes the outcome.",
   "home.hero.tagline": "Advisory on selling, buying and valuing companies in Portugal and Spain.",
   "home.hero.ctaSell": "Sell your company",
-  "home.hero.ctaValuation": "Free valuation",
+  "home.hero.ctaValuation": "Free preliminary report",
   "home.svc.sellside": "M&A Sell-side",
   "home.svc.sellside.tag": "Selling a company",
   "home.svc.sellside.desc": "We guide the sale of your company, from valuation to closing.",
@@ -57,8 +66,8 @@ export const en = {
   "home.svc.buyside.tag": "Acquisitions",
   "home.svc.buyside.desc": "From acquisition strategy to negotiation and closing.",
   "home.svc.valuation": "Valuation",
-  "home.svc.valuation.tag": "Free online valuation",
-  "home.svc.valuation.desc": "A free online valuation of your company, with a full report available.",
+  "home.svc.valuation.tag": "Valuation",
+  "home.svc.valuation.desc": "A free online preliminary report; full valuations and more complex work are quoted.",
   "home.svc.cf": "Corporate Finance",
   "home.svc.cf.tag": "Financial planning",
   "home.svc.cf.desc": "Business plans, feasibility studies and financial models.",
@@ -301,9 +310,6 @@ export const en = {
   "servicespage.modeling.item1": "Business Plan",
   "servicespage.modeling.item1.desc":
     "Comprehensive business plans including modeling, financial projections & scenarios, and clear outputs for internal or external use",
-  "servicespage.modeling.item2": "Valuation",
-  "servicespage.modeling.item2.desc":
-    "We provide independent valuations of companies & assets to support decision making.",
   "servicespage.modeling.item3": "Feasibility Studies",
   "servicespage.modeling.item3.desc":
     "Detailed analysis of project viability, market potential, and investment returns",

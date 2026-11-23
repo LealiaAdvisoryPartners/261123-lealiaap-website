@@ -67,9 +67,9 @@ const ServicesSection = () => {
   const services: Service[] = (
     [
       ["sellside", "/sell-side"],
-      ["buyside", "/services#buy-side"],
+      ["buyside", "/buy-side"],
       ["valuation", "/valuation"],
-      ["cf", "/services#modeling"],
+      ["cf", "/corporate-finance"],
     ] as const
   ).map(([key, path], i) => ({
     no: String(i + 1).padStart(2, "0"),

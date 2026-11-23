@@ -12,6 +12,15 @@ export const pt = {
   "seo.sell-side.title": "Vender Empresa em Portugal: Processo Passo a Passo | Lealia",
   "seo.sell-side.description":
     "Quer vender a sua empresa? Conduzimos todo o processo, da avaliação ao fecho, com os sócios em cada passo e total confidencialidade. Tipicamente 4 a 9 meses.",
+  "seo.buy-side.title": "Assessoria em Aquisições (M&A Buy-side) | Lealia Advisory",
+  "seo.buy-side.description":
+    "Apoio na estratégia de aquisições, identificação e análise de alvos, estruturação, NBO/LOI, due diligence e documentação. Duração prevista de 3 a 6 meses.",
+  "seo.corporate-finance.title": "Corporate Finance: Planos de Negócio e Estudos de Viabilidade | Lealia",
+  "seo.corporate-finance.description":
+    "Planos de negócio integrados com cenários, estudos de viabilidade com recomendação go/no-go e apoio financeiro ad hoc, para a empresa atual ou novos projetos.",
+  "seo.performance.title": "Melhoria de Performance: Rentabilidade e Caixa | Lealia Advisory",
+  "seo.performance.description":
+    "Diagnóstico, estratégia, implementação e monitorização para aumentar a rentabilidade e a geração de caixa, como projeto autónomo ou preparação para uma venda.",
   "seo.team.title": "Equipa | Lealia Advisory Partners",
   "seo.team.description":
     "Conheça os Managing Partners da Lealia Advisory Partners, profissionais com experiência em M&A, mais de 50 transações concluídas e mais de 300 M€ transacionados em Portugal, Espanha e Europa.",
@@ -48,7 +57,7 @@ export const pt = {
   "home.services.subheading": "Quatro modalidades. Uma convicção: o aconselhamento certo altera o resultado.",
   "home.hero.tagline": "Assessoria na venda, compra e avaliação de empresas em Portugal e Espanha.",
   "home.hero.ctaSell": "Vender a sua empresa",
-  "home.hero.ctaValuation": "Avaliação gratuita",
+  "home.hero.ctaValuation": "Relatório preliminar gratuito",
   "home.svc.sellside": "M&A Sell-side",
   "home.svc.sellside.tag": "Venda de empresas",
   "home.svc.sellside.desc": "Acompanhamos a venda da sua empresa, da avaliação ao fecho.",
@@ -57,7 +66,7 @@ export const pt = {
   "home.svc.buyside.desc": "Da estratégia de aquisição à negociação e ao fecho.",
   "home.svc.valuation": "Avaliação",
   "home.svc.valuation.tag": "Valuation",
-  "home.svc.valuation.desc": "Avaliação online gratuita da sua empresa, com relatório completo disponível.",
+  "home.svc.valuation.desc": "Relatório preliminar online gratuito; avaliações completas e trabalhos mais complexos sob orçamento.",
   "home.svc.cf": "Corporate Finance",
   "home.svc.cf.tag": "Planeamento financeiro",
   "home.svc.cf.desc": "Planos de negócio, estudos de viabilidade e modelos financeiros.",
@@ -302,9 +311,6 @@ export const pt = {
   "servicespage.modeling.item1": "Plano de Negócios",
   "servicespage.modeling.item1.desc":
     "Elaboração de planos de negócio completos, incluindo modelização financeira, projeções, análise de cenários e outputs detalhados.",
-  "servicespage.modeling.item2": "Avaliação",
-  "servicespage.modeling.item2.desc":
-    "Avaliações independentes de empresas e ativos, que suportam decisões estratégicas e transacionais.",
   "servicespage.modeling.item3": "Estudos de Viabilidade",
   "servicespage.modeling.item3.desc":
     "Análises detalhadas sobre a viabilidade de projetos, potencial de mercado e retorno do investimento.",

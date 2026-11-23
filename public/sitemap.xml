@@ -86,6 +86,69 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.lealiaap.com/en/sell-side/" />
   </url>
   <url>
+    <loc>https://www.lealiaap.com/en/buy-side/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.lealiaap.com/en/buy-side/" />
+    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://www.lealiaap.com/pt/buy-side/" />
+    <xhtml:link rel="alternate" hreflang="es-ES" href="https://www.lealiaap.com/es/buy-side/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.lealiaap.com/en/buy-side/" />
+  </url>
+  <url>
+    <loc>https://www.lealiaap.com/pt/buy-side/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.lealiaap.com/en/buy-side/" />
+    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://www.lealiaap.com/pt/buy-side/" />
+    <xhtml:link rel="alternate" hreflang="es-ES" href="https://www.lealiaap.com/es/buy-side/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.lealiaap.com/en/buy-side/" />
+  </url>
+  <url>
+    <loc>https://www.lealiaap.com/es/buy-side/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.lealiaap.com/en/buy-side/" />
+    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://www.lealiaap.com/pt/buy-side/" />
+    <xhtml:link rel="alternate" hreflang="es-ES" href="https://www.lealiaap.com/es/buy-side/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.lealiaap.com/en/buy-side/" />
+  </url>
+  <url>
+    <loc>https://www.lealiaap.com/en/corporate-finance/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.lealiaap.com/en/corporate-finance/" />
+    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://www.lealiaap.com/pt/corporate-finance/" />
+    <xhtml:link rel="alternate" hreflang="es-ES" href="https://www.lealiaap.com/es/corporate-finance/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.lealiaap.com/en/corporate-finance/" />
+  </url>
+  <url>
+    <loc>https://www.lealiaap.com/pt/corporate-finance/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.lealiaap.com/en/corporate-finance/" />
+    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://www.lealiaap.com/pt/corporate-finance/" />
+    <xhtml:link rel="alternate" hreflang="es-ES" href="https://www.lealiaap.com/es/corporate-finance/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.lealiaap.com/en/corporate-finance/" />
+  </url>
+  <url>
+    <loc>https://www.lealiaap.com/es/corporate-finance/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.lealiaap.com/en/corporate-finance/" />
+    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://www.lealiaap.com/pt/corporate-finance/" />
+    <xhtml:link rel="alternate" hreflang="es-ES" href="https://www.lealiaap.com/es/corporate-finance/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.lealiaap.com/en/corporate-finance/" />
+  </url>
+  <url>
+    <loc>https://www.lealiaap.com/en/performance/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.lealiaap.com/en/performance/" />
+    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://www.lealiaap.com/pt/performance/" />
+    <xhtml:link rel="alternate" hreflang="es-ES" href="https://www.lealiaap.com/es/performance/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.lealiaap.com/en/performance/" />
+  </url>
+  <url>
+    <loc>https://www.lealiaap.com/pt/performance/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.lealiaap.com/en/performance/" />
+    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://www.lealiaap.com/pt/performance/" />
+    <xhtml:link rel="alternate" hreflang="es-ES" href="https://www.lealiaap.com/es/performance/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.lealiaap.com/en/performance/" />
+  </url>
+  <url>
+    <loc>https://www.lealiaap.com/es/performance/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.lealiaap.com/en/performance/" />
+    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://www.lealiaap.com/pt/performance/" />
+    <xhtml:link rel="alternate" hreflang="es-ES" href="https://www.lealiaap.com/es/performance/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.lealiaap.com/en/performance/" />
+  </url>
+  <url>
     <loc>https://www.lealiaap.com/en/team/</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.lealiaap.com/en/team/" />
     <xhtml:link rel="alternate" hreflang="pt-PT" href="https://www.lealiaap.com/pt/team/" />

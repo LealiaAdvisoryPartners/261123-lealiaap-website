@@ -71,6 +71,15 @@ https://www.lealiaadvisorypartners.pt/* https://www.lealiaap.com/pt/:splat 301!
 /sell-side  /pt/sell-side/  302!  Country=PT,BR,CV,AO,MZ
 /sell-side  /es/sell-side/  302!  Country=ES,AR,CL,CO,PE,VE,MX,BO,PY,UY,EC,CR,GT,SV,HN,NI,PA,DO
 /sell-side  /en/sell-side/  302!
+/buy-side  /pt/buy-side/  302!  Country=PT,BR,CV,AO,MZ
+/buy-side  /es/buy-side/  302!  Country=ES,AR,CL,CO,PE,VE,MX,BO,PY,UY,EC,CR,GT,SV,HN,NI,PA,DO
+/buy-side  /en/buy-side/  302!
+/corporate-finance  /pt/corporate-finance/  302!  Country=PT,BR,CV,AO,MZ
+/corporate-finance  /es/corporate-finance/  302!  Country=ES,AR,CL,CO,PE,VE,MX,BO,PY,UY,EC,CR,GT,SV,HN,NI,PA,DO
+/corporate-finance  /en/corporate-finance/  302!
+/performance  /pt/performance/  302!  Country=PT,BR,CV,AO,MZ
+/performance  /es/performance/  302!  Country=ES,AR,CL,CO,PE,VE,MX,BO,PY,UY,EC,CR,GT,SV,HN,NI,PA,DO
+/performance  /en/performance/  302!
 /team  /pt/team/  302!  Country=PT,BR,CV,AO,MZ
 /team  /es/team/  302!  Country=ES,AR,CL,CO,PE,VE,MX,BO,PY,UY,EC,CR,GT,SV,HN,NI,PA,DO
 /team  /en/team/  302!

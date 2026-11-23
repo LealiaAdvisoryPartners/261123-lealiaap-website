@@ -1,9 +1,12 @@
 import { motion } from "framer-motion";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { AccentTitle } from "@/components/AccentTitle";
+import { buildPath } from "@/lib/routing";
+import { servicePagesCopy } from "@/translations/service-pages";
+import { ServicesMoreLink } from "./ServicesSteps";
 
 export const ServicesPerformance = () => {
-  const { t } = useLanguage();
+  const { t, language } = useLanguage();
 
   const steps = [
     { label: t("servicespage.performance.step1"), desc: t("servicespage.performance.step1.desc") },
@@ -20,7 +23,7 @@ export const ServicesPerformance = () => {
         viewport={{ once: true }}
         transition={{ duration: 0.7 }}
       >
-        <span className="eyebrow mb-6">03 — Performance</span>
+        <span className="eyebrow mb-6">05 — Performance</span>
         <h2 className="text-3xl md:text-4xl lg:text-5xl font-heading font-light text-primary tracking-tight mt-6 mb-6 leading-tight">
           <AccentTitle text={t("servicespage.performance.title")} />
         </h2>
@@ -49,6 +52,8 @@ export const ServicesPerformance = () => {
             </motion.div>
           ))}
         </div>
+
+        <ServicesMoreLink to={buildPath(language, "/performance")} label={servicePagesCopy[language].more.performance} />
       </motion.div>
     </section>
   );

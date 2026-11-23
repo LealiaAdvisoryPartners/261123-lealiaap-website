@@ -13,6 +13,9 @@ import Index from "./Index.tsx";
 import About from "./About";
 import Services from "./Services";
 import SellSide from "./SellSide";
+import BuySide from "./BuySide";
+import CorporateFinance from "./CorporateFinance";
+import Performance from "./Performance";
 import Team from "./Team";
 import Valuation from "./Valuation";
 import Privacy from "./Privacy";
@@ -36,6 +39,10 @@ export const SITE_PAGES: SitePage[] = [
   { slug: "about", prerender: true, Component: About, navKey: "nav.about" },
   { slug: "services", prerender: true, Component: Services, navKey: "nav.services" },
   { slug: "sell-side", prerender: true, Component: SellSide, navKey: "nav.sellside" },
+  // Páginas de serviço sem entrada própria no menu (ficam no menu "Serviços").
+  { slug: "buy-side", prerender: true, Component: BuySide },
+  { slug: "corporate-finance", prerender: true, Component: CorporateFinance },
+  { slug: "performance", prerender: true, Component: Performance },
   { slug: "team", prerender: true, Component: Team, navKey: "nav.team" },
   { slug: "valuation", prerender: true, Component: Valuation, navKey: "nav.valuation" },
   { slug: "privacy", prerender: true, Component: Privacy },

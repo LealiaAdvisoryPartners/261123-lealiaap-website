@@ -70,16 +70,19 @@ export const ServicesSteps = ({ id, eyebrow, keyPrefix, icons, more }: ServicesS
           </div>
         </div>
 
-        {more && (
-          <Link
-            to={more.to}
-            className="group mt-10 inline-flex items-center gap-2 text-sm font-body text-primary link-underline hover:text-accent transition-colors"
-          >
-            {more.label}
-            <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
-          </Link>
-        )}
+        {more && <ServicesMoreLink {...more} />}
       </motion.div>
     </section>
   );
 };
+
+/** Link discreto "saber mais" no fim de uma secção da página de Serviços. */
+export const ServicesMoreLink = ({ to, label }: { to: string; label: string }) => (
+  <Link
+    to={to}
+    className="group mt-10 inline-flex items-center gap-2 text-sm font-body text-primary link-underline hover:text-accent transition-colors"
+  >
+    {label}
+    <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
+  </Link>
+);
