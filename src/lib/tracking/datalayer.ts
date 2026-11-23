@@ -3,13 +3,15 @@
  * o GTM decide o destino. Só passam parâmetros da allowlist; nunca dados pessoais,
  * respostas, texto livre, tokens de relatório/pagamento ou chaves.
  *
- * Eventos só entram no dataLayer depois de o GTM ter carregado (ou seja, com
- * consentimento). O que acontece antes é descartado — nada é enviado
- * retroativamente.
+ * Eventos entram no dataLayer sempre que o snippet do GTM está presente, com ou
+ * sem consentimento: o Consent Mode v2 (default denied) decide o que as tags
+ * podem guardar, e sem consentimento o Google recebe só sinais sem cookies.
+ * Exceção: page_context continua a exigir consentimento de analytics (as
+ * visitas sem consentimento são contadas pela Google Tag).
  */
 import { getLanguageFromPath, stripLanguage } from "@/lib/routing";
 import { campaignParameters } from "./attribution";
-import { isGtmLoaded } from "./gtm";
+import { hasGtmSnippet } from "./gtm";
 import { hasAnalyticsConsent } from "./consent";
 
 export const EVENTS = [
@@ -98,7 +100,7 @@ export function sanitizeParams(event: TrackEvent, p: EventParams): Record<string
 }
 
 function push(entry: Record<string, unknown>) {
-  if (typeof window === "undefined" || !isGtmLoaded()) return false;
+  if (typeof window === "undefined" || !hasGtmSnippet()) return false;
   const w = window as Window & { dataLayer?: unknown[] };
   w.dataLayer = w.dataLayer || [];
   w.dataLayer.push(entry);

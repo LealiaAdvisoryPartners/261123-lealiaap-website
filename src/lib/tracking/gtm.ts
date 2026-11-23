@@ -2,7 +2,8 @@
  * Google Tag Manager: carregado SÓ pelo snippet oficial em index.html
  * (GTM-KPB93JXG), depois do Consent Mode v2 com tudo recusado por defeito.
  * Este módulo nunca injeta gtm.js — não há carregamento duplicado.
- * Os eventos da camada de dados só seguem com consentimento opcional.
+ * Os eventos da camada de dados seguem sempre que o snippet está presente;
+ * o Consent Mode trata do consentimento (ver datalayer.ts).
  */
 import { CONSENT_CHANGED_EVENT, getStoredConsent, hasAnyOptionalConsent, type StoredConsent } from "./consent";
 
