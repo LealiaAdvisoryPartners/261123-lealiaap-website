@@ -12,6 +12,7 @@ import { JourneyMobileBar, JourneyRail } from "@/components/sell-side/JourneyNav
 import { JourneyStep } from "@/components/sell-side/JourneyStep";
 import { ExampleProject } from "@/components/sell-side/ExampleProject";
 import { StatFigure } from "@/components/sell-side/StatFigure";
+import { TrackRecordMap } from "@/components/sell-side/TrackRecordMap";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { buildPath } from "@/lib/routing";
 import { calendlyLinkProps } from "@/lib/calendly";
@@ -262,20 +263,7 @@ const SellSide = () => {
             </div>
             <div className="lg:col-span-6 lg:pt-14">
               <p className="text-lg text-muted-foreground font-body font-light leading-relaxed">{partners.body}</p>
-              <dl className="mt-8 space-y-4">
-                {partners.tracks.map((t) => (
-                  <div key={t.sector} className="flex flex-col sm:flex-row sm:items-center gap-3 border-t border-primary/10 pt-4">
-                    <dt className="sm:w-44 flex-none text-sm font-medium text-primary">{t.sector}</dt>
-                    <dd className="flex flex-wrap gap-2">
-                      {t.places.map((p) => (
-                        <span key={p} className="rounded-full border border-accent/30 bg-background px-3 py-1 text-sm font-light text-foreground">
-                          {p}
-                        </span>
-                      ))}
-                    </dd>
-                  </div>
-                ))}
-              </dl>
+              <TrackRecordMap partners={partners} />
               <Link
                 to={teamPath}
                 className="group mt-10 inline-flex items-center gap-3 text-primary font-heading font-semibold text-base tracking-wide link-underline"
