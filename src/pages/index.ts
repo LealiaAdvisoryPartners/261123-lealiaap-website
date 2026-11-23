@@ -7,7 +7,9 @@
  */
 import { lazy, type ComponentType } from "react";
 
-import Index from "./Index";
+// Extensão explícita: em sistemas que ignoram maiúsculas (Windows/macOS),
+// "./Index" resolveria para este próprio ficheiro (index.ts).
+import Index from "./Index.tsx";
 import About from "./About";
 import Services from "./Services";
 import Team from "./Team";
