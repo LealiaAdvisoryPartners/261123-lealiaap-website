@@ -136,15 +136,17 @@
     pointer-events: none;
   }
 
-  /* Buttons */
-  .btn-gold {
+  /* Buttons (.btn-primary = .btn-gold + gap e estado disabled, definidos mais abaixo) */
+  .btn-gold,
+  .btn-primary {
     @apply inline-flex items-center justify-center font-medium px-7 py-3 rounded-full text-sm tracking-wide;
     background: var(--gradient-gold);
     color: hsl(var(--gold-foreground));
     transition: var(--transition-smooth);
     box-shadow: var(--shadow-gold);
   }
-  .btn-gold:hover {
+  .btn-gold:hover,
+  .btn-primary:hover {
     transform: translateY(-2px);
     box-shadow: 0 16px 50px -10px hsl(36 55% 52% / 0.55);
   }
@@ -266,15 +268,7 @@
   }
 
   .btn-primary {
-    @apply inline-flex items-center justify-center gap-2 px-7 py-3 rounded-full text-sm font-medium tracking-wide;
-    background: var(--gradient-gold);
-    color: hsl(var(--gold-foreground));
-    box-shadow: var(--shadow-gold);
-    transition: var(--transition-smooth);
-  }
-  .btn-primary:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 16px 50px -10px hsl(36 55% 52% / 0.55);
+    @apply gap-2;
   }
   .btn-primary:disabled {
     opacity: 0.4;

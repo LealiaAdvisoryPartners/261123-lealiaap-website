@@ -1,6 +1,7 @@
 import { supabase } from "@/integrations/supabase/client";
 import type { Attribution } from "@core/attribution";
 import type { LeadField } from "@core/lead-fields";
+import type { Language } from "@/lib/routing";
 
 export type LeadPayload = {
   nome: string;
@@ -62,7 +63,7 @@ export type LeadPayload = {
   multiplo_ajustado_max?: number | null;
   confianca?: string | null;
   hp?: string;
-  idioma?: "pt" | "en" | "es" | null;
+  idioma?: Language | null;
   /** Origem da visita (first/last touch); validada de novo no servidor. */
   atribuicao?: Attribution | null;
   /** Origem do browser, usada para construir o link do relatório. */

@@ -3,28 +3,26 @@
  * da Stripe. Se a sessão já estiver paga e o webhook ainda não tiver chegado,
  * confirma-a aqui (mesmo caminho idempotente).
  */
-import { createClient } from "npm:@supabase/supabase-js@2";
-import { corsHeaders, json } from "../_shared/valuation/cors.ts";
+import { json } from "../_shared/valuation/cors.ts";
+import { lerCorpo, preflight } from "../_shared/http.ts";
+import { adminClient } from "../_shared/supabase-admin.ts";
+import { relatorioLiberado } from "../_shared/valuation/report-schedule.ts";
 import { obterSessao } from "../_shared/payments/stripe.ts";
 import { confirmarPagamento } from "../_shared/payments/orquestracao.ts";
 
 const ORDER_ID = /^[A-Z0-9]{4,15}$/;
 
 Deno.serve(async (req: Request) => {
-  if (req.method === "OPTIONS") return new Response(null, { headers: corsHeaders });
-  if (req.method !== "POST") return json({ ok: false, error: "Method not allowed" }, 405);
+  const recusa = preflight(req);
+  if (recusa) return recusa;
 
-  let body: Record<string, unknown>;
-  try {
-    body = await req.json();
-  } catch {
-    return json({ ok: false, erro: "invalido" }, 400);
-  }
+  const body = await lerCorpo(req, json({ ok: false, erro: "invalido" }, 400));
+  if (body instanceof Response) return body;
 
   const orderId = String(body.orderId ?? "").trim().toUpperCase();
   if (!ORDER_ID.test(orderId)) return json({ ok: false, erro: "referencia_invalida" }, 400);
 
-  const admin = createClient(Deno.env.get("SUPABASE_URL")!, Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!);
+  const admin = adminClient();
 
   const { data: pagamento } = await admin
     .from("payments")
@@ -51,8 +49,7 @@ Deno.serve(async (req: Request) => {
       .maybeSingle();
     if (!lead) return false;
     if (lead.full_report_enviado_em) return true;
-    const libertacao = lead.email_relatorio_agendado_para as string | null;
-    return !libertacao || new Date(libertacao) <= new Date();
+    return relatorioLiberado(lead.email_relatorio_agendado_para as string | null);
   };
 
   if (pagamento.status === "pending" && pagamento.request_id?.startsWith("cs_")) {

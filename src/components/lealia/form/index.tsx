@@ -146,7 +146,6 @@ export function ValuationForm({ onSubmit }: { onSubmit: (data: FormState) => voi
         copy={copy}
         opt={opt}
         err={err}
-        errors={errors}
         subindustrias={subindustrias}
         anoLabel={anoLabel}
       />

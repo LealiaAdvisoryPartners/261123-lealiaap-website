@@ -1,9 +1,10 @@
 import type { ReportData } from "@core/report-data";
-import { t, type ReportLang, groupThousandsLang } from "@core/report-i18n";
+import { t, type ReportLang } from "@core/report-i18n";
+import { kEurFmt } from "./primitives";
 
 export function WaterfallChart({ items, lang }: { items: ReportData["ponte"]; lang: ReportLang }) {
   if (!items.length) return null;
-  const kEur = (v: number) => groupThousandsLang(v / 1000, lang);
+  const kEur = kEurFmt(lang);
   const dictWaterfall = t(lang).doc.waterfall;
 
   const chartItems = items.map((item, index) => {
@@ -26,7 +27,6 @@ export function WaterfallChart({ items, lang }: { items: ReportData["ponte"]; la
   const gap = 34;
   const startX = 26;
   const width = startX * 2 + chartItems.length * barWidth + Math.max(0, chartItems.length - 1) * gap;
-  const label = (value: number) => kEur(value);
 
   return (
     <figure className="report-waterfall">
@@ -78,7 +78,7 @@ export function WaterfallChart({ items, lang }: { items: ReportData["ponte"]; la
                 textAnchor="middle"
               >
                 {item.tipo === "ajuste" && item.valor > 0 ? "+" : ""}
-                {label(item.valor)}
+                {kEur(item.valor)}
               </text>
               <text className="report-waterfall-label" x={x + barWidth / 2} y="216" textAnchor="middle">
                 {shortLabel}

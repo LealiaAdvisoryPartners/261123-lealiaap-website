@@ -3,7 +3,7 @@ import { Link } from "react-router-dom";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { buildPath } from "@/lib/routing";
 import { Magnetic } from "@/components/motion/MagneticButton";
-import { parseInline } from "@/components/home/textParsing";
+import { InlineText } from "@/components/home/InlineText";
 
 interface Value {
   title: string;
@@ -61,14 +61,7 @@ const ValuesSection = () => {
             className="font-heading text-primary-foreground mt-4 max-w-3xl"
             style={{ fontSize: "clamp(1.5rem, 3.5vw, 2.75rem)", fontWeight: 300, letterSpacing: "-0.02em" }}
           >
-            {parseInline(t("home.values.heading")).map((seg, i) => (
-              <span
-                key={i}
-                className={`${seg.italic ? "serif-accent" : ""} ${seg.gold ? "text-accent" : ""}`}
-              >
-                {seg.text}
-              </span>
-            ))}
+            <InlineText text={t("home.values.heading")} />
           </h3>
         </motion.div>
 

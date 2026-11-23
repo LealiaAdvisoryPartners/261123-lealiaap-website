@@ -1,4 +1,5 @@
 import { digitsOnly } from "@/lib/money";
+import type { Language } from "@/lib/routing";
 
 export type FormState = {
   pais: string;
@@ -49,7 +50,7 @@ export type FormState = {
   empresa: string;
   cargo: string;
   consentimento_rgpd: boolean;
-  idioma: "pt" | "en" | "es";
+  idioma: Language;
 };
 
 export const emptyForm: FormState = {

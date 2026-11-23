@@ -4,6 +4,9 @@ export const LANGUAGES = ["en", "pt", "es"] as const;
 
 export type Language = (typeof LANGUAGES)[number];
 
+/** Rótulo curto de cada idioma nos seletores (cabeçalho, visualizador do relatório). */
+export const LANGUAGE_LABELS: Record<Language, string> = { en: "EN", pt: "PT", es: "ES" };
+
 export const isLanguage = (v: unknown): v is Language =>
   typeof v === "string" && (LANGUAGES as readonly string[]).includes(v);
 

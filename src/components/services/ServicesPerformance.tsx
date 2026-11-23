@@ -1,5 +1,6 @@
 import { motion } from "framer-motion";
 import { useLanguage } from "@/contexts/LanguageContext";
+import { AccentTitle } from "@/components/AccentTitle";
 
 export const ServicesPerformance = () => {
   const { t } = useLanguage();
@@ -21,10 +22,7 @@ export const ServicesPerformance = () => {
       >
         <span className="eyebrow mb-6">03 — Performance</span>
         <h2 className="text-3xl md:text-4xl lg:text-5xl font-heading font-light text-primary tracking-tight mt-6 mb-6 leading-tight">
-          {t("servicespage.performance.title").split(" ").slice(0, -1).join(" ")}{" "}
-          <span className="serif-accent text-accent">
-            {t("servicespage.performance.title").split(" ").slice(-1)}
-          </span>
+          <AccentTitle text={t("servicespage.performance.title")} />
         </h2>
 
         <p className="text-lg text-muted-foreground font-body font-light leading-relaxed mb-12">

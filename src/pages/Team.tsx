@@ -1,76 +1,35 @@
-import { motion, useScroll, useTransform } from "framer-motion";
-import { useRef } from "react";
-import { Mail, Linkedin, ArrowRight } from "lucide-react";
+import { motion } from "framer-motion";
+import { Mail, Linkedin } from "lucide-react";
 import { useLanguage } from "@/contexts/LanguageContext";
 import SEOHead from "@/components/SEOHead";
-import teamMember1 from "@/assets/Ricardo_cut.jpeg";
-import teamMember2 from "@/assets/Duarte_cut.jpeg";
-import { SplitText } from "@/components/motion/SplitText";
-import { Magnetic } from "@/components/motion/MagneticButton";
+import { PageHero, FloatingOrb } from "@/components/PageHero";
+import { ContactCTA } from "@/components/ContactCTA";
+import { TEAM, linkedinUrl } from "@/lib/team";
 
 const Team = () => {
   const { t } = useLanguage();
-  const heroRef = useRef<HTMLDivElement>(null);
-  const { scrollYProgress } = useScroll({ target: heroRef, offset: ["start start", "end start"] });
-  const y = useTransform(scrollYProgress, [0, 1], [0, 100]);
-
-  const teamMembers = [
-    {
-      id: "ricardo-nascimento-ferreira",
-      name: "Ricardo Nascimento Ferreira",
-      role: t("teampage.role"),
-      email: "ricardo.ferreira@lealiaap.com",
-      linkedin: "https://www.linkedin.com/in/ricardo-a-n-ferreira/",
-      linkedinPath: "/ricardo-a-n-ferreira",
-      image: teamMember1,
-      bio: [t("teampage.bio1.p1"), t("teampage.bio1.p2"), t("teampage.bio1.p3"), t("teampage.bio1.p4")],
-    },
-    {
-      id: "duarte-rocha-pereira",
-      name: "Duarte Rocha Pereira",
-      role: t("teampage.role"),
-      email: "duarte.pereira@lealiaap.com",
-      linkedin: "https://www.linkedin.com/in/duarte-rocha-pereira/",
-      linkedinPath: "/duarte-rocha-pereira",
-      image: teamMember2,
-      bio: [t("teampage.bio2.p1"), t("teampage.bio2.p2"), t("teampage.bio2.p3"), t("teampage.bio2.p4")],
-    },
-  ];
+  const teamMembers = TEAM.map((m) => ({
+    ...m,
+    role: t("teampage.role"),
+    linkedin: linkedinUrl(m),
+    linkedinPath: `/${m.linkedinHandle}`,
+    bio: [1, 2, 3, 4].map((p) => t(`${m.bioKey}.p${p}`)),
+  }));
 
   return (
     <>
       <SEOHead slug="team" />
 
       {/* Editorial Hero */}
-      <section ref={heroRef} className="relative overflow-hidden grain" style={{ background: "var(--gradient-hero)" }}>
-        <div
-          className="absolute -top-32 -left-20 w-[460px] h-[460px] rounded-full float-slow pointer-events-none"
-          style={{ background: "radial-gradient(circle, hsl(var(--accent) / 0.16), transparent 70%)" }}
-        />
-        <motion.div
-          style={{ y }}
-          className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-24 md:pt-32 pb-12 md:pb-16 relative z-10"
-        >
-          <motion.div
-            initial={{ opacity: 0, y: 24 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.9, ease: [0.16, 1, 0.3, 1] }}
-            className="max-w-4xl"
-          >
-            <span className="eyebrow mb-8">{t("nav.team")}</span>
-            <SplitText
-              as="h1"
-              className="text-5xl md:text-6xl lg:text-7xl font-heading text-primary tracking-tight leading-[1.05] mb-8 mt-6"
-              highlightLast={1}
-            >
-              {t("teampage.title")}
-            </SplitText>
-            <p className="text-lg md:text-xl text-muted-foreground font-body font-light leading-relaxed max-w-3xl">
-              {t("teampage.intro")}
-            </p>
-          </motion.div>
-        </motion.div>
-      </section>
+      <PageHero
+        eyebrow={t("nav.team")}
+        title={t("teampage.title")}
+        orbs={<FloatingOrb className="-top-32 -left-20 w-[460px] h-[460px]" alpha="0.16" />}
+      >
+        <p className="text-lg md:text-xl text-muted-foreground font-body font-light leading-relaxed max-w-3xl">
+          {t("teampage.intro")}
+        </p>
+      </PageHero>
 
       {/* Team Members */}
       <section className="py-20 md:py-28">
@@ -197,33 +156,11 @@ const Team = () => {
       </section>
 
       {/* CTA */}
-      <section className="relative overflow-hidden py-24 md:py-32" style={{ background: "var(--gradient-dark)" }}>
-        <div
-          className="absolute -top-20 right-1/4 w-[400px] h-[400px] rounded-full float-slow pointer-events-none"
-          style={{ background: "radial-gradient(circle, hsl(var(--accent) / 0.18), transparent 70%)" }}
-        />
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.8 }}
-          className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10"
-        >
-          <h2 className="text-4xl md:text-5xl lg:text-6xl font-heading font-light text-primary-foreground tracking-tight mb-6 leading-tight">
-            {t("teampage.cta").split(" ").slice(0, -1).join(" ")}{" "}
-            <span className="serif-accent text-accent">{t("teampage.cta").split(" ").slice(-1)}</span>
-          </h2>
-          <p className="text-lg md:text-xl text-primary-foreground/70 font-body font-light leading-relaxed mb-12 max-w-2xl mx-auto">
-            {t("teampage.cta.desc")}
-          </p>
-          <Magnetic>
-            <button onClick={() => (window.location.href = "/#contact")} className="btn-gold group">
-              {t("nav.contact")}
-              <ArrowRight className="ml-2 w-4 h-4 transition-transform group-hover:translate-x-1" />
-            </button>
-          </Magnetic>
-        </motion.div>
-      </section>
+      <ContactCTA
+        title={t("teampage.cta")}
+        desc={t("teampage.cta.desc")}
+        orbs={<FloatingOrb className="-top-20 right-1/4 w-[400px] h-[400px]" alpha="0.18" />}
+      />
     </>
   );
 };

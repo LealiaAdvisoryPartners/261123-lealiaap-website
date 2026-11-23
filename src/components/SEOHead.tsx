@@ -1,6 +1,7 @@
 import { Helmet } from "react-helmet-async";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { LANGUAGES } from "@/lib/routing";
+import { TEAM, linkedinUrl, type TeamMember } from "@/lib/team";
 
 const BASE_URL = "https://www.lealiaap.com";
 const OG_IMAGE =
@@ -15,6 +16,7 @@ export const HREFLANG: Record<string, string> = { en: "en", pt: "pt-PT", es: "es
 export const ORG_ID = `${BASE_URL}/#organization`;
 export const WEBSITE_ID = `${BASE_URL}/#website`;
 const ORG = { "@id": ORG_ID } as const;
+const personId = (m: TeamMember) => `${BASE_URL}/#${m.schemaId}`;
 
 const ORGANIZATION = {
   "@context": "https://schema.org",
@@ -41,20 +43,12 @@ const ORGANIZATION = {
     "Corporate Finance",
     "SME Succession",
   ],
-  founder: [
-    {
-      "@type": "Person",
-      "@id": `${BASE_URL}/#ricardo-ferreira`,
-      name: "Ricardo Nascimento Ferreira",
-      sameAs: "https://www.linkedin.com/in/ricardo-a-n-ferreira/",
-    },
-    {
-      "@type": "Person",
-      "@id": `${BASE_URL}/#duarte-pereira`,
-      name: "Duarte Rocha Pereira",
-      sameAs: "https://www.linkedin.com/in/duarte-rocha-pereira/",
-    },
-  ],
+  founder: TEAM.map((m) => ({
+    "@type": "Person",
+    "@id": personId(m),
+    name: m.name,
+    sameAs: linkedinUrl(m),
+  })),
 };
 
 const WEBSITE = {
@@ -173,26 +167,15 @@ const PAGE_SCHEMA: Record<string, (c: SchemaContext) => Record<string, unknown>>
     name: title,
     description,
     url,
-    mainEntity: [
-      {
-        "@type": "Person",
-        "@id": `${BASE_URL}/#ricardo-ferreira`,
-        name: "Ricardo Nascimento Ferreira",
-        jobTitle: "Managing Partner",
-        email: "ricardo.ferreira@lealiaap.com",
-        sameAs: "https://www.linkedin.com/in/ricardo-a-n-ferreira/",
-        worksFor: ORG,
-      },
-      {
-        "@type": "Person",
-        "@id": `${BASE_URL}/#duarte-pereira`,
-        name: "Duarte Rocha Pereira",
-        jobTitle: "Managing Partner",
-        email: "duarte.pereira@lealiaap.com",
-        sameAs: "https://www.linkedin.com/in/duarte-rocha-pereira/",
-        worksFor: ORG,
-      },
-    ],
+    mainEntity: TEAM.map((m) => ({
+      "@type": "Person",
+      "@id": personId(m),
+      name: m.name,
+      jobTitle: m.jobTitle,
+      email: m.email,
+      sameAs: linkedinUrl(m),
+      worksFor: ORG,
+    })),
   }),
 };
 

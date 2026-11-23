@@ -1,19 +1,15 @@
-import { motion, useScroll, useTransform } from "framer-motion";
-import { useRef } from "react";
+import { motion } from "framer-motion";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { buildPath } from "@/lib/routing";
 import SEOHead from "@/components/SEOHead";
 import aboutStory from "@/assets/about-story.jpg";
 import { ArrowRight } from "lucide-react";
-import { SplitText } from "@/components/motion/SplitText";
+import { PageHero, FloatingOrb } from "@/components/PageHero";
+import { AccentTitle } from "@/components/AccentTitle";
 
 const About = () => {
   const { t, language } = useLanguage();
-  const heroRef = useRef<HTMLDivElement>(null);
-  const { scrollYProgress } = useScroll({ target: heroRef, offset: ["start start", "end start"] });
-  const y = useTransform(scrollYProgress, [0, 1], [0, 120]);
-  const opacity = useTransform(scrollYProgress, [0, 1], [1, 0.2]);
 
   const whyUsItems = [
     { title: t("about.whyus.expertise"), content: t("about.whyus.expertise.desc") },
@@ -27,44 +23,22 @@ const About = () => {
       <SEOHead slug="about" />
 
       {/* Editorial Hero */}
-      <section ref={heroRef} className="relative overflow-hidden grain" style={{ background: "var(--gradient-hero)" }}>
-        {/* Floating orbs */}
-        <div
-          className="absolute -top-32 -right-32 w-[480px] h-[480px] rounded-full float-slow pointer-events-none"
-          style={{ background: "radial-gradient(circle, hsl(var(--accent) / 0.18), transparent 70%)" }}
-        />
-        <div
-          className="absolute -bottom-40 -left-32 w-[420px] h-[420px] rounded-full float-slow pointer-events-none"
-          style={{
-            background: "radial-gradient(circle, hsl(var(--primary) / 0.10), transparent 70%)",
-            animationDelay: "3s",
-          }}
-        />
-
-        <motion.div
-          style={{ y, opacity }}
-          className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-24 md:pt-32 pb-12 md:pb-16 relative z-10"
-        >
-          <motion.div
-            initial={{ opacity: 0, y: 24 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.9, ease: [0.16, 1, 0.3, 1] }}
-            className="max-w-4xl"
-          >
-            <span className="eyebrow mb-8">{t("nav.about")}</span>
-            <SplitText
-              as="h1"
-              className="text-5xl md:text-6xl lg:text-7xl font-heading text-primary tracking-tight leading-[1.05] mb-8 mt-6"
-              highlightLast={1}
-            >
-              {t("about.title")}
-            </SplitText>
-            <p className="text-lg md:text-xl text-muted-foreground font-body leading-relaxed font-light max-w-3xl">
-              {t("about.intro")}
-            </p>
-          </motion.div>
-        </motion.div>
-      </section>
+      <PageHero
+        eyebrow={t("nav.about")}
+        title={t("about.title")}
+        parallax={120}
+        fade
+        orbs={
+          <>
+            <FloatingOrb className="-top-32 -right-32 w-[480px] h-[480px]" alpha="0.18" />
+            <FloatingOrb className="-bottom-40 -left-32 w-[420px] h-[420px]" color="primary" alpha="0.10" animationDelay="3s" />
+          </>
+        }
+      >
+        <p className="text-lg md:text-xl text-muted-foreground font-body leading-relaxed font-light max-w-3xl">
+          {t("about.intro")}
+        </p>
+      </PageHero>
 
       {/* Why Us */}
       <section className="relative py-24 md:py-32">
@@ -79,8 +53,7 @@ const About = () => {
             <div className="lg:col-span-4">
               <span className="eyebrow mb-6">02 — Approach</span>
               <h2 className="section-title mt-4">
-                {t("about.whyus.title").split(" ")[0]}{" "}
-                <span className="serif-accent text-accent">{t("about.whyus.title").split(" ").slice(1).join(" ")}</span>
+                <AccentTitle text={t("about.whyus.title")} accent="tail" />
               </h2>
             </div>
 
@@ -125,8 +98,7 @@ const About = () => {
           >
             <span className="eyebrow mb-6">03 — Origin</span>
             <h2 className="section-title mt-4 max-w-3xl">
-              {t("about.story.title").split(" ").slice(0, -1).join(" ")}{" "}
-              <span className="serif-accent text-accent">{t("about.story.title").split(" ").slice(-1)}</span>
+              <AccentTitle text={t("about.story.title")} />
             </h2>
           </motion.div>
 

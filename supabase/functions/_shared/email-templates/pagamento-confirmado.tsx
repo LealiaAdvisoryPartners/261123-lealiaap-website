@@ -2,20 +2,12 @@ import * as React from "npm:react@18.3.1";
 import type { TemplateEntry } from "./registry.ts";
 import { dict, type Lang } from "./pagamento-confirmado.copy.ts";
 import {
-  Body,
-  Container,
+  ClientFooter,
   EmailHeader,
-  FooterContact,
-  Head,
-  Hr,
-  Html,
-  Preview,
+  EmailShell,
   Text,
+  assuntoPorEmpresa,
   bodyText,
-  container,
-  footerDisclaimer,
-  hr,
-  main,
   MUTED,
 } from "./ui.tsx";
 
@@ -32,42 +24,32 @@ const Email = ({ nome, empresa, valor = "299,00 €", referencia, relatorioDispo
   const t = dict[lang] ?? dict.pt;
 
   return (
-    <Html lang={lang} dir="ltr">
-      <Head />
-      <Preview>{relatorioDisponivel ? t.previewReady : t.preview}</Preview>
-      <Body style={main}>
-        <Container style={container}>
-          <EmailHeader eyebrowText={t.eyebrow} heading={t.heading} description={t.greeting(nome)} />
+    <EmailShell
+      lang={lang}
+      preview={relatorioDisponivel ? t.previewReady : t.preview}
+      footer={<ClientFooter disclaimer={t.disclaimer} />}
+    >
+      <EmailHeader eyebrowText={t.eyebrow} heading={t.heading} description={t.greeting(nome)} />
 
-          <Text style={bodyText}>
-            {t.confirm(valor, referencia)}
-            {empresa ? <>{t.of}<strong>{empresa}</strong>.</> : "."}
-          </Text>
+      <Text style={bodyText}>
+        {t.confirm(valor, referencia)}
+        {empresa ? <>{t.of}<strong>{empresa}</strong>.</> : "."}
+      </Text>
 
-          <Text style={bodyText}>{relatorioDisponivel ? t.nextReady : t.next}</Text>
+      <Text style={bodyText}>{relatorioDisponivel ? t.nextReady : t.next}</Text>
 
-          <Text style={bodyText}>{t.invoice}</Text>
+      <Text style={bodyText}>{t.invoice}</Text>
 
-          <Text style={{ ...bodyText, color: MUTED, fontSize: "13px", lineHeight: "21px", margin: "20px 32px 24px 32px" }}>
-            {relatorioDisponivel ? t.noteReady : t.note}
-          </Text>
-
-          <Hr style={hr} />
-          <Text style={footerDisclaimer}>{t.disclaimer}</Text>
-          <FooterContact />
-        </Container>
-      </Body>
-    </Html>
+      <Text style={{ ...bodyText, color: MUTED, fontSize: "13px", lineHeight: "21px", margin: "20px 32px 24px 32px" }}>
+        {relatorioDisponivel ? t.noteReady : t.note}
+      </Text>
+    </EmailShell>
   );
 };
 
 export const template = {
   component: Email,
-  // deno-lint-ignore no-explicit-any
-  subject: (data: Record<string, any>) => {
-    const t = dict[(data["lang"] as Lang) ?? "pt"] ?? dict.pt;
-    return data["empresa"] ? t.subjectWithCompany(data["empresa"]) : t.subjectWithoutCompany;
-  },
+  subject: assuntoPorEmpresa(dict),
   displayName: "Pagamento confirmado",
   previewData: {
     nome: "Duarte Pereira",

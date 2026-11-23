@@ -3,6 +3,7 @@
 // payment confirmation, full report delivery and payment team notification after payment.
 import { sendTemplateEmail } from "../email-templates/send-email.ts";
 import type { SupabaseClient } from "npm:@supabase/supabase-js@2";
+import { LOCALE, idiomaDe, type ReportLang } from "./report-i18n/format.ts";
 
 const NOTIFICACAO_INTERNA = ["duarte.pereira@lealiaap.com", "ricardo.ferreira@lealiaap.com"];
 
@@ -69,9 +70,11 @@ const dadosNotificacao = (lead: Lead) => ({
   tipoInvestidor: lead.tipo_investidor,
 });
 
-export type IdiomaLead = "pt" | "en" | "es";
+export type IdiomaLead = ReportLang;
 
-const idiomaDe = (v: unknown): IdiomaLead => (v === "en" || v === "es" ? v : "pt");
+/** Endereço do checkout (`/<idioma>/upgrade?ref=…`) a partir de uma base sem barra final. */
+export const urlUpgrade = (base: string, idioma: string, ref: string) =>
+  `${base}/${idioma}/upgrade?ref=${encodeURIComponent(ref)}`;
 
 /** Endereço do checkout do relatório completo, no idioma do lead. */
 export function urlCompraRelatorio(lead: Lead): string | null {
@@ -81,7 +84,7 @@ export function urlCompraRelatorio(lead: Lead): string | null {
     const { origin } = new URL(url);
     const ref = lead.relatorio_slug ?? lead.relatorio_token;
     if (!ref) return null;
-    return `${origin}/${idiomaDe(lead.idioma)}/upgrade?ref=${encodeURIComponent(String(ref))}`;
+    return urlUpgrade(origin, idiomaDe(lead.idioma), String(ref));
   } catch {
     return null;
   }
@@ -183,7 +186,7 @@ export async function notificarEquipaNovoLead(
 // -----------------------------------------------------------------------------
 
 const formatarEuros = (v: number, idioma: IdiomaLead) =>
-  new Intl.NumberFormat(idioma === "en" ? "en-GB" : idioma === "es" ? "es-ES" : "pt-PT", {
+  new Intl.NumberFormat(LOCALE[idioma], {
     style: "currency",
     currency: "EUR",
   }).format(v);

@@ -1,6 +1,6 @@
 import type { ReportData } from "@core/report-data";
-import { t, type ReportLang, groupThousandsLang } from "@core/report-i18n";
-import { Page, H } from "./primitives";
+import { t, type ReportLang } from "@core/report-i18n";
+import { Page, H, kEurFmt } from "./primitives";
 
 // Índices estáveis dos pressupostos pedidos para a transparência do slide.
 const PRESSUPOSTOS_TRANSPARENCIA = [4, 5, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18];
@@ -8,7 +8,7 @@ const PRESSUPOSTOS_TRANSPARENCIA = [4, 5, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 1
 export function SensitivityPage({ d, numero, lang }: { d: ReportData; numero: number; lang: ReportLang }) {
   const dcf = d.dcf;
   const dictSens = t(lang).doc.sensitivity;
-  const kEur = (v: number) => groupThousandsLang(v / 1000, lang);
+  const kEur = kEurFmt(lang);
 
   if (!dcf) {
     return (

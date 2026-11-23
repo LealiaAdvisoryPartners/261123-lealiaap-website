@@ -33,6 +33,11 @@ export function horaLisboa(d: Date = new Date()): number {
   return partesLisboa(d).hour;
 }
 
+/** A hora de libertação já chegou (ou não há libertação agendada)? */
+export function relatorioLiberado(libertacao: string | null | undefined, agora: Date = new Date()): boolean {
+  return !libertacao || new Date(libertacao) <= agora;
+}
+
 /** Validade do link do relatório: 7 dias a contar do envio ao utilizador. */
 export function calcularExpiracaoRelatorio(envio: Date = new Date()): Date {
   return new Date(envio.getTime() + 7 * 24 * 60 * 60 * 1000);

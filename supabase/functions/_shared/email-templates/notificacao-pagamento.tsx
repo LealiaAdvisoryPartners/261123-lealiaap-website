@@ -2,25 +2,16 @@
 import * as React from "npm:react@18.3.1";
 import type { TemplateEntry } from "./registry.ts";
 import {
-  Body,
-  Container,
   EmailHeader,
-  Head,
-  Hr,
-  Html,
+  EmailShell,
+  InternalFooter,
   Link,
-  Preview,
   RowValue,
   Section,
   SectionTitle,
   Text,
-  container,
-  footerInternal,
-  footerLink,
-  hrInternal,
   internalLink,
   internalLinkBlock,
-  main,
   sectionInner,
 } from "./ui.tsx";
 
@@ -55,67 +46,51 @@ const Email = ({
   moradaFiscal,
   relatorioUrl,
 }: Props) => (
-  <Html lang="pt" dir="ltr">
-    <Head />
+  <EmailShell
+    lang="pt"
+    preview={`Pagamento confirmado${empresa ? ` — ${empresa}` : ""}`}
+    footer={<InternalFooter />}
+  >
+    <EmailHeader
+      eyebrowText="LEALIA — INTERNO"
+      heading="Relatório completo pago"
+      description={`${empresa ?? "Submissão"}${nome ? ` · ${nome}` : ""}`}
+    />
 
-    <Preview>{`Pagamento confirmado${empresa ? ` — ${empresa}` : ""}`}</Preview>
+    <Section style={sectionInner}>
+      <SectionTitle>Pagamento</SectionTitle>
+      <RowValue label="Valor" value={valor ?? "—"} />
+      <RowValue label="Método" value={METODOS[metodo ?? ""] ?? metodo ?? "—"} />
+      <RowValue label="Referência do pedido" value={referencia ?? "—"} />
+      <RowValue label="Pago em" value={pagoEm ?? "—"} />
+    </Section>
 
-    <Body style={main}>
-      <Container style={container}>
-        <EmailHeader
-          eyebrowText="LEALIA — INTERNO"
-          heading="Relatório completo pago"
-          description={`${empresa ?? "Submissão"}${nome ? ` · ${nome}` : ""}`}
-        />
+    <Section style={sectionInner}>
+      <SectionTitle>Cliente</SectionTitle>
+      <RowValue label="Nome" value={nome ?? "—"} />
+      <RowValue label="Email" value={email ?? "—"} />
+      <RowValue label="Telefone" value={telefone ?? "—"} />
+    </Section>
 
-        <Section style={sectionInner}>
-          <SectionTitle>Pagamento</SectionTitle>
-          <RowValue label="Valor" value={valor ?? "—"} />
-          <RowValue label="Método" value={METODOS[metodo ?? ""] ?? metodo ?? "—"} />
-          <RowValue label="Referência do pedido" value={referencia ?? "—"} />
-          <RowValue label="Pago em" value={pagoEm ?? "—"} />
-        </Section>
+    {(nif || nomeFiscal || moradaFiscal) && (
+      <Section style={sectionInner}>
+        <SectionTitle>Dados de faturação</SectionTitle>
+        <RowValue label="NIF" value={nif ?? "—"} />
+        <RowValue label="Nome fiscal" value={nomeFiscal ?? "—"} />
+        <RowValue label="Morada" value={moradaFiscal ?? "—"} />
+      </Section>
+    )}
 
-        <Section style={sectionInner}>
-          <SectionTitle>Cliente</SectionTitle>
-          <RowValue label="Nome" value={nome ?? "—"} />
-          <RowValue label="Email" value={email ?? "—"} />
-          <RowValue label="Telefone" value={telefone ?? "—"} />
-        </Section>
-
-        {(nif || nomeFiscal || moradaFiscal) && (
-          <Section style={sectionInner}>
-            <SectionTitle>Dados de faturação</SectionTitle>
-            <RowValue label="NIF" value={nif ?? "—"} />
-            <RowValue label="Nome fiscal" value={nomeFiscal ?? "—"} />
-            <RowValue label="Morada" value={moradaFiscal ?? "—"} />
-          </Section>
-        )}
-
-        {relatorioUrl && (
-          <Section style={internalLinkBlock}>
-            <Text style={{ margin: 0 }}>
-              <Link href={relatorioUrl} style={internalLink}>
-                Abrir relatório completo do comprador →
-              </Link>
-            </Text>
-          </Section>
-        )}
-
-        <Hr style={hrInternal} />
-
-        <Text style={footerInternal}>
-          Email interno gerado automaticamente pela ferramenta de pré-avaliação.
-          <br />
-          <strong>Lealia Advisory Partners</strong>
-          {" · "}
-          <Link href="https://lealiaap.com" style={footerLink}>
-            lealiaap.com
+    {relatorioUrl && (
+      <Section style={internalLinkBlock}>
+        <Text style={{ margin: 0 }}>
+          <Link href={relatorioUrl} style={internalLink}>
+            Abrir relatório completo do comprador →
           </Link>
         </Text>
-      </Container>
-    </Body>
-  </Html>
+      </Section>
+    )}
+  </EmailShell>
 );
 
 export const template = {

@@ -1,6 +1,7 @@
 import { createContext, useContext } from "react";
+import type { Language } from "@/lib/routing";
 
-export type Language = "en" | "pt" | "es";
+export type { Language };
 
 export interface LanguageContextType {
   language: Language;

@@ -1,7 +1,9 @@
 // Regista um pedido de avaliação: grava o lead (só campos autorizados), gera o
 // slug e o relatório estático, e agenda e-mails e notificação da equipa.
-import { createClient } from "npm:@supabase/supabase-js@2";
-import { corsHeaders, json } from "../_shared/valuation/cors.ts";
+import { json } from "../_shared/valuation/cors.ts";
+import { lerCorpo, preflight } from "../_shared/http.ts";
+import { adminClient } from "../_shared/supabase-admin.ts";
+import { idiomaDe } from "../_shared/valuation/report-i18n/format.ts";
 import { registarEvento } from "../_shared/payments/orquestracao.ts";
 import { gerarSlugRelatorio } from "../_shared/valuation/report-slug.ts";
 import { sanitizeAttribution } from "../_shared/valuation/attribution.ts";
@@ -18,15 +20,11 @@ import {
 const emailOk = (v: string) => /^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test((v ?? "").trim());
 
 Deno.serve(async (req: Request) => {
-  if (req.method === "OPTIONS") return new Response(null, { headers: corsHeaders });
-  if (req.method !== "POST") return json({ ok: false, error: "Method not allowed" }, 405);
+  const recusa = preflight(req);
+  if (recusa) return recusa;
 
-  let data: Record<string, unknown>;
-  try {
-    data = await req.json();
-  } catch {
-    return json({ ok: false, error: "Dados inválidos" }, 400);
-  }
+  const data = await lerCorpo(req, json({ ok: false, error: "Dados inválidos" }, 400));
+  if (data instanceof Response) return data;
 
   if (!data || typeof data !== "object") return json({ ok: false, error: "Dados inválidos" }, 400);
 
@@ -45,10 +43,7 @@ Deno.serve(async (req: Request) => {
   const hp = typeof data.hp === "string" ? data.hp : "";
   if (hp.trim() !== "") return json({ ok: true, emailEnviado: false });
 
-  const supabaseAdmin = createClient(
-    Deno.env.get("SUPABASE_URL")!,
-    Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!,
-  );
+  const supabaseAdmin = adminClient();
 
   const { origin: origemBruta, atribuicao: atribuicaoBruta } = data as Record<string, unknown> & { origin?: string };
   // Só colunas do formulário: status, tokens, slug e datas nunca vêm do browser
@@ -69,8 +64,7 @@ Deno.serve(async (req: Request) => {
   let relatorioDados: unknown = null;
   try {
     const { email: _e, telefone: _t, ...resto } = linha;
-    const idioma = lead.idioma === "en" || lead.idioma === "es" ? lead.idioma : "pt";
-    relatorioDados = buildReportFromLead(resto as never, idioma);
+    relatorioDados = buildReportFromLead(resto as never, idiomaDe(lead.idioma));
   } catch (e) {
     console.error("Falha ao construir relatório estático", e);
   }
@@ -128,7 +122,7 @@ Deno.serve(async (req: Request) => {
       email: String(lead.email ?? ""),
       empresa: String(lead.empresa ?? ""),
       calculo_possivel: !!lead.calculo_possivel,
-      idioma: typeof lead.idioma === "string" ? lead.idioma : "pt",
+      idioma: idiomaDe(lead.idioma),
     }, urlCompraRelatorio({ relatorio_url: relatorioUrl, relatorio_slug: slug, relatorio_token: linha["relatorio_token"], idioma: lead.idioma }));
     await notificarEquipaNovoLead(inserido.id, lead as Record<string, unknown>, relatorioAdminUrl, pdfAdminUrl, relatorioUrl);
     await registarEvento(supabaseAdmin, "submission_created", {

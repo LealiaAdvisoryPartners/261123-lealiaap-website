@@ -2,23 +2,16 @@ import * as React from "npm:react@18.3.1";
 import type { TemplateEntry } from "./registry.ts";
 import { dict, type Lang } from "./resumo-avaliacao.copy.ts";
 import {
-  Body,
-  Container,
+  CALENDLY_URL,
+  ClientFooter,
   EditorialBlock,
+  EmailShell,
   PrimaryAction,
   SupportNote,
   EmailHeader,
-  FooterContact,
-  Head,
-  Hr,
-  Html,
-  Preview,
   Text,
+  assuntoPorEmpresa,
   bodyText,
-  container,
-  footerDisclaimer,
-  hr,
-  main,
 } from "./ui.tsx";
 
 interface Props {
@@ -37,70 +30,51 @@ const Email = ({
   relatorioUrl,
   pdfUrl,
   upgradeUrl,
-  calendlyUrl = "https://calendly.com/lealiaap-drp/valuationcall",
+  calendlyUrl = CALENDLY_URL,
   lang = "pt",
 }: Props) => {
   const reportUrl = relatorioUrl || pdfUrl;
   const t = dict[lang] ?? dict.pt;
 
   return (
-    <Html lang={lang} dir="ltr">
-      <Head />
+    <EmailShell lang={lang} preview={t.preview(nome)} footer={<ClientFooter disclaimer={t.disclaimer} />}>
+      <EmailHeader
+        eyebrowText={t.eyebrow}
+        heading={t.heading}
+        description={
+          <>
+            {t.greeting(nome)}
+            {empresa ? t.concludedFrom : "."}
+            {empresa && <strong>{empresa}</strong>}
+            {empresa && "."}
+          </>
+        }
+      />
 
-      <Preview>{t.preview(nome)}</Preview>
+      {/* Corpo */}
+      <Text style={bodyText}>{t.bodyIntro}</Text>
 
-      <Body style={main}>
-        <Container style={container}>
-          <EmailHeader
-            eyebrowText={t.eyebrow}
-            heading={t.heading}
-            description={
-              <>
-                {t.greeting(nome)}
-                {empresa ? t.concludedFrom : "."}
-                {empresa && <strong>{empresa}</strong>}
-                {empresa && "."}
-              </>
-            }
-          />
+      {reportUrl && <PrimaryAction href={reportUrl} label={t.reportLinkLabel} />}
 
-          {/* Corpo */}
-          <Text style={bodyText}>{t.bodyIntro}</Text>
+      {upgradeUrl && (
+        <EditorialBlock
+          eyebrowText={t.upgradeEyebrow}
+          title={t.upgradeTitle}
+          body={t.upgradeBody}
+          href={upgradeUrl}
+          linkLabel={t.upgradeButton}
+        />
+      )}
 
-          {reportUrl && <PrimaryAction href={reportUrl} label={t.reportLinkLabel} />}
-
-          {upgradeUrl && (
-            <EditorialBlock
-              eyebrowText={t.upgradeEyebrow}
-              title={t.upgradeTitle}
-              body={t.upgradeBody}
-              href={upgradeUrl}
-              linkLabel={t.upgradeButton}
-            />
-          )}
-
-          <SupportNote text={t.meetingNote} href={calendlyUrl} linkLabel={t.meetingLink} />
-
-          {/* Footer */}
-          <Hr style={hr} />
-
-          <Text style={footerDisclaimer}>{t.disclaimer}</Text>
-
-          <FooterContact />
-        </Container>
-      </Body>
-    </Html>
+      <SupportNote text={t.meetingNote} href={calendlyUrl} linkLabel={t.meetingLink} />
+    </EmailShell>
   );
 };
 
 export const template = {
   component: Email,
 
-  subject: (data: Record<string, any>) => {
-    const lang: Lang = data["lang"] ?? "pt";
-    const t = dict[lang] ?? dict.pt;
-    return data["empresa"] ? t.subjectWithCompany(data["empresa"]) : t.subjectWithoutCompany;
-  },
+  subject: assuntoPorEmpresa(dict),
 
   displayName: "Relatório indicativo (D+2)",
 

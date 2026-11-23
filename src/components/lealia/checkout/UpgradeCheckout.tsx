@@ -124,6 +124,21 @@ export function UpgradeCheckout({
   const s = c.summary;
   const compacto = layout === "stacked";
 
+  // Produto, referência e preço: no resumo lateral ou no topo do painel (layout compacto).
+  const produto = (
+    <div className="flex items-start justify-between gap-4">
+      <div>
+        <p className="text-sm">{s.product}</p>
+        {referencia && (
+          <p className="mt-1 text-xs font-light text-muted-foreground">
+            {s.reference}: <span className="font-mono text-foreground/80">{referencia}</span>
+          </p>
+        )}
+      </div>
+      <p className="serif-accent text-2xl text-accent">299 €</p>
+    </div>
+  );
+
   const resumo = compacto ? (
     <div className="w-full">
       <p className="flex">
@@ -138,17 +153,7 @@ export function UpgradeCheckout({
       <p className="mt-5 text-sm leading-relaxed font-light text-muted-foreground">{c.lead}</p>
 
       <div className="mt-8 border border-border bg-background/60 p-6">
-        <div className="flex items-start justify-between gap-4">
-          <div>
-            <p className="text-sm">{s.product}</p>
-            {referencia && (
-              <p className="mt-1 text-xs font-light text-muted-foreground">
-                {s.reference}: <span className="font-mono text-foreground/80">{referencia}</span>
-              </p>
-            )}
-          </div>
-          <p className="serif-accent text-2xl text-accent">299 €</p>
-        </div>
+        {produto}
         <p className="mt-3 text-[11px] tracking-wide uppercase text-muted-foreground">{c.priceNote}</p>
       </div>
 
@@ -172,19 +177,7 @@ export function UpgradeCheckout({
   const painel = (
     <div className="card-elegant p-6 shadow-[0_30px_60px_-30px_hsl(var(--primary)/0.35)] sm:p-8">
       {compacto && (
-        <div className="mb-6 border-b border-border pb-6">
-          <div className="flex items-start justify-between gap-4">
-            <div>
-              <p className="text-sm">{s.product}</p>
-              {referencia && (
-                <p className="mt-1 text-xs font-light text-muted-foreground">
-                  {s.reference}: <span className="font-mono text-foreground/80">{referencia}</span>
-                </p>
-              )}
-            </div>
-            <p className="serif-accent text-2xl text-accent">299 €</p>
-          </div>
-        </div>
+        <div className="mb-6 border-b border-border pb-6">{produto}</div>
       )}
       <p className="text-xs tracking-[0.2em] uppercase text-muted-foreground">{s.paymentTitle}</p>
 

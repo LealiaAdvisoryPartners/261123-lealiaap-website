@@ -2,7 +2,13 @@
 
 export type ReportLang = "pt" | "en" | "es";
 
-const LOCALE: Record<ReportLang, string> = { pt: "pt-PT", en: "en-GB", es: "es-ES" };
+export const LOCALE: Record<ReportLang, string> = { pt: "pt-PT", en: "en-GB", es: "es-ES" };
+
+/** `true` se `v` é um dos idiomas suportados. */
+export const ehIdioma = (v: unknown): v is ReportLang => v === "pt" || v === "en" || v === "es";
+
+/** Idioma suportado a partir de um valor qualquer (português por omissão). */
+export const idiomaDe = (v: unknown): ReportLang => (ehIdioma(v) ? v : "pt");
 
 const decimalSep = (lang: ReportLang) => (lang === "en" ? "." : ",");
 

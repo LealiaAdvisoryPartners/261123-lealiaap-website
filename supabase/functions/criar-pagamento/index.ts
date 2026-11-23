@@ -4,14 +4,13 @@
  * relatório ou o token público. Cria um registo `payments` "pending" ligado ao
  * `submission_id`, com uma referência curta enviada à Stripe.
  */
-import { createClient } from "npm:@supabase/supabase-js@2";
-import { corsHeaders, json } from "../_shared/valuation/cors.ts";
+import { json } from "../_shared/valuation/cors.ts";
+import { lerCorpo, preflight } from "../_shared/http.ts";
+import { adminClient, lerLeadPorRef, refValida } from "../_shared/supabase-admin.ts";
+import { ehIdioma } from "../_shared/valuation/report-i18n/format.ts";
+import { urlUpgrade } from "../_shared/valuation/valuation-email.ts";
 import { MOEDA, PRECO_RELATORIO_COMPLETO, criarSessaoCheckout, gerarOrderId } from "../_shared/payments/stripe.ts";
 import { registarEvento } from "../_shared/payments/orquestracao.ts";
-
-const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
-const SLUG = /^[a-z0-9-]{3,60}$/;
-const IDIOMAS = new Set(["pt", "en", "es"]);
 
 const texto = (v: unknown, max: number) => {
   const s = String(v ?? "").trim();
@@ -19,27 +18,23 @@ const texto = (v: unknown, max: number) => {
 };
 
 Deno.serve(async (req: Request) => {
-  if (req.method === "OPTIONS") return new Response(null, { headers: corsHeaders });
-  if (req.method !== "POST") return json({ ok: false, error: "Method not allowed" }, 405);
+  const recusa = preflight(req);
+  if (recusa) return recusa;
 
-  let body: Record<string, unknown>;
-  try {
-    body = await req.json();
-  } catch {
-    return json({ ok: false, erro: "invalido" }, 400);
-  }
+  const body = await lerCorpo(req, json({ ok: false, erro: "invalido" }, 400));
+  if (body instanceof Response) return body;
 
   const ref = String(body.ref ?? "").trim();
-  if (!ref || (!UUID.test(ref) && !SLUG.test(ref))) return json({ ok: false, erro: "referencia_invalida" }, 400);
+  if (!refValida(ref)) return json({ ok: false, erro: "referencia_invalida" }, 400);
 
-  const admin = createClient(Deno.env.get("SUPABASE_URL")!, Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!);
+  const admin = adminClient();
 
-  const coluna = UUID.test(ref) ? "relatorio_token" : "relatorio_slug";
-  const { data: lead, error } = await admin.from("leads").select("*").eq(coluna, ref).maybeSingle();
+  const { data: lead, error } = await lerLeadPorRef(admin, ref);
   if (error || !lead) return json({ ok: false, erro: "submissao_inexistente" }, 404);
   if (lead.status === "full_paid") return json({ ok: false, erro: "ja_pago" }, 409);
 
-  const idioma = IDIOMAS.has(String(body.idioma)) ? (String(body.idioma) as "pt" | "en" | "es") : (lead.idioma ?? "pt");
+  const idiomaPedido = String(body.idioma);
+  const idioma = ehIdioma(idiomaPedido) ? idiomaPedido : (lead.idioma ?? "pt");
   const base = (texto(body.origin, 200) ?? req.headers.get("origin") ?? "https://lealiaap.com").replace(/\/$/, "");
   const orderId = gerarOrderId();
   const nif = texto(body.nif, 20);
@@ -69,7 +64,7 @@ Deno.serve(async (req: Request) => {
   // O retorno devolve sempre o cliente ao checkout, nunca ao relatório
   // (que só é libertado no seu horário próprio).
   const refPublica = String(lead.relatorio_slug ?? lead.relatorio_token ?? "");
-  const checkout = `${base}/${idioma}/upgrade?ref=${encodeURIComponent(refPublica)}`;
+  const checkout = urlUpgrade(base, idioma, refPublica);
 
   try {
     const sessao = await criarSessaoCheckout({

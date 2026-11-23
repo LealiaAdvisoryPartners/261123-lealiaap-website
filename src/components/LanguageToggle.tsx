@@ -7,23 +7,20 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import { useLanguage } from "@/contexts/LanguageContext";
-import { buildPath, stripLanguage } from "@/lib/routing";
+import { HREFLANG } from "@/components/SEOHead";
+import { buildPath, LANGUAGE_LABELS, stripLanguage, type Language } from "@/lib/routing";
+
+// Ordem no menu (diferente de LANGUAGES).
+const MENU_ORDER: Language[] = ["en", "es", "pt"];
 
 const LanguageToggle = () => {
   const { language, setLanguage } = useLanguage();
   const navigate = useNavigate();
   const location = useLocation();
 
-  const languages = [
-    { code: "en", label: "EN" },
-    { code: "es", label: "ES" },
-    { code: "pt", label: "PT" },
-  ];
+  const otherLangs = MENU_ORDER.filter((l) => l !== language);
 
-  const activeLang = languages.find((l) => l.code === language);
-  const otherLangs = languages.filter((l) => l.code !== language);
-
-  const changeLanguage = (nextLang: "en" | "pt" | "es") => {
+  const changeLanguage = (nextLang: Language) => {
     // Update context (sets localStorage + nf_country cookie)
     setLanguage(nextLang);
 
@@ -43,24 +40,24 @@ const LanguageToggle = () => {
         <button
           className={`flex items-center gap-1 font-body font-medium transition-colors hover:text-accent text-foreground`}
         >
-          {activeLang?.code.toUpperCase()}
+          {LANGUAGE_LABELS[language]}
           <ChevronDown className="h-4 w-4" />
         </button>
       </DropdownMenuTrigger>
 
       <DropdownMenuContent align="end" className="min-w-fit w-auto">
         {otherLangs.map((lang) => (
-          <DropdownMenuItem key={lang.code} asChild className="hover:bg-transparent hover:text-accent focus:bg-transparent focus:text-accent cursor-pointer">
+          <DropdownMenuItem key={lang} asChild className="hover:bg-transparent hover:text-accent focus:bg-transparent focus:text-accent cursor-pointer">
             {/* Link real para a página equivalente; o clique mantém a navegação sem recarregar. */}
             <a
-              href={buildPath(lang.code as "en" | "pt" | "es", stripLanguage(location.pathname))}
-              hrefLang={lang.code === "en" ? "en" : lang.code === "pt" ? "pt-PT" : "es-ES"}
+              href={buildPath(lang, stripLanguage(location.pathname))}
+              hrefLang={HREFLANG[lang]}
               onClick={(e) => {
                 e.preventDefault();
-                changeLanguage(lang.code as "en" | "pt" | "es");
+                changeLanguage(lang);
               }}
             >
-              {lang.label}
+              {LANGUAGE_LABELS[lang]}
             </a>
           </DropdownMenuItem>
         ))}

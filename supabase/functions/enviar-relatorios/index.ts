@@ -1,8 +1,9 @@
 // Job diário (08:53 Lisboa): liberta os relatórios cuja hora (n+2) chegou —
 // completo para quem pagou antes, sample para quem não pagou.
 // Reservas atómicas garantem um único envio por lead, mesmo com sobreposição.
-import { createClient } from "npm:@supabase/supabase-js@2";
-import { corsHeaders, json } from "../_shared/valuation/cors.ts";
+import { json } from "../_shared/valuation/cors.ts";
+import { preflight } from "../_shared/http.ts";
+import { adminClient } from "../_shared/supabase-admin.ts";
 import { calcularExpiracaoRelatorio, HORA_ENVIO_LISBOA, horaLisboa } from "../_shared/valuation/report-schedule.ts";
 import { enviarResumoAvaliacao } from "../_shared/valuation/valuation-email.ts";
 import { entregarRelatorioCompleto, registarEvento, reservarEnvioResumo } from "../_shared/payments/orquestracao.ts";
@@ -10,8 +11,8 @@ import { entregarRelatorioCompleto, registarEvento, reservarEnvioResumo } from "
 const LOTE = 20;
 
 Deno.serve(async (req: Request) => {
-  if (req.method === "OPTIONS") return new Response(null, { headers: corsHeaders });
-  if (req.method !== "POST") return json({ ok: false, error: "Method not allowed" }, 405);
+  const recusa = preflight(req);
+  if (recusa) return recusa;
 
   // Agendador (pg_cron) autentica-se com a chave publicável; RELATORIOS_CRON_KEY
   // é a chave privilegiada (única que permite forçar fora da hora).
@@ -33,10 +34,7 @@ Deno.serve(async (req: Request) => {
     return json({ ok: true, ignorado: "fora_da_hora_lisboa" });
   }
 
-  const supabaseAdmin = createClient(
-    Deno.env.get("SUPABASE_URL")!,
-    Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!,
-  );
+  const supabaseAdmin = adminClient();
 
   const agora = new Date();
 

@@ -5,6 +5,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { ReportDocument } from "@/components/lealia/report";
 import { descarregarRelatorioPdf } from "@/lib/report-pdf";
 import { isLanguage } from "@/lib/routing";
+import { CALENDLY_URL } from "@/lib/calendly";
 import { reportPageCopy } from "@/translations/report-page";
 import type { ReportData } from "@core/report-data";
 
@@ -18,8 +19,6 @@ type RespostaOk = {
 };
 type RespostaErro = { ok: false; motivo?: string };
 type Resposta = RespostaOk | RespostaErro;
-
-const CALENDLY = "https://calendly.com/lealiaap-drp/valuationcall";
 
 const Relatorio = () => {
   const { token } = useParams<{ token: string }>();
@@ -99,7 +98,7 @@ const Relatorio = () => {
           <p className="text-sm text-muted-foreground">{texto}</p>
           <div className="flex flex-wrap items-center justify-center gap-3">
             {expirado && (
-              <a href={CALENDLY} target="_blank" rel="noreferrer" className="btn-primary">
+              <a href={CALENDLY_URL} target="_blank" rel="noreferrer" className="btn-primary">
                 {c.schedule}
               </a>
             )}

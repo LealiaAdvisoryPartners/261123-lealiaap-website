@@ -10,7 +10,6 @@ export type StepProps = {
   copy: FormCopy;
   opt: (v: string) => string;
   err: (k: keyof FormState) => string | undefined;
-  errors: FormErrors;
   subindustrias: string[];
   anoLabel: (i: 1 | 2 | 3) => string;
 };

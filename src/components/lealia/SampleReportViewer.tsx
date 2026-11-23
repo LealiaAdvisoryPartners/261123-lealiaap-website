@@ -2,7 +2,7 @@ import { lazy, Suspense, useEffect, useState } from "react";
 import { X } from "lucide-react";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { pageCopy } from "@/translations/valuation-page";
-import type { Language } from "@/contexts/language-context";
+import { LANGUAGE_LABELS, type Language } from "@/lib/routing";
 // pdf.js só é descarregado quando o visualizador abre.
 const PdfCanvasPages = lazy(() => import("./PdfCanvasPages").then((m) => ({ default: m.PdfCanvasPages })));
 
@@ -11,8 +11,6 @@ const PDFS: Record<Language, string> = {
   en: "/sample-report/sample-report-en.pdf",
   es: "/sample-report/sample-report-es.pdf",
 };
-
-const LABELS: Record<Language, string> = { pt: "PT", en: "EN", es: "ES" };
 
 type Props = { open: boolean; onClose: () => void };
 
@@ -59,7 +57,7 @@ export function SampleReportViewer({ open, onClose }: Props) {
                     : "text-muted-foreground hover:text-foreground"
                 }`}
               >
-                {LABELS[l]}
+                {LANGUAGE_LABELS[l]}
               </button>
             ))}
           </div>

@@ -1,7 +1,7 @@
 import type { ReportData } from "@core/report-data";
 import { formatEUR } from "@core/valuation";
-import { t, type ReportLang, groupThousandsLang, formatPercentLang, formatMultipleLang, formatFactor3Lang } from "@core/report-i18n";
-import { Page, H } from "./primitives";
+import { t, type ReportLang, formatPercentLang, formatMultipleLang, formatFactor3Lang } from "@core/report-i18n";
+import { Page, H, kEurFmt } from "./primitives";
 
 type Dcf = NonNullable<ReportData["dcf"]>;
 type DcfAno = Dcf["anos"][number];
@@ -24,7 +24,7 @@ function MapaTabela({
   head?: boolean;
   lang: ReportLang;
 }) {
-  const kEur = (v: number) => groupThousandsLang(v / 1000, lang);
+  const kEur = kEurFmt(lang);
   const dictDcf = t(lang).doc.dcf;
   return (
     <table className="report-table report-table-compact report-dcf-map">

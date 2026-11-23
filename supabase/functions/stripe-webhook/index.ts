@@ -3,8 +3,9 @@
  * Não confia no payload: relê a sessão na API da Stripe com a chave secreta e só
  * confirma se estiver paga. Confirmação idempotente (repetições não reenviam nada).
  */
-import { createClient } from "npm:@supabase/supabase-js@2";
 import { corsHeaders } from "../_shared/valuation/cors.ts";
+import { lerCorpo, preflight } from "../_shared/http.ts";
+import { adminClient } from "../_shared/supabase-admin.ts";
 import { obterSessao } from "../_shared/payments/stripe.ts";
 import { confirmarPagamento } from "../_shared/payments/orquestracao.ts";
 
@@ -12,15 +13,14 @@ const resposta = (corpo: string, status = 200) =>
   new Response(corpo, { status, headers: { ...corsHeaders, "Content-Type": "text/plain" } });
 
 Deno.serve(async (req: Request) => {
-  if (req.method === "OPTIONS") return new Response(null, { headers: corsHeaders });
-  if (req.method !== "POST") return resposta("method not allowed", 405);
+  const recusa = preflight(req, resposta("method not allowed", 405));
+  if (recusa) return recusa;
 
-  let evento: { type?: string; data?: { object?: { id?: string; object?: string } } };
-  try {
-    evento = await req.json();
-  } catch {
-    return resposta("invalid", 400);
-  }
+  const evento = await lerCorpo<{ type?: string; data?: { object?: { id?: string; object?: string } } }>(
+    req,
+    resposta("invalid", 400),
+  );
+  if (evento instanceof Response) return evento;
 
   const objeto = evento.data?.object;
   if (objeto?.object !== "checkout.session" || !objeto.id?.startsWith("cs_")) return resposta("ignored");
@@ -28,7 +28,7 @@ Deno.serve(async (req: Request) => {
   try {
     const sessao = await obterSessao(objeto.id);
     if (!sessao.pago || !sessao.orderId) return resposta("not paid");
-    const admin = createClient(Deno.env.get("SUPABASE_URL")!, Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!);
+    const admin = adminClient();
     const r = await confirmarPagamento(admin, sessao.orderId, {
       requestId: sessao.id,
       montante: sessao.montante,

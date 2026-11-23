@@ -1,10 +1,11 @@
+import type { Language } from "@/lib/routing";
 import { Field } from "../fields";
 import { emailOk } from "../state";
 import type { FormErrors, StepDef } from "../types";
 
 export const contacto: StepDef = {
   id: "contacto",
-  Component({ form, set, copy, err, errors }) {
+  Component({ form, set, copy, err }) {
     return (
       <div className="grid gap-6 sm:grid-cols-2">
         <Field label={copy.fields.nome} error={err("nome")} htmlFor="nome">
@@ -52,7 +53,7 @@ export const contacto: StepDef = {
               id="idiomaRelatorio"
               className="field-input"
               value={form.idioma}
-              onChange={(e) => set("idioma", e.target.value as "pt" | "en" | "es")}
+              onChange={(e) => set("idioma", e.target.value as Language)}
             >
               <option value="pt">Português</option>
               <option value="en">English</option>
@@ -71,7 +72,7 @@ export const contacto: StepDef = {
             />
             <span>{copy.fields.consentimento}</span>
           </label>
-          {err("consentimento_rgpd") && <p className="mt-2 text-xs text-destructive">{errors.consentimento_rgpd}</p>}
+          {err("consentimento_rgpd") && <p className="mt-2 text-xs text-destructive">{err("consentimento_rgpd")}</p>}
         </div>
       </div>
     );

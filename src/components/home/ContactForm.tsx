@@ -1,44 +1,113 @@
-import { useRef } from "react";
+import { useId, useRef, useState, type ChangeEvent, type FormEvent, type MouseEvent } from "react";
 import { motion } from "framer-motion";
 import { pushEvent, pushGenerateLead } from "@/lib/tracking/datalayer";
 import { getAttribution } from "@/lib/tracking/attribution";
-import { useForm } from "react-hook-form";
-import { zodResolver } from "@hookform/resolvers/zod";
-import * as z from "zod";
 import { Button } from "@/components/ui/button";
-import {
-  Form,
-  FormControl,
-  FormField,
-  FormItem,
-  FormLabel,
-  FormMessage,
-} from "@/components/ui/form";
-import { Input } from "@/components/ui/input";
-import { Textarea } from "@/components/ui/textarea";
 import { useToast } from "@/hooks/use-toast";
 import { useLanguage } from "@/contexts/LanguageContext";
+import { cn } from "@/lib/utils";
+
+type Values = { name: string; email: string; company: string; message: string };
+type FieldName = keyof Values;
+type Errors = Partial<Record<FieldName, string>>;
+type Control = HTMLInputElement | HTMLTextAreaElement;
+
+/** Ordem dos campos: é a ordem do envio e a do foco no primeiro erro. */
+const FIELDS: FieldName[] = ["name", "email", "company", "message"];
+const EMPTY: Values = { name: "", email: "", company: "", message: "" };
+
+// Mesma expressão que z.string().email() (zod 3).
+const EMAIL_RE = /^(?!\.)(?!.*\.\.)([A-Z0-9_'+\-.]*)[A-Z0-9_+-]@([A-Z0-9][A-Z0-9-]*\.)+[A-Z]{2,}$/i;
+
+const fieldError = (name: FieldName, value: string, t: (key: string) => string): string | undefined => {
+  if (name === "name" && value.length < 2) return t("contact.name.error");
+  if (name === "email" && !EMAIL_RE.test(value)) return t("contact.email.error");
+  if (name === "message" && value.length < 10) return t("contact.message.error");
+  return undefined;
+};
+
+const LABEL_CLASS = "text-sm font-medium leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-70";
+const LABEL_EXTRA = "text-xs uppercase tracking-[0.2em] text-muted-foreground font-medium";
+const INPUT_CLASS = cn(
+  "flex h-10 w-full rounded-md border border-input bg-background px-3 py-2 text-base ring-offset-background file:border-0 file:bg-transparent file:text-sm file:font-medium file:text-foreground placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50 md:text-sm",
+  "rounded-lg border-border/70 h-12",
+);
+const TEXTAREA_CLASS = cn(
+  "flex min-h-[80px] w-full rounded-md border border-input bg-background px-3 py-2 text-sm ring-offset-background placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50",
+  "min-h-[140px] rounded-lg border-border/70",
+);
+
+/** Duplo clique no rótulo não seleciona texto (comportamento do Radix Label). */
+const noDoubleClickSelect = (event: MouseEvent<HTMLLabelElement>) => {
+  if ((event.target as HTMLElement).closest("button, input, select, textarea")) return;
+  if (!event.defaultPrevented && event.detail > 1) event.preventDefault();
+};
+
+function ContactField({
+  name,
+  label,
+  required,
+  placeholder,
+  multiline,
+  value,
+  error,
+  onChange,
+  controlRef,
+}: {
+  name: FieldName;
+  label: string;
+  required?: boolean;
+  placeholder: string;
+  multiline?: boolean;
+  value: string;
+  error: string | undefined;
+  onChange: (e: ChangeEvent<Control>) => void;
+  controlRef: (el: Control | null) => void;
+}) {
+  const formItemId = `${useId()}-form-item`;
+  const control = {
+    placeholder,
+    name,
+    value,
+    onChange,
+    id: formItemId,
+    "aria-describedby": error ? `${formItemId}-description ${formItemId}-message` : `${formItemId}-description`,
+    "aria-invalid": !!error,
+  };
+
+  return (
+    <div className="space-y-2">
+      <label
+        className={cn(LABEL_CLASS, cn(error && "text-destructive", LABEL_EXTRA))}
+        htmlFor={formItemId}
+        onMouseDown={noDoubleClickSelect}
+      >
+        {label}
+        {required && " *"}
+      </label>
+      {multiline ? (
+        <textarea className={TEXTAREA_CLASS} ref={controlRef} {...control} />
+      ) : (
+        <input className={INPUT_CLASS} ref={controlRef} {...control} />
+      )}
+      {error && (
+        <p id={`${formItemId}-message`} className="text-sm font-medium text-destructive">
+          {error}
+        </p>
+      )}
+    </div>
+  );
+}
 
 const ContactForm = () => {
   const { toast } = useToast();
   const { t } = useLanguage();
-  
-  const formSchema = z.object({
-    name: z.string().min(2, t("contact.name.error")),
-    email: z.string().email(t("contact.email.error")),
-    company: z.string().optional(),
-    message: z.string().min(10, t("contact.message.error")),
-  });
-  
-  const form = useForm<z.infer<typeof formSchema>>({
-    resolver: zodResolver(formSchema),
-    defaultValues: {
-      name: "",
-      email: "",
-      company: "",
-      message: "",
-    },
-  });
+
+  const [values, setValues] = useState<Values>(EMPTY);
+  const [errors, setErrors] = useState<Errors>({});
+  const controls = useRef<Partial<Record<FieldName, Control | null>>>({});
+  // Depois da primeira tentativa de envio, cada alteração volta a validar o campo.
+  const submetido = useRef(false);
 
   const iniciado = useRef(false);
   const onStart = () => {
@@ -47,7 +116,13 @@ const ContactForm = () => {
     pushEvent("form_start", { form_name: "contact" });
   };
 
-  const onSubmit = async (values: z.infer<typeof formSchema>) => {
+  const onChange = (name: FieldName) => (e: ChangeEvent<Control>) => {
+    const value = e.target.value;
+    setValues((v) => ({ ...v, [name]: value }));
+    if (submetido.current) setErrors((errs) => ({ ...errs, [name]: fieldError(name, value, t) }));
+  };
+
+  const onSubmit = async (values: Values) => {
     const formData = new FormData();
     formData.append('form-name', 'contact');
     Object.entries(values).forEach(([key, value]) => {
@@ -61,7 +136,7 @@ const ContactForm = () => {
       const response = await fetch(window.location.pathname || '/', {
         method: 'POST',
         headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-        body: new URLSearchParams(formData as any),
+        body: new URLSearchParams(formData as unknown as Record<string, string>),
       });
 
       if (response.ok) {
@@ -71,7 +146,8 @@ const ContactForm = () => {
           title: t("contact.success.title"),
           description: t("contact.success.desc"),
         });
-        form.reset();
+        setValues(EMPTY);
+        setErrors({});
         iniciado.current = false;
       } else {
         pushEvent("form_error", { form_name: "contact" });
@@ -90,6 +166,34 @@ const ContactForm = () => {
       });
     }
   };
+
+  const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    const next: Errors = {};
+    for (const name of FIELDS) {
+      const error = fieldError(name, values[name], t);
+      if (error) next[name] = error;
+    }
+    setErrors(next);
+    const first = FIELDS.find((name) => next[name]);
+    if (first) {
+      pushEvent("form_error", { form_name: "contact" });
+      controls.current[first]?.focus();
+    } else {
+      await onSubmit(values);
+    }
+    submetido.current = true;
+  };
+
+  const field = (name: FieldName) => ({
+    name,
+    value: values[name],
+    error: errors[name],
+    onChange: onChange(name),
+    controlRef: (el: Control | null) => {
+      controls.current[name] = el;
+    },
+  });
 
   return (
     <section id="contact" className="relative overflow-hidden">
@@ -128,73 +232,21 @@ const ContactForm = () => {
           </div>
 
           <div className="relative gradient-border p-8 md:p-10" style={{ boxShadow: "var(--shadow-elegant)" }}>
-            <Form {...form}>
-              <form
-                onSubmit={form.handleSubmit(onSubmit, () => pushEvent("form_error", { form_name: "contact" }))}
-                onFocusCapture={onStart}
-                className="space-y-6"
-              >
-                <FormField
-                  control={form.control}
-                  name="name"
-                  render={({ field }) => (
-                    <FormItem>
-                      <FormLabel className="text-xs uppercase tracking-[0.2em] text-muted-foreground font-medium">{t("contact.name")} *</FormLabel>
-                      <FormControl>
-                        <Input placeholder={t("contact.name.placeholder")} {...field} className="rounded-lg border-border/70 h-12" />
-                      </FormControl>
-                      <FormMessage />
-                    </FormItem>
-                  )}
-                />
-                <FormField
-                  control={form.control}
-                  name="email"
-                  render={({ field }) => (
-                    <FormItem>
-                      <FormLabel className="text-xs uppercase tracking-[0.2em] text-muted-foreground font-medium">{t("contact.email")} *</FormLabel>
-                      <FormControl>
-                        <Input placeholder={t("contact.email.placeholder")} {...field} className="rounded-lg border-border/70 h-12" />
-                      </FormControl>
-                      <FormMessage />
-                    </FormItem>
-                  )}
-                />
-                <FormField
-                  control={form.control}
-                  name="company"
-                  render={({ field }) => (
-                    <FormItem>
-                      <FormLabel className="text-xs uppercase tracking-[0.2em] text-muted-foreground font-medium">{t("contact.company")}</FormLabel>
-                      <FormControl>
-                        <Input placeholder={t("contact.company.placeholder")} {...field} className="rounded-lg border-border/70 h-12" />
-                      </FormControl>
-                      <FormMessage />
-                    </FormItem>
-                  )}
-                />
-                <FormField
-                  control={form.control}
-                  name="message"
-                  render={({ field }) => (
-                    <FormItem>
-                      <FormLabel className="text-xs uppercase tracking-[0.2em] text-muted-foreground font-medium">{t("contact.message")} *</FormLabel>
-                      <FormControl>
-                        <Textarea
-                          placeholder={t("contact.message.placeholder")}
-                          className="min-h-[140px] rounded-lg border-border/70"
-                          {...field}
-                        />
-                      </FormControl>
-                      <FormMessage />
-                    </FormItem>
-                  )}
-                />
-                <Button type="submit" className="btn-gold w-full h-12">
-                  {t("contact.submit")}
-                </Button>
-              </form>
-            </Form>
+            <form onSubmit={handleSubmit} onFocusCapture={onStart} className="space-y-6">
+              <ContactField {...field("name")} label={t("contact.name")} required placeholder={t("contact.name.placeholder")} />
+              <ContactField {...field("email")} label={t("contact.email")} required placeholder={t("contact.email.placeholder")} />
+              <ContactField {...field("company")} label={t("contact.company")} placeholder={t("contact.company.placeholder")} />
+              <ContactField
+                {...field("message")}
+                label={t("contact.message")}
+                required
+                multiline
+                placeholder={t("contact.message.placeholder")}
+              />
+              <Button type="submit" className="btn-gold w-full h-12">
+                {t("contact.submit")}
+              </Button>
+            </form>
           </div>
         </motion.div>
       </div>

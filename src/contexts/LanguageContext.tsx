@@ -3,8 +3,8 @@ import { useLocation } from "react-router-dom";
 import { en } from "@/translations/en";
 import { pt } from "@/translations/pt";
 import { es } from "@/translations/es";
-import { getLanguageFromPath } from "@/lib/routing";
-import { LanguageContext, useLanguage, type Language } from "./language-context";
+import { getLanguageFromPath, isLanguage, type Language } from "@/lib/routing";
+import { LanguageContext, useLanguage } from "./language-context";
 
 export { useLanguage };
 
@@ -14,22 +14,25 @@ const translations = {
   es,
 };
 
+/** Idioma do caminho; sem prefixo, o último escolhido (localStorage) ou "en". */
+const resolveLanguage = (pathname: string): Language => {
+  const pathLang = getLanguageFromPath(pathname);
+  if (pathLang) return pathLang;
+  if (typeof window !== "undefined") {
+    const saved = window.localStorage.getItem("language");
+    if (isLanguage(saved)) return saved;
+  }
+  return "en";
+};
+
 export const LanguageProvider: React.FC<{ children: React.ReactNode }> = ({
   children,
 }) => {
   const location = useLocation();
-  const [language, setLanguageState] = useState<Language>(() => {
-    // Initialize synchronously from URL so the first render matches the active
-    // language. Otherwise titles re-animate when the language switches in the
-    // post-mount effect below.
-    const pathLang = getLanguageFromPath(location.pathname);
-    if (pathLang) return pathLang;
-    if (typeof window !== "undefined") {
-      const saved = window.localStorage.getItem("language") as Language | null;
-      if (saved === "en" || saved === "pt" || saved === "es") return saved;
-    }
-    return "en";
-  });
+  // Initialize synchronously from URL so the first render matches the active
+  // language. Otherwise titles re-animate when the language switches in the
+  // post-mount effect below.
+  const [language, setLanguageState] = useState<Language>(() => resolveLanguage(location.pathname));
 
 
   const setLanguage = (lang: Language) => {
@@ -51,19 +54,9 @@ export const LanguageProvider: React.FC<{ children: React.ReactNode }> = ({
 
   // Sync language with URL path changes
   useEffect(() => {
+    setLanguageState(resolveLanguage(location.pathname));
     const pathLang = getLanguageFromPath(location.pathname);
-    if (pathLang) {
-      setLanguageState(pathLang);
-      localStorage.setItem("language", pathLang);
-    } else {
-      // If no language in path, check localStorage
-      const saved = localStorage.getItem("language") as Language | null;
-      if (saved && (saved === "en" || saved === "pt" || saved === "es")) {
-        setLanguageState(saved);
-      } else {
-        setLanguageState("en");
-      }
-    }
+    if (pathLang) localStorage.setItem("language", pathLang);
   }, [location.pathname]);
 
   const t = (key: string): string => {

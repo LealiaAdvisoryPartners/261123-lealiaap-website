@@ -8,6 +8,7 @@
  */
 import type { SupabaseClient } from "npm:@supabase/supabase-js@2";
 import { enviarPagamentoConfirmado, enviarRelatorioCompleto, notificarEquipaPagamento } from "../valuation/valuation-email.ts";
+import { relatorioLiberado } from "../valuation/report-schedule.ts";
 
 export type EventoSubmissao =
   | "submission_created"
@@ -125,11 +126,10 @@ export async function confirmarPagamento(
   const { data: lead } = await admin.from("leads").select("*").eq("id", pagamento.submission_id).maybeSingle();
   if (lead) {
     const linha = lead as Record<string, unknown>;
-    const libertacao = linha["email_relatorio_agendado_para"] as string | null;
     // Pago antes da hora de libertação (n+2 às 08:53 Lisboa): entrega fica para o job.
     // Pago depois: comprovativo de pagamento e, logo a seguir, a entrega do relatório.
     const pago = { ...pagamento, paid_at: agora } as Record<string, unknown>;
-    const disponivel = !libertacao || new Date(libertacao) <= new Date();
+    const disponivel = relatorioLiberado(linha["email_relatorio_agendado_para"] as string | null);
     await enviarPagamentoConfirmado(linha, pago, disponivel);
     if (disponivel) await entregarRelatorioCompleto(admin, linha, pago);
     await notificarEquipaPagamento(linha, pagamento as Record<string, unknown>, urlRelatorioCompleto(linha));

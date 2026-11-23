@@ -5,28 +5,8 @@ import { ArrowUpRight, Mail, Linkedin } from "lucide-react";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { buildPath } from "@/lib/routing";
 import { Magnetic } from "@/components/motion/MagneticButton";
-import { parseInline } from "@/components/home/textParsing";
-import teamMember1 from "@/assets/Ricardo_cut.jpeg";
-import teamMember2 from "@/assets/Duarte_cut.jpeg";
-
-const teamMembers = [
-  {
-    id: "ricardo-nascimento-ferreira",
-    name: "Ricardo Nascimento Ferreira",
-    image: teamMember1,
-    email: "ricardo.ferreira@lealiaap.com",
-    linkedin: "https://www.linkedin.com/in/ricardo-a-n-ferreira/",
-  },
-  {
-    id: "duarte-rocha-pereira",
-    name: "Duarte Rocha Pereira",
-    image: teamMember2,
-    email: "duarte.pereira@lealiaap.com",
-    linkedin: "https://www.linkedin.com/in/duarte-rocha-pereira/",
-  },
-];
-
-type TeamMember = (typeof teamMembers)[number];
+import { InlineText } from "@/components/home/InlineText";
+import { TEAM, linkedinUrl, type TeamMember } from "@/lib/team";
 
 const TeamCard = ({ member, index, role, href }: { member: TeamMember; index: number; role: string; href: string }) => {
   const ref = useRef<HTMLDivElement>(null);
@@ -64,7 +44,7 @@ const TeamCard = ({ member, index, role, href }: { member: TeamMember; index: nu
               <a href={`mailto:${member.email}`} onClick={(e) => e.stopPropagation()} className="inline-flex items-center justify-center w-8 h-8 rounded-full border border-primary-foreground/30 text-primary-foreground hover:bg-accent hover:border-accent hover:text-accent-foreground transition-all duration-500" aria-label="Email">
                 <Mail className="w-3.5 h-3.5" strokeWidth={1.5} />
               </a>
-              <a href={member.linkedin} target="_blank" rel="noopener noreferrer" onClick={(e) => e.stopPropagation()} className="inline-flex items-center justify-center w-8 h-8 rounded-full border border-primary-foreground/30 text-primary-foreground hover:bg-accent hover:border-accent hover:text-accent-foreground transition-all duration-500" aria-label="LinkedIn">
+              <a href={linkedinUrl(member)} target="_blank" rel="noopener noreferrer" onClick={(e) => e.stopPropagation()} className="inline-flex items-center justify-center w-8 h-8 rounded-full border border-primary-foreground/30 text-primary-foreground hover:bg-accent hover:border-accent hover:text-accent-foreground transition-all duration-500" aria-label="LinkedIn">
                 <Linkedin className="w-3.5 h-3.5" strokeWidth={1.5} />
               </a>
             </div>
@@ -93,14 +73,7 @@ const TeamSection = () => {
             className="font-heading text-primary-foreground mt-4"
             style={{ fontSize: "clamp(1.75rem, 4vw, 3.25rem)", fontWeight: 300, letterSpacing: "-0.025em" }}
           >
-            {parseInline(t("home.team.heading")).map((seg, i) => (
-              <span
-                key={i}
-                className={`${seg.italic ? "serif-accent" : ""} ${seg.gold ? "text-accent" : ""}`}
-              >
-                {seg.text}
-              </span>
-            ))}
+            <InlineText text={t("home.team.heading")} />
           </h3>
           <p className="text-primary-foreground/65 mt-5 text-base max-w-xl leading-relaxed" style={{ fontWeight: 300 }}>
             {t("team.subtitle")}
@@ -108,7 +81,7 @@ const TeamSection = () => {
         </motion.div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-10 max-w-3xl mx-auto">
-          {teamMembers.map((m, i) => (
+          {TEAM.map((m, i) => (
             <TeamCard key={m.id} member={m} index={i} role={t("teampage.role")} href={`${buildPath(language, "/team")}#${m.id}`} />
           ))}
         </div>

@@ -2,43 +2,29 @@
 // slug or legacy uuid). Public callers only ever get the "teaser" version, unless
 // they present the correct admin key (`chave`), in which case they get the "completo"
 // version. Never exposes email/telefone/relatorio_token_admin.
-import { createClient } from "npm:@supabase/supabase-js@2";
-import { corsHeaders, json } from "../_shared/valuation/cors.ts";
+import { json } from "../_shared/valuation/cors.ts";
+import { lerCorpo, preflight } from "../_shared/http.ts";
+import { UUID, adminClient, lerLeadPorRef, refValida } from "../_shared/supabase-admin.ts";
 import { buildReportFromLead, redigirRelatorioTeaser, type ReportData, type ReportLead } from "../_shared/valuation/report-data/index.ts";
 
-const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
-const SLUG = /^[a-z0-9-]{3,60}$/;
-
 Deno.serve(async (req: Request) => {
-  if (req.method === "OPTIONS") return new Response(null, { headers: corsHeaders });
-  if (req.method !== "POST") return json({ ok: false, error: "Method not allowed" }, 405);
+  const recusa = preflight(req);
+  if (recusa) return recusa;
 
-  let body: Record<string, unknown>;
-  try {
-    body = await req.json();
-  } catch {
-    return json({ ok: false, motivo: "invalido" }, 400);
-  }
+  const body = await lerCorpo(req, json({ ok: false, motivo: "invalido" }, 400));
+  if (body instanceof Response) return body;
   if (!body || typeof body !== "object") return json({ ok: false, motivo: "invalido" }, 400);
 
   const token = String(body.token ?? "").trim();
-  if (!token || (!UUID.test(token) && !SLUG.test(token))) {
+  if (!refValida(token)) {
     return json({ ok: false, motivo: "invalido" }, 400);
   }
   const chaveBruta = typeof body.chave === "string" ? body.chave : null;
   const chave = chaveBruta && UUID.test(chaveBruta) ? chaveBruta : null;
 
-  const supabaseAdmin = createClient(
-    Deno.env.get("SUPABASE_URL")!,
-    Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!,
-  );
+  const supabaseAdmin = adminClient();
 
-  const coluna = UUID.test(token) ? "relatorio_token" : "relatorio_slug";
-  const { data: lead, error } = await supabaseAdmin
-    .from("leads")
-    .select("*")
-    .eq(coluna, token)
-    .maybeSingle();
+  const { data: lead, error } = await lerLeadPorRef(supabaseAdmin, token);
 
   if (error || !lead) return json({ ok: false, motivo: "inexistente" });
 

@@ -1,6 +1,6 @@
 import * as React from "react";
 import logo from "@/assets/lealia-logo.png";
-import { t, type ReportLang } from "@core/report-i18n";
+import { t, type ReportLang, groupThousandsLang } from "@core/report-i18n";
 
 export const EmpresaContext = React.createContext<string>("");
 
@@ -33,6 +33,15 @@ export function Page({
       </footer>
     </section>
   );
+}
+
+/** Formatador de valores em milhares de euros (sem sufixo), agrupados conforme o idioma. */
+export const kEurFmt = (lang: ReportLang) => (v: number) => groupThousandsLang(v / 1000, lang);
+
+/** Texto com a última frase (depois do último ". ") a negrito. */
+export function BoldLastSentence({ text }: { text: string }) {
+  const i = text.lastIndexOf(". ");
+  return i < 0 ? <>{text}</> : <>{text.slice(0, i + 1)} <strong>{text.slice(i + 2)}</strong></>;
 }
 
 export const H = ({ children, className }: { children: React.ReactNode; className?: string }) => (

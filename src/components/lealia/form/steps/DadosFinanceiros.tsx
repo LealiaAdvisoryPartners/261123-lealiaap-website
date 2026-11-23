@@ -6,7 +6,7 @@ import type { FormErrors, FormState, StepDef } from "../types";
 
 export const dadosFinanceiros: StepDef = {
   id: "dados-financeiros",
-  Component({ form, set, copy, err, anoLabel }) {
+  Component({ form, set, copy, opt, err, anoLabel }) {
     return (
       <div className="space-y-8">
         <div className="grid gap-6 sm:grid-cols-2">
@@ -30,7 +30,7 @@ export const dadosFinanceiros: StepDef = {
               value={form.tipo_periodo}
               onChange={(v) => set("tipo_periodo", v)}
               options={TIPOS_PERIODO}
-              opt={(v) => copy.options[v] ?? v}
+              opt={opt}
               placeholder={copy.selectPlaceholder}
             />
           </Field>

@@ -1,6 +1,7 @@
 import { motion } from "framer-motion";
 import { Link } from "react-router-dom";
 import SEOHead from "@/components/SEOHead";
+import { LegalHero } from "@/components/PageHero";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { buildPath } from "@/lib/routing";
 import { termsContent } from "@/translations/terms";
@@ -31,18 +32,7 @@ const Terms = () => {
     <>
       <SEOHead slug="terms" />
 
-      <section className="relative overflow-hidden grain" style={{ background: "var(--gradient-hero)" }}>
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 pt-32 md:pt-40 pb-16 md:pb-20 relative z-10">
-          <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8 }}>
-            <span className="eyebrow mb-6">{content.eyebrow}</span>
-            <h1 className="text-5xl md:text-6xl font-heading font-light text-primary tracking-tight leading-[1.05] mt-6 mb-6">
-              <span className="serif-accent text-accent">{content.title.split(" ")[0]}</span>{" "}
-              {content.title.split(" ").slice(1).join(" ")}
-            </h1>
-            <p className="text-sm text-muted-foreground font-body font-light tracking-wide">{content.lastUpdated}</p>
-          </motion.div>
-        </div>
-      </section>
+      <LegalHero eyebrow={content.eyebrow} title={content.title} lastUpdated={content.lastUpdated} />
 
       <section className="py-16 md:py-24">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">

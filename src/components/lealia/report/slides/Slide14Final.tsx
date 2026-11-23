@@ -1,6 +1,8 @@
 import logo from "@/assets/lealia-logo.png";
 import type { ReportData } from "@core/report-data";
 import { type ReportLang, t } from "@core/report-i18n";
+import { CALENDLY_URL } from "@/lib/calendly";
+import { TEAM } from "@/lib/team";
 import { Page } from "../primitives";
 
 export function Slide14Final({ d, lang }: { d: ReportData; lang: ReportLang }) {
@@ -16,7 +18,7 @@ export function Slide14Final({ d, lang }: { d: ReportData; lang: ReportLang }) {
             <strong>{dict.p14.proximoPassoTitulo}</strong>
             <p>{dict.p14.proximoPassoDesc}</p>
             <a
-              href="https://calendly.com/lealiaap-drp/valuationcall"
+              href={CALENDLY_URL}
               target="_blank"
               rel="noreferrer"
               className="report-next-step-btn"
@@ -48,41 +50,25 @@ export function Slide14Final({ d, lang }: { d: ReportData; lang: ReportLang }) {
         <div className="report-final-right">
           <span className="report-final-eyebrow">{dict.p14.contactos}</span>
 
-          <div className="report-contact-card">
-            <strong>Ricardo Nascimento Ferreira</strong>
-            <span>{dict.p14.managingPartner}</span>
-            <ul className="report-contact-list">
-              <li>
-                <a href="mailto:ricardo.ferreira@lealiaap.com">ricardo.ferreira@lealiaap.com</a>
-              </li>
-              <li>
-                <a href="tel:+351917179408">+351 917 179 408</a>
-              </li>
-              <li>
-                <a href="https://www.linkedin.com/in/ricardo-a-n-ferreira" target="_blank" rel="noreferrer">
-                  linkedin.com/in/ricardo-a-n-ferreira
-                </a>
-              </li>
-            </ul>
-          </div>
-
-          <div className="report-contact-card">
-            <strong>Duarte Rocha Pereira</strong>
-            <span>{dict.p14.managingPartner}</span>
-            <ul className="report-contact-list">
-              <li>
-                <a href="mailto:duarte.pereira@lealiaap.com">duarte.pereira@lealiaap.com</a>
-              </li>
-              <li>
-                <a href="tel:+351935882323">+351 935 882 323</a>
-              </li>
-              <li>
-                <a href="https://www.linkedin.com/in/duarte-rocha-pereira" target="_blank" rel="noreferrer">
-                  linkedin.com/in/duarte-rocha-pereira
-                </a>
-              </li>
-            </ul>
-          </div>
+          {TEAM.map((m) => (
+            <div key={m.id} className="report-contact-card">
+              <strong>{m.name}</strong>
+              <span>{dict.p14.managingPartner}</span>
+              <ul className="report-contact-list">
+                <li>
+                  <a href={`mailto:${m.email}`}>{m.email}</a>
+                </li>
+                <li>
+                  <a href={`tel:${m.phone}`}>{m.phoneDisplay}</a>
+                </li>
+                <li>
+                  <a href={`https://www.linkedin.com/in/${m.linkedinHandle}`} target="_blank" rel="noreferrer">
+                    {`linkedin.com/in/${m.linkedinHandle}`}
+                  </a>
+                </li>
+              </ul>
+            </div>
+          ))}
 
           <p className="report-closing-note">{dict.p14.notaFinal(d.empresa)}</p>
         </div>

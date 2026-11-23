@@ -31,6 +31,9 @@ export const FONT = "-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helv
 
 export const LOGO_URL = "https://www.lealiaap.com/email-logo.png";
 
+/** Agendamento de reunião de avaliação (Calendly), usado nos e-mails a clientes. */
+export const CALENDLY_URL = "https://calendly.com/lealiaap-drp/valuationcall";
+
 // -----------------------------------------------------------------------------
 // Estilos partilhados
 // -----------------------------------------------------------------------------
@@ -527,6 +530,79 @@ export const SupportNote = ({ text, href, linkLabel }: { text: React.ReactNode; 
     <Link href={href} style={{ ...reportLink, fontWeight: 500 }}>{linkLabel}</Link>
   </Text>
 );
+
+/** Estrutura comum de todos os e-mails: documento, pré-visualização, cartão e rodapé. */
+export const EmailShell = ({
+  lang,
+  preview,
+  footer,
+  children,
+}: {
+  lang: string;
+  preview: React.ReactNode;
+  footer: React.ReactNode;
+  children: React.ReactNode;
+}) => (
+  <Html lang={lang} dir="ltr">
+    <Head />
+    <Preview>{preview}</Preview>
+    <Body style={main}>
+      <Container style={container}>
+        {children}
+        {footer}
+      </Container>
+    </Body>
+  </Html>
+);
+
+/** Rodapé dos e-mails a clientes: filete, aviso legal e contactos. */
+export const ClientFooter = ({ disclaimer }: { disclaimer: React.ReactNode }) => (
+  <>
+    <Hr style={hr} />
+    <Text style={footerDisclaimer}>{disclaimer}</Text>
+    <FooterContact />
+  </>
+);
+
+/** Rodapé das notificações internas (com ou sem o e-mail de contacto). */
+export const InternalFooter = ({ withEmail = false }: { withEmail?: boolean }) => (
+  <>
+    <Hr style={hrInternal} />
+    <Text style={footerInternal}>
+      Email interno gerado automaticamente pela ferramenta de pré-avaliação.
+      <br />
+      <strong>Lealia Advisory Partners</strong>
+      {" · "}
+      <Link href="https://lealiaap.com" style={footerLink}>
+        lealiaap.com
+      </Link>
+      {withEmail && " · "}
+      {withEmail && (
+        <Link href="mailto:info@lealiaap.com" style={footerLink}>
+          info@lealiaap.com
+        </Link>
+      )}
+    </Text>
+  </>
+);
+
+// -----------------------------------------------------------------------------
+// Assuntos
+// -----------------------------------------------------------------------------
+
+interface AssuntoCopy {
+  subjectWithCompany: (empresa: string) => string;
+  subjectWithoutCompany: string;
+}
+
+/** Assunto "<empresa> <> Lealia | …" no idioma de `data.lang` (pt por defeito). */
+export const assuntoPorEmpresa =
+  (dict: { pt: AssuntoCopy } & Record<string, AssuntoCopy>) =>
+  // deno-lint-ignore no-explicit-any
+  (data: Record<string, any>): string => {
+    const t = dict[data["lang"] ?? "pt"] ?? dict.pt;
+    return data["empresa"] ? t.subjectWithCompany(data["empresa"]) : t.subjectWithoutCompany;
+  };
 
 export {
   Body,

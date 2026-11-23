@@ -1,5 +1,6 @@
 import { useEffect } from "react";
 import { useLocation } from "react-router-dom";
+import { scrollToId } from "@/lib/scroll";
 
 const ScrollToTop = () => {
   const { pathname, hash } = useLocation();
@@ -7,18 +8,7 @@ const ScrollToTop = () => {
   useEffect(() => {
     if (hash) {
       // Scroll to the element with ID = hash without the '#'
-      const id = hash.replace("#", "");
-      const element = document.getElementById(id);
-
-      if (element) {
-        const offset = 100; // adjust if you have a fixed header
-        const elementPosition = element.getBoundingClientRect().top + window.pageYOffset;
-
-        window.scrollTo({
-          top: elementPosition - offset,
-          behavior: "smooth",
-        });
-      }
+      scrollToId(hash.replace("#", ""));
     } else {
       // Scroll to top smoothly if no hash
       window.scrollTo({

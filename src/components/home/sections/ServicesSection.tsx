@@ -4,7 +4,7 @@ import { ArrowUpRight } from "lucide-react";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { buildPath } from "@/lib/routing";
 import { Magnetic } from "@/components/motion/MagneticButton";
-import { parseInline } from "@/components/home/textParsing";
+import { InlineText } from "@/components/home/InlineText";
 
 interface Service {
   no: string;
@@ -103,14 +103,7 @@ const ServicesSection = () => {
               className="font-heading text-primary mt-3"
               style={{ fontSize: "clamp(1.75rem, 3.8vw, 3rem)", fontWeight: 300, letterSpacing: "-0.025em" }}
             >
-              {parseInline(t("home.services.heading")).map((seg, i) => (
-                <span
-                  key={i}
-                  className={`${seg.italic ? "serif-accent" : ""} ${seg.gold ? "text-accent" : ""}`}
-                >
-                  {seg.text}
-                </span>
-              ))}
+              <InlineText text={t("home.services.heading")} />
             </h3>
           </div>
           <p
