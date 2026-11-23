@@ -67,9 +67,9 @@ const Navigation = () => {
               transition={{ duration: 0.6, delay: 0.4 }}
             >
               <Magnetic>
-                <Button onClick={scrollToContact} className="btn-gold">
+                <button type="button" onClick={scrollToContact} className="btn-gold">
                   {t("nav.contact")}
-                </Button>
+                </button>
               </Magnetic>
             </motion.div>
           </div>
@@ -109,7 +109,7 @@ const Navigation = () => {
               transition={{ duration: 0.6, delay: 0.4 }}
               className=""
             >
-              <Button
+              <button type="button"
                 onClick={() => {
                   setIsOpen(false);
                   scrollToContact();
@@ -117,7 +117,7 @@ const Navigation = () => {
                 className="btn-gold w-full text-center"
               >
                 {t("nav.contact")}
-              </Button>
+              </button>
             </motion.div>
           </div>
         )}

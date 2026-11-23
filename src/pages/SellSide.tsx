@@ -312,7 +312,7 @@ const SellSide = () => {
       </section>
 
       {/* Fecho da página */}
-      <section className="relative overflow-hidden py-24 md:py-32" style={{ background: "var(--gradient-dark)" }}>
+      <section className="on-dark relative overflow-hidden py-24 md:py-32" style={{ background: "var(--gradient-dark)" }}>
         <FloatingOrb className="-top-20 left-1/4 w-[400px] h-[400px]" alpha="0.18" />
         <FloatingOrb className="-bottom-32 right-0 w-[400px] h-[400px]" alpha="0.12" animationDelay="4s" />
         <motion.div {...reveal} className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10">

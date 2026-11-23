@@ -2,7 +2,6 @@ import { useId, useRef, useState, type ChangeEvent, type FormEvent, type MouseEv
 import { motion } from "framer-motion";
 import { pushEvent, pushGenerateLead } from "@/lib/tracking/datalayer";
 import { getAttribution } from "@/lib/tracking/attribution";
-import { Button } from "@/components/ui/button";
 import { useToast } from "@/hooks/use-toast";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { cn } from "@/lib/utils";
@@ -243,9 +242,9 @@ const ContactForm = () => {
                 multiline
                 placeholder={t("contact.message.placeholder")}
               />
-              <Button type="submit" className="btn-gold w-full h-12">
+              <button type="submit" className="btn-gold w-full h-12">
                 {t("contact.submit")}
-              </Button>
+              </button>
             </form>
           </div>
         </motion.div>

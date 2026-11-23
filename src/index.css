@@ -31,6 +31,9 @@
     /* Warm bronze/gold accent */
     --accent: 36 55% 52%;
     --accent-foreground: 220 50% 11%;
+    /* Texto dourado: mais escuro sobre fundo claro (4,9:1, WCAG AA); as secções
+       .on-dark repõem o dourado da marca (6,5:1 sobre azul-marinho). */
+    --accent-text: 36 55% 36%;
 
     --gold: 36 55% 52%;
     --gold-foreground: 220 50% 11%;
@@ -97,6 +100,11 @@
 }
 
 @layer components {
+  /* Secções escuras: o texto dourado volta ao tom da marca (contraste alto sobre azul-marinho). */
+  .on-dark {
+    --accent-text: var(--accent);
+  }
+
   /* Surfaces */
   .card-elegant {
     @apply bg-card rounded-[var(--radius)] border border-border/70;

@@ -10,6 +10,11 @@ export default {
         body: ['Raleway', 'system-ui', 'sans-serif'],
         serif: ['Playfair Display', 'serif'],
       },
+      // text-accent usa um dourado com contraste suficiente para o fundo (ver --accent-text);
+      // bg-accent, border-accent, etc. mantêm o dourado da marca.
+      textColor: {
+        accent: { DEFAULT: "hsl(var(--accent-text))", foreground: "hsl(var(--accent-foreground))" },
+      },
       colors: {
         border: "hsl(var(--border))",
         input: "hsl(var(--input))",

@@ -18,7 +18,7 @@ export const ContactCTA = ({ title, desc, orbs }: ContactCTAProps) => {
   const { t, language } = useLanguage();
 
   return (
-    <section className="relative overflow-hidden py-24 md:py-32" style={{ background: "var(--gradient-dark)" }}>
+    <section className="on-dark relative overflow-hidden py-24 md:py-32" style={{ background: "var(--gradient-dark)" }}>
       {orbs}
       <motion.div
         initial={{ opacity: 0, y: 20 }}
