@@ -11,7 +11,7 @@ export const pt = {
     "Assessoria M&A buy-side e sell-side, melhoria de performance, modelação financeira e avaliações para PMEs e empresas do lower mid-market na Península Ibérica.",
   "seo.team.title": "Equipa | Lealia Advisory Partners",
   "seo.team.description":
-    "Conheça os Managing Partners da Lealia Advisory Partners, profissionais com experiência em M&A e mais de 30 transações concluídas em Portugal, Espanha e Europa.",
+    "Conheça os Managing Partners da Lealia Advisory Partners, profissionais com experiência em M&A, mais de 50 transações concluídas e mais de 300 M€ transacionados em Portugal, Espanha e Europa.",
   "seo.valuation.title": "Avaliação de Empresas | Relatório Preliminar Gratuito para PMEs | Lealia",
   "seo.valuation.description":
     "Calcule quanto vale a sua empresa com o relatório preliminar gratuito da Lealia. Metodologia de múltiplos de mercado e DCF, confidencial e rigorosa para PMEs.",
@@ -65,7 +65,7 @@ export const pt = {
   // Pré-visualização da Equipa
   "team.title": "A Equipa",
   "team.subtitle":
-    "Os nossos fundadores e managing partners são profissionais experientes com profundo conhecimento em M&A e finanças, tendo liderado mais de 30 transações em todas as fases do ciclo de M&A.",
+    "Os nossos fundadores e managing partners são profissionais experientes com profundo conhecimento em M&A e finanças, tendo liderado mais de 50 transações, com mais de 300 M€ transacionados, em todas as fases do ciclo de M&A.",
   "team.cta": "Conheça a Equipa",
 
   // Visão Geral dos Serviços
@@ -209,7 +209,7 @@ export const pt = {
   "about.story.p1":
     "A Lealia Advisory Partners nasceu com o propósito de prestar assessoria estratégica de elevada qualidade, com execução liderada diretamente pelos sócios. O nosso foco está em operações de M&A e corporate finance no segmento de PMEs e lower mid-market ibérico, abrangendo diversos setores de atividade e garantindo um acompanhamento integral ao longo de todo o processo.",
   "about.story.p2":
-    "Os fundadores e Managing Partners da Lealia possuem uma vasta experiência profissional, tendo trabalhado de perto com empresas participadas por private equity e com grupos familiares com forte ambição de crescimento através de M&A. Ao longo das suas carreiras, estiveram envolvidos em mais de 30 transações, desde a originação até ao fecho, colaborando com múltiplas partes em todas as fases do processo.",
+    "Os fundadores e Managing Partners da Lealia possuem uma vasta experiência profissional, tendo trabalhado de perto com empresas participadas por private equity e com grupos familiares com forte ambição de crescimento através de M&A. Ao longo das suas carreiras, estiveram envolvidos em mais de 50 transações, com mais de 300 M€ transacionados, desde a originação até ao fecho, colaborando com múltiplas partes em todas as fases do processo.",
   "about.story.p3":
     "O nosso objetivo é sermos um parceiro de confiança para empresários, famílias e investidores nas suas decisões estratégicas no mercado ibérico. A Lealia foi construída com base em princípios claros: independência, ausência de conflitos de interesse, rigor analítico e uma abordagem verdadeiramente colaborativa, encarando cada mandato como uma relação de longo prazo e não como uma transação isolada.",
   "about.servicesLink": "Ver Serviços",

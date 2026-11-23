@@ -11,7 +11,7 @@ export const es = {
     "Asesoramiento M&A buy-side y sell-side, mejora del desempeño, modelización financiera y valoraciones para pymes y lower mid-market en la Península Ibérica.",
   "seo.team.title": "Equipo | Lealia Advisory Partners",
   "seo.team.description":
-    "Conozca a los Managing Partners de Lealia Advisory Partners, profesionales con amplia experiencia en M&A y más de 30 transacciones en España, Portugal y Europa.",
+    "Conozca a los Managing Partners de Lealia Advisory Partners, profesionales con amplia experiencia en M&A, más de 50 transacciones y más de 300 M€ en valor transaccionado en España, Portugal y Europa.",
   "seo.valuation.title": "Valoración de Empresas | Informe Preliminar Gratuito para PYMEs | Lealia",
   "seo.valuation.description":
     "Descubra el valor de su empresa con el informe preliminar gratuito de Lealia. Metodología de múltiplos de mercado y DCF, confidencial y rigurosa para PYMEs.",
@@ -66,7 +66,7 @@ export const es = {
   // Team Preview
   "team.title": "Nuestro Equipo",
   "team.subtitle":
-    "Nuestros fundadores y Managing Partners son profesionales con amplia experiencia en M&A y corporate finance, habiendo liderado con éxito más de 30 transacciones a lo largo de todo el ciclo de vida del proceso de M&A.",
+    "Nuestros fundadores y Managing Partners son profesionales con amplia experiencia en M&A y corporate finance, habiendo liderado con éxito más de 50 transacciones, por más de 300 M€, a lo largo de todo el ciclo de vida del proceso de M&A.",
   "team.cta": "Conozca al Equipo",
 
   // Services Overview
@@ -212,7 +212,7 @@ export const es = {
   "about.story.p1":
     "Lealia Advisory Partners nace con el objetivo de ofrecer asesoramiento estratégico de alta calidad y ejecución liderada directamente por los socios, con un fuerte foco en transacciones de M&A y corporate finance en el segmento de pymes y lower mid-market ibérico.",
   "about.story.p2":
-    "Nuestros fundadores y Managing Partners cuentan con una amplia experiencia trabajando con empresas participadas por private equity y grupos familiares con una clara vocación de crecimiento vía M&A. A lo largo de sus trayectorias han participado en más de 30 transacciones, desde la originación hasta el cierre.",
+    "Nuestros fundadores y Managing Partners cuentan con una amplia experiencia trabajando con empresas participadas por private equity y grupos familiares con una clara vocación de crecimiento vía M&A. A lo largo de sus trayectorias han participado en más de 50 transacciones, por más de 300 M€, desde la originación hasta el cierre.",
   "about.story.p3":
     "Nuestra ambición es convertirnos en el socio de referencia para empresarios, familias e inversores en la toma de decisiones estratégicas en el mercado ibérico, bajo principios de independencia, ausencia de conflictos, rigor analítico y una colaboración genuina a largo plazo.",
   "about.servicesLink": "Ver Servicios",

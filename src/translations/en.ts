@@ -11,7 +11,7 @@ export const en = {
     "Buy-side and sell-side M&A advisory, performance improvement, financial modeling and valuations for SMEs and lower mid-market companies across Portugal & Spain.",
   "seo.team.title": "Our Team | Lealia Advisory Partners",
   "seo.team.description":
-    "Meet the Managing Partners of Lealia Advisory Partners, experienced M&A professionals who have completed more than 30 transactions in Portugal, Spain and Europe.",
+    "Meet the Managing Partners of Lealia Advisory Partners, experienced M&A professionals who have completed more than 50 transactions, worth over €300m, in Portugal, Spain and Europe.",
   "seo.valuation.title": "Company Valuation | Free Preliminary Report for SMEs | Lealia Advisory",
   "seo.valuation.description":
     "Find out what your business is worth with Lealia's free preliminary valuation report. Market multiples & DCF methodology, 100% confidential for Iberian SMEs.",
@@ -65,7 +65,7 @@ export const en = {
   // Team Preview
   "team.title": "Our Team",
   "team.subtitle":
-    "Our founders and MP's are experienced professionals with deep M&A and financial expertise who have successfully led 30+ transactions over the entire M&A lifecycle. ",
+    "Our founders and MP's are experienced professionals with deep M&A and financial expertise who have successfully led 50+ transactions, worth over €300m, over the entire M&A lifecycle. ",
   "team.cta": "Meet Our Team",
 
   // Services Overview
@@ -208,7 +208,7 @@ export const en = {
   "about.story.p1":
     "Lealia Advisory Partners was created to provide high-quality strategic advice and partner-led execution, with a strong focus on M&A and corporate finance transactions in the Iberian SME and lower mid-market segment across all industries. We offer end-to-end support, always aligned with our clients’ short and long-term objectives.",
   "about.story.p2":
-    "Our founders and Managing Partners bring extensive experience, having worked directly with private equity–backed and family-owned businesses with a strong appetite for M&A. Over their careers, they have been involved in more than 30 transactions, from origination through to closing, working closely with multiple stakeholders at each stage of the process.",
+    "Our founders and Managing Partners bring extensive experience, having worked directly with private equity–backed and family-owned businesses with a strong appetite for M&A. Over their careers, they have been involved in more than 50 transactions, worth over €300m, from origination through to closing, working closely with multiple stakeholders at each stage of the process.",
   "about.story.p3":
     "Looking ahead, our ambition is to become the trusted long-term partner for entrepreneurs, families and investors navigating strategic decisions in the Iberian market. We are building Lealia on a simple principle: independent, conflict-free advice, rigorous analysis and a genuinely collaborative approach, so that every mandate is treated as a long-term relationship rather than a one-off transaction.",
   "about.servicesLink": "See Our Services",
