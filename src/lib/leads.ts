@@ -1,5 +1,6 @@
 import { supabase } from "@/integrations/supabase/client";
 import type { Attribution } from "@core/attribution";
+import type { LeadField } from "@core/lead-fields";
 
 export type LeadPayload = {
   nome: string;
@@ -67,6 +68,12 @@ export type LeadPayload = {
   /** Origem do browser, usada para construir o link do relatório. */
   origin?: string;
 };
+
+// O servidor só grava os campos de LEAD_FIELDS: um campo novo no payload que
+// não esteja lá falha aqui na compilação, em vez de se perder em silêncio.
+type CampoForaDaLista = Exclude<keyof LeadPayload, LeadField | "hp" | "atribuicao" | "origin">;
+const _todosAutorizados: [CampoForaDaLista] extends [never] ? true : CampoForaDaLista = true;
+void _todosAutorizados;
 
 export type RegistarLeadResponse = {
   ok: boolean;

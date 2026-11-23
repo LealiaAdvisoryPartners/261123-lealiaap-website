@@ -1,9 +1,11 @@
-// Ported from src/lib/leads.functions.ts (registarLead server function).
+// Regista um pedido de avaliação: grava o lead (só campos autorizados), gera o
+// slug e o relatório estático, e agenda e-mails e notificação da equipa.
 import { createClient } from "npm:@supabase/supabase-js@2";
 import { corsHeaders, json } from "../_shared/valuation/cors.ts";
 import { registarEvento } from "../_shared/payments/orquestracao.ts";
 import { gerarSlugRelatorio } from "../_shared/valuation/report-slug.ts";
 import { sanitizeAttribution } from "../_shared/valuation/attribution.ts";
+import { pickLeadFields } from "../_shared/valuation/lead-fields.ts";
 import { buildReportFromLead } from "../_shared/valuation/report-data/index.ts";
 import { calcularEnvioRelatorio } from "../_shared/valuation/report-schedule.ts";
 import { gerarPdfRelatorio } from "../_shared/valuation/report-pdf.ts";
@@ -48,7 +50,10 @@ Deno.serve(async (req: Request) => {
     Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!,
   );
 
-  const { hp: _hp, origin: origemBruta, atribuicao: atribuicaoBruta, ...lead } = data as Record<string, unknown> & { origin?: string };
+  const { origin: origemBruta, atribuicao: atribuicaoBruta } = data as Record<string, unknown> & { origin?: string };
+  // Só colunas do formulário: status, tokens, slug e datas nunca vêm do browser
+  // (senão um pedido forjado podia marcar-se como pago e abrir o relatório completo).
+  const lead = pickLeadFields(data);
   // Atribuição: só campos autorizados, sem dados pessoais, com limite de tamanho.
   const atribuicao = sanitizeAttribution(atribuicaoBruta);
 
