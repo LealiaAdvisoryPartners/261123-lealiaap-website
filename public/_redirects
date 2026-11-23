@@ -104,6 +104,3 @@ https://www.lealiaadvisorypartners.pt/* https://www.lealiaap.com/pt/:splat 301!
 
 # Fallback: everywhere else → English
 /*   /en/:splat   302!
-
-# Fallback (links curtos de relatório /empresa-abcd): shell noindex
-/*        /app.html   200

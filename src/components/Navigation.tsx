@@ -8,7 +8,7 @@ import LanguageToggle from "./LanguageToggle";
 import { buildPath, stripLanguage } from "@/lib/routing";
 import { NAV_PAGES } from "@/pages";
 import { Magnetic } from "@/components/motion/MagneticButton";
-import logoHeader from "@/assets/Logo_text_biggerfont_samesize_2.png";
+import logoHeader from "@/assets/lealia-logo.png";
 
 const Navigation = () => {
   const [isOpen, setIsOpen] = useState(false);
@@ -40,8 +40,8 @@ const Navigation = () => {
           {/* Desktop Navigation */}
           <div className="hidden md:flex items-center space-x-6">
             {navLinks.map((link) => {
-              const isValuationLink = stripLanguage(link.path) === "/valuation";
-              const activeClass = isActive(link.path) ? "text-accent" : "text-foreground/80";
+              const isValuationLink = link.slug === "valuation";
+              const activeClass = isActive(link.slug) ? "text-accent" : "text-foreground/80";
               const linkClass = isValuationLink
                 ? `text-sm tracking-wide font-body transition-colors hover:text-accent border border-accent rounded-full px-3 py-1 bg-transparent ${activeClass}`
                 : `text-sm tracking-wide font-body link-underline transition-colors hover:text-accent ${activeClass}`;
@@ -89,7 +89,7 @@ const Navigation = () => {
                 to={link.path}
                 onClick={() => setIsOpen(false)}
                 className={`block px-4 py-2 font-body font-medium transition-colors hover:bg-secondary rounded-md ${
-                  isActive(link.path) ? "text-accent bg-secondary" : "text-foreground"
+                  isActive(link.slug) ? "text-accent bg-secondary" : "text-foreground"
                 }`}
               >
                 {link.name}

@@ -93,5 +93,3 @@ export const template = {
     lang: "pt",
   },
 } satisfies TemplateEntry;
-
-export default Email;

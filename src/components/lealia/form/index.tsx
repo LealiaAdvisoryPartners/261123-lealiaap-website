@@ -15,7 +15,6 @@ import { contacto } from "./steps/Contacto";
 import type { StepDef } from "./types";
 
 export type { FormState };
-export { emptyForm };
 
 const STEPS: StepDef[] = [
   sobreEmpresa,

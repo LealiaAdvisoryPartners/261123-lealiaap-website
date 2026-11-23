@@ -389,5 +389,3 @@ export const template = {
 
   previewData,
 } satisfies TemplateEntry;
-
-export default Email;

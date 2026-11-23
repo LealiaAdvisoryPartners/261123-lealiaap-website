@@ -17,7 +17,7 @@ import { DcfPage } from "./DcfPage";
 import { SensitivityPage } from "./SensitivityPage";
 import { lockedPages, LockedPage } from "./LockedPage";
 
-export type ReportModo = "completo" | "teaser";
+type ReportModo = "completo" | "teaser";
 
 export function ReportDocument({
   d,
@@ -28,7 +28,7 @@ export function ReportDocument({
   modo?: ReportModo;
   upgradeUrl?: string;
 }) {
-  const lang: ReportLang = (d as { lang?: ReportLang }).lang ?? "pt";
+  const lang: ReportLang = d.lang ?? "pt";
   const bloqueadas = new Map(lockedPages(lang).map((pagina) => [pagina.numero, pagina.titulo]));
   const paginaBloqueada = (numero: number) => {
     const titulo = bloqueadas.get(numero);

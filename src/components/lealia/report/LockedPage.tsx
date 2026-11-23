@@ -15,12 +15,12 @@ export function lockedPages(lang: ReportLang): { numero: number; titulo: string 
   ];
 }
 
-export const irParaUpgrade = (upgradeUrl?: string) => {
+const irParaUpgrade = (upgradeUrl?: string) => {
   if (typeof window === "undefined" || !upgradeUrl) return;
   window.location.href = upgradeUrl;
 };
 
-export function LockedSkeleton() {
+function LockedSkeleton() {
   return (
     <div className="report-locked-skeleton" aria-hidden="true">
       <div className="report-locked-block report-locked-title" />

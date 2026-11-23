@@ -2,10 +2,6 @@ import { supabase } from "@/integrations/supabase/client";
 import type { Language } from "@/lib/routing";
 import type { CompraConfirmada } from "@/lib/tracking/datalayer";
 
-export const PRECO_RELATORIO_COMPLETO = 299;
-
-export type MetodoPagamento = "credit_card";
-
 export type EstadoPagamento = "pending" | "paid" | "expired" | "failed";
 
 export interface DadosFaturacao {
@@ -16,9 +12,7 @@ export interface DadosFaturacao {
 
 export interface PedidoPagamento extends DadosFaturacao {
   ref: string;
-  metodo: MetodoPagamento;
   idioma: Language;
-  telemovel?: string | null;
 }
 
 export interface RespostaPagamento {

@@ -1,5 +1,5 @@
-// Optional PDF generation — no-ops unless a conversion service key is configured.
-// Mirrors the source's report-pdf.server.ts behaviour without requesting any secret.
+// Optional PDF generation — no-ops unless a conversion service key (PDFShift/DocRaptor)
+// is configured; even then it currently returns null, as no storage is wired up.
 export async function gerarPdfRelatorio(
   _leadId: string,
   _url: string,

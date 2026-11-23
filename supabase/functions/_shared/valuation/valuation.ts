@@ -222,12 +222,6 @@ export type Ajuste = {
 };
 export type Confianca = "Baixa" | "Média" | "Alta";
 
-export const CONF_EXPLICACAO: Record<Confianca, string> = {
-  Baixa: "Confiança baixa — a estimativa foi calculada com informação limitada.",
-  Média: "Confiança média — existe informação relevante, mas alguns dados adicionais poderão melhorar a análise.",
-  Alta: "Confiança alta — a informação fornecida cobre as dimensões críticas de uma avaliação preliminar.",
-};
-
 export type DimensaoConfianca = {
   dimensao: string;
   peso: number;

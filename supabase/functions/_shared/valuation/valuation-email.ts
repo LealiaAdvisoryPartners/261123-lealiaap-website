@@ -1,5 +1,6 @@
-// Ported from src/lib/valuation-email.server.ts — sends the three lead emails
-// through the project's managed email system instead of the source's Outlook connector.
+// Valuation emails sent through the project's managed email system (send-email.ts):
+// submission confirmation, valuation summary and new-lead team notification on submit;
+// payment confirmation, full report delivery and payment team notification after payment.
 import { sendTemplateEmail } from "../email-templates/send-email.ts";
 import type { SupabaseClient } from "npm:@supabase/supabase-js@2";
 
@@ -189,7 +190,6 @@ const formatarEuros = (v: number, idioma: IdiomaLead) =>
 
 /** Entrega o relatório completo ao comprador. Idempotente pela chave de envio. */
 export async function enviarRelatorioCompleto(
-  admin: SupabaseClient,
   lead: Lead,
   relatorioUrl: string | null,
   pagamento?: Lead | null,
@@ -213,39 +213,25 @@ export async function enviarRelatorioCompleto(
       `Falha ao enviar relatório completo do lead ${lead.id}:`,
       error instanceof Error ? error.message : error,
     );
-    void admin;
     return false;
   }
 }
-
-const METODOS: Record<IdiomaLead, Record<string, string>> = {
-  pt: { credit_card: "Cartão", mbway: "MB WAY", ccard: "Cartão" },
-  en: { credit_card: "Card", mbway: "MB WAY", ccard: "Card" },
-  es: { credit_card: "Tarjeta", mbway: "MB WAY", ccard: "Tarjeta" },
-};
-const LOCALE: Record<IdiomaLead, string> = { pt: "pt-PT", en: "en-GB", es: "es-ES" };
 
 /** Confirma o pagamento feito antes da data de entrega e indica quando chega o relatório. */
 export async function enviarPagamentoConfirmado(
   lead: Lead,
   pagamento: Lead,
-  entrega: Date,
   relatorioDisponivel = false,
 ): Promise<boolean> {
   const idioma = idiomaDe(lead.idioma);
-  const fmt = (d: Date, o: Intl.DateTimeFormatOptions) =>
-    new Intl.DateTimeFormat(LOCALE[idioma], { timeZone: "Europe/Lisbon", ...o }).format(d);
   try {
     const result = await sendTemplateEmail("pagamento-confirmado", lead.email, {
       idempotencyKey: `pagamento-confirmado-${pagamento.id}`,
       templateData: {
         nome: lead.nome,
         empresa: lead.empresa,
-        dataEntrega: fmt(entrega, { weekday: "long", day: "numeric", month: "long", year: "numeric" }),
         valor: formatarEuros(Number(pagamento.amount ?? 0), idioma),
-        metodo: METODOS[idioma][String(pagamento.method)] ?? pagamento.method,
         referencia: pagamento.ifthenpay_order_id,
-        pagoEm: fmt(new Date(pagamento.paid_at ?? Date.now()), { dateStyle: "short", timeStyle: "short" }),
         relatorioDisponivel,
         lang: idioma,
       },

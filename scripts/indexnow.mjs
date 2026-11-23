@@ -3,7 +3,7 @@
  * Só em produção: exige INDEXNOW_ENV=production e --confirm; recusa se a Netlify
  * indicar outro contexto (deploy-preview, branch-deploy).
  *
- * Uso: INDEXNOW_ENV=production node scripts/indexnow.mjs --confirm https://www.lealiaap.com/pt/services ...
+ * Uso: INDEXNOW_ENV=production node scripts/indexnow.mjs --confirm https://www.lealiaap.com/pt/services/ ...
  * Sem --confirm: apenas mostra o que seria submetido (dry-run).
  *
  * Allowlist = URLs do public/sitemap.xml (relatórios, checkout, noindex e 404 nunca lá estão).

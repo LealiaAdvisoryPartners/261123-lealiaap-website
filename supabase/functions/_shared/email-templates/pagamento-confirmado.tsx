@@ -22,11 +22,8 @@ import {
 interface Props {
   nome: string;
   empresa?: string;
-  dataEntrega?: string;
   valor?: string;
-  metodo?: string;
   referencia?: string;
-  pagoEm?: string;
   relatorioDisponivel?: boolean;
   lang?: Lang;
 }
@@ -80,5 +77,3 @@ export const template = {
     lang: "pt",
   },
 } satisfies TemplateEntry;
-
-export default Email;

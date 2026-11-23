@@ -1,4 +1,3 @@
-// Ported from src/lib/report.functions.ts (obterRelatorio server function).
 // Public endpoint: returns the fixed report snapshot for a lead by token (readable
 // slug or legacy uuid). Public callers only ever get the "teaser" version, unless
 // they present the correct admin key (`chave`), in which case they get the "completo"

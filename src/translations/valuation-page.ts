@@ -22,10 +22,6 @@ export type PageCopy = {
     eyebrow: string;
     heading: string;
   };
-  scheduling: {
-    heading: string;
-    lead: string;
-  };
   thankYou: {
     eyebrow: string;
     heading: string;
@@ -53,33 +49,6 @@ export type PageCopy = {
     sections: { numero: string; titulo: string; texto: string }[];
     cta: string;
     viewer: { title: string; note: string; close: string };
-  };
-  resultCard: {
-    needCloserLook: string;
-    scheduleCta: string;
-    eyebrow: string;
-    heading: (empresa: string) => string;
-    enterpriseValueEyebrow: string;
-    mostLikelyValue: string;
-    equityValueEyebrow: string;
-    includesRealEstate: (v: string) => string;
-    calculationBaseEyebrow: string;
-    normalizedEbitda: (year: number | string) => string;
-    sectorBaseMultiple: string;
-    adjustedImpliedMultiple: string;
-    equityBridgeEyebrow: string;
-    enterpriseValueAvg: string;
-    plusCash: string;
-    lessDebt: string;
-    plusRealEstate: string;
-    estimatedEquityValue: string;
-    disclaimer: string;
-    ctaSample: string;
-    ctaSchedule: string;
-  };
-  timeline: {
-    phasePrefix: string;
-    footer: string;
   };
 };
 
@@ -121,10 +90,6 @@ export const pageCopy: Record<Language, PageCopy> = {
     sampleSection: {
       eyebrow: "Relatório completo",
       heading: "O que recebe numa análise Lealia",
-    },
-    scheduling: {
-      heading: "Fale connosco sobre a estratégia para a sua empresa",
-      lead: "Numa reunião de 20 minutos, enquadramos o valor da sua empresa no apetite atual do mercado, discutimos as opções de transação disponíveis e explicamos-lhe como se processa um processo de M&A, de A a Z. Sem qualquer compromisso.",
     },
     thankYou: {
       eyebrow: "Submissão recebida",
@@ -215,35 +180,6 @@ export const pageCopy: Record<Language, PageCopy> = {
         close: "Fechar",
       },
     },
-    resultCard: {
-      needCloserLook: "Precisamos de olhar mais de perto",
-      scheduleCta: "Agendar reunião",
-      eyebrow: "Resultado indicativo",
-      heading: (empresa) => `A avaliação indicativa da ${empresa}`,
-      enterpriseValueEyebrow: "Enterprise Value",
-      mostLikelyValue: "Valor mais provável",
-      equityValueEyebrow: "Equity Value (valor para o acionista)",
-      includesRealEstate: (v) => `Inclui ${v} de valor imobiliário adicionado ao valor da empresa.`,
-      calculationBaseEyebrow: "Base do cálculo",
-      normalizedEbitda: (year) => `EBITDA normalizado (${year})`,
-      sectorBaseMultiple: "Múltiplo base do setor",
-      adjustedImpliedMultiple: "Múltiplo implícito ajustado",
-      equityBridgeEyebrow: "Equity Bridge",
-      enterpriseValueAvg: "Enterprise Value (valor médio)",
-      plusCash: "Mais: caixa, depósitos e outros equivalentes",
-      lessDebt: "Menos: dívida total",
-      plusRealEstate: "Mais: imóvel no perímetro",
-      estimatedEquityValue: "Equity Value estimado",
-      disclaimer:
-        "O relatório preparado constitui uma estimativa indicativa da avaliação da empresa, gerada com base na informação fornecida, não configurando aconselhamento financeiro, proposta contratual, recomendação de investimento ou avaliação formal para efeitos legais, fiscais ou contabilísticos; os valores nele apresentados dependem da qualidade e exatidão dos dados introduzidos e das condições de mercado vigentes à data de elaboração do documento.",
-      ctaSample: "Ver exemplo de relatório completo",
-      ctaSchedule: "Agendar reunião",
-    },
-    timeline: {
-      phasePrefix: "Fase",
-      footer:
-        "Um processo de M&A típico demora entre 6 a 7 meses, do mandato ao closing - razão pela qual vale a pena ter a primeira conversa cedo.",
-    },
   },
   en: {
     hero: {
@@ -282,10 +218,6 @@ export const pageCopy: Record<Language, PageCopy> = {
     sampleSection: {
       eyebrow: "Full report",
       heading: "What you receive with a Lealia analysis",
-    },
-    scheduling: {
-      heading: "Speak with us about the strategy for your company",
-      lead: "In a 20-minute meeting, we frame your company's value against current market appetite, discuss the transaction options available and walk you through how an M&A process unfolds, from start to finish. With no obligation.",
     },
     thankYou: {
       eyebrow: "Submission received",
@@ -376,35 +308,6 @@ export const pageCopy: Record<Language, PageCopy> = {
         close: "Close",
       },
     },
-    resultCard: {
-      needCloserLook: "We need to take a closer look",
-      scheduleCta: "Schedule a meeting",
-      eyebrow: "Indicative result",
-      heading: (empresa) => `Indicative valuation for ${empresa}`,
-      enterpriseValueEyebrow: "Enterprise Value",
-      mostLikelyValue: "Most likely value",
-      equityValueEyebrow: "Equity Value (value to shareholders)",
-      includesRealEstate: (v) => `Includes ${v} of real estate value added to the enterprise value.`,
-      calculationBaseEyebrow: "Basis of the calculation",
-      normalizedEbitda: (year) => `Normalised EBITDA (${year})`,
-      sectorBaseMultiple: "Sector base multiple",
-      adjustedImpliedMultiple: "Adjusted implied multiple",
-      equityBridgeEyebrow: "Equity bridge",
-      enterpriseValueAvg: "Enterprise Value (mid-point)",
-      plusCash: "Plus: cash, deposits and other equivalents",
-      lessDebt: "Less: total debt",
-      plusRealEstate: "Plus: real estate within the perimeter",
-      estimatedEquityValue: "Estimated Equity Value",
-      disclaimer:
-        "This report constitutes an indicative estimate of the company's valuation, generated on the basis of the information provided. It does not constitute financial advice, a contractual proposal, an investment recommendation, or a formal valuation for legal, tax or accounting purposes; the figures presented depend on the quality and accuracy of the data entered and on market conditions prevailing at the time the document was prepared.",
-      ctaSample: "View a sample of the full report",
-      ctaSchedule: "Schedule a meeting",
-    },
-    timeline: {
-      phasePrefix: "Phase",
-      footer:
-        "A typical M&A process takes between 6 and 7 months, from mandate to closing - which is why it is worth having the first conversation early.",
-    },
   },
   es: {
     hero: {
@@ -443,10 +346,6 @@ export const pageCopy: Record<Language, PageCopy> = {
     sampleSection: {
       eyebrow: "Informe completo",
       heading: "Lo que recibe con un análisis Lealia",
-    },
-    scheduling: {
-      heading: "Hable con nosotros sobre la estrategia para su empresa",
-      lead: "En una reunión de 20 minutos, enmarcamos el valor de su empresa en el apetito actual del mercado, comentamos las opciones de transacción disponibles y le explicamos cómo se desarrolla un proceso de M&A, de principio a fin. Sin compromiso.",
     },
     thankYou: {
       eyebrow: "Envío recibido",
@@ -537,35 +436,6 @@ export const pageCopy: Record<Language, PageCopy> = {
         note: "Documento de demostración. Solo visualización.",
         close: "Cerrar",
       },
-    },
-    resultCard: {
-      needCloserLook: "Necesitamos analizarlo más de cerca",
-      scheduleCta: "Programar reunión",
-      eyebrow: "Resultado indicativo",
-      heading: (empresa) => `Valoración indicativa de ${empresa}`,
-      enterpriseValueEyebrow: "Enterprise Value",
-      mostLikelyValue: "Valor más probable",
-      equityValueEyebrow: "Equity Value (valor para el accionista)",
-      includesRealEstate: (v) => `Incluye ${v} de valor inmobiliario añadido al valor de la empresa.`,
-      calculationBaseEyebrow: "Base del cálculo",
-      normalizedEbitda: (year) => `EBITDA normalizado (${year})`,
-      sectorBaseMultiple: "Múltiplo base del sector",
-      adjustedImpliedMultiple: "Múltiplo implícito ajustado",
-      equityBridgeEyebrow: "Equity bridge",
-      enterpriseValueAvg: "Enterprise Value (valor medio)",
-      plusCash: "Más: caja, depósitos y otros equivalentes",
-      lessDebt: "Menos: deuda total",
-      plusRealEstate: "Más: inmueble dentro del perímetro",
-      estimatedEquityValue: "Equity Value estimado",
-      disclaimer:
-        "El informe elaborado constituye una estimación indicativa de la valoración de la empresa, generada a partir de la información facilitada, y no constituye asesoramiento financiero, propuesta contractual, recomendación de inversión ni valoración formal a efectos legales, fiscales o contables; los valores presentados dependen de la calidad y exactitud de los datos introducidos y de las condiciones de mercado vigentes en la fecha de elaboración del documento.",
-      ctaSample: "Ver un ejemplo del informe completo",
-      ctaSchedule: "Programar reunión",
-    },
-    timeline: {
-      phasePrefix: "Fase",
-      footer:
-        "Un proceso de M&A típico dura entre 6 y 7 meses, desde el mandato hasta el cierre, por lo que conviene mantener la primera conversación cuanto antes.",
     },
   },
 };

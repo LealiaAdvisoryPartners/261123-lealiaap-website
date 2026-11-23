@@ -1,14 +1,10 @@
 import { motion, Variants } from "framer-motion";
-import { ReactNode } from "react";
 
 interface SplitTextProps {
   children: string;
   className?: string;
-  delay?: number;
-  stagger?: number;
   as?: "h1" | "h2" | "h3" | "p" | "span" | "div";
-  highlight?: string; // word(s) to wrap with serif-accent text-accent
-  highlightLast?: number; // alt: highlight last N words
+  highlightLast?: number; // highlight last N words with serif-accent text-accent
 }
 
 const wordVariants: Variants = {
@@ -27,27 +23,21 @@ const wordVariants: Variants = {
 export const SplitText = ({
   children,
   className = "",
-  delay = 0,
-  stagger = 0.06,
   as = "h1",
-  highlight,
   highlightLast,
 }: SplitTextProps) => {
   const words = children.split(" ");
   const Tag = motion[as] as any;
 
-  const isHighlighted = (word: string, idx: number) => {
-    if (highlight && word.toLowerCase().replace(/[.,!?]/g, "") === highlight.toLowerCase()) return true;
-    if (highlightLast && idx >= words.length - highlightLast) return true;
-    return false;
-  };
+  const isHighlighted = (idx: number) =>
+    !!highlightLast && idx >= words.length - highlightLast;
 
   return (
     <Tag
       className={className}
       initial="hidden"
       animate="visible"
-      transition={{ staggerChildren: stagger, delayChildren: delay }}
+      transition={{ staggerChildren: 0.06, delayChildren: 0 }}
       aria-label={children}
     >
       {words.map((word, i) => (
@@ -60,7 +50,7 @@ export const SplitText = ({
             custom={i}
             variants={wordVariants}
             className={`inline-block ${
-              isHighlighted(word, i) ? "serif-accent text-accent" : ""
+              isHighlighted(i) ?"serif-accent text-accent" : ""
             }`}
           >
             {word}
@@ -71,23 +61,3 @@ export const SplitText = ({
     </Tag>
   );
 };
-
-interface RevealProps {
-  children: ReactNode;
-  delay?: number;
-  className?: string;
-  y?: number;
-  once?: boolean;
-}
-
-export const Reveal = ({ children, delay = 0, className = "", y = 24, once = true }: RevealProps) => (
-  <motion.div
-    initial={{ opacity: 0, y, filter: "blur(6px)" }}
-    whileInView={{ opacity: 1, y: 0, filter: "blur(0px)" }}
-    viewport={{ once, margin: "-80px" }}
-    transition={{ duration: 0.9, delay, ease: [0.16, 1, 0.3, 1] }}
-    className={className}
-  >
-    {children}
-  </motion.div>
-);

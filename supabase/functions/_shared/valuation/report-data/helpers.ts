@@ -15,15 +15,3 @@ export function makeFormatters(lang: ReportLang, naoIndicado: string): Formatter
     eur: (v?: number | null) => (typeof v === "number" ? formatEURLang(Math.round(v), lang) : naoIndicado),
   };
 }
-
-/**
- * Escolhe o primeiro par `[condição, valor]` cuja condição é verdadeira, na
- * ordem dada — substitui cadeias de `if/else if` que mapeiam um valor para
- * um rótulo/qualificação. Devolve `fallback` se nenhuma condição bate certo.
- */
-export function pickFirst<T>(candidatos: Array<[boolean, T]>, fallback: T): T {
-  for (const [condicao, valor] of candidatos) {
-    if (condicao) return valor;
-  }
-  return fallback;
-}

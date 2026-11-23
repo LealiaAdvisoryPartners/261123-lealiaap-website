@@ -65,7 +65,7 @@ export const contacto: StepDef = {
             <input
               id="rgpd"
               type="checkbox"
-              className="mt-1 size-4 accent-[var(--color-accent)]"
+              className="mt-1 size-4 accent-[hsl(var(--accent))]"
               checked={form.consentimento_rgpd}
               onChange={(e) => set("consentimento_rgpd", e.target.checked)}
             />

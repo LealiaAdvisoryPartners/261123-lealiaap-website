@@ -2,7 +2,7 @@
  * Cliques em e-mail, telefone, LinkedIn e marcação de reunião (Calendly),
  * ouvidos ao nível do documento. Envia para o dataLayer sem texto do link.
  */
-import { pushEvent } from "./tracking/datalayer";
+import { pushEvent } from "./datalayer";
 
 export function initAnalytics() {
   document.addEventListener(

@@ -10,7 +10,6 @@ export function Page({
   id,
   className,
   children,
-  empresaOverride,
   lang,
 }: {
   numero: number;
@@ -18,11 +17,9 @@ export function Page({
   id?: string;
   className?: string;
   children: React.ReactNode;
-  empresaOverride?: string;
   lang: ReportLang;
 }) {
-  const empresaCtx = React.useContext(EmpresaContext);
-  const empresa = empresaOverride ?? empresaCtx;
+  const empresa = React.useContext(EmpresaContext);
   return (
     <section className={`report-page${className ? ` ${className}` : ""}`} id={id}>
       <header className="report-head">
@@ -38,16 +35,8 @@ export function Page({
   );
 }
 
-export const H = ({
-  children,
-  className,
-  style,
-}: {
-  children: React.ReactNode;
-  className?: string;
-  style?: React.CSSProperties;
-}) => (
-  <h2 className={`report-h2${className ? ` ${className}` : ""}`} style={style}>
+export const H = ({ children, className }: { children: React.ReactNode; className?: string }) => (
+  <h2 className={`report-h2${className ? ` ${className}` : ""}`}>
     {children}
   </h2>
 );

@@ -139,5 +139,3 @@ export const template = {
     relatorioUrl: "https://lealiaap.com/empresa-exemplo-abcd?k=token",
   },
 } satisfies TemplateEntry;
-
-export default Email;

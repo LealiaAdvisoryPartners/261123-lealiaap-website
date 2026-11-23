@@ -125,13 +125,6 @@ export const bodyText = {
   fontFamily: FONT,
 };
 
-export const linkBlock = {
-  margin: "16px 32px 0 32px",
-  fontSize: "15px",
-  lineHeight: "24px",
-  fontFamily: FONT,
-};
-
 export const reportLink = {
   color: GOLD,
   fontWeight: 600,

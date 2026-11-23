@@ -5,7 +5,7 @@ import { calcularValuation } from "../valuation.ts";
 import { type ReportLang } from "../report-i18n/index.ts";
 import { buildContext } from "./context.ts";
 import { valuationInputFromLead } from "./types.ts";
-import type { ReportLead, LinhaHistorico } from "./types.ts";
+import type { ReportLead } from "./types.ts";
 import { buildPerfil } from "./sections/perfil.ts";
 import { buildDrivers } from "./sections/drivers.ts";
 import { buildRiscos } from "./sections/riscos.ts";
@@ -15,8 +15,7 @@ import { buildHistorico } from "./sections/historico.ts";
 import { buildPreparacao } from "./sections/preparacao.ts";
 import { buildDcf } from "./sections/dcf.ts";
 
-export type { ReportLead, LinhaHistorico, AnoBruto, Driver, Risco, ReportFlags, Ctx } from "./types.ts";
-export { valuationInputFromLead } from "./types.ts";
+export type { ReportLead } from "./types.ts";
 
 export type ReportData = ReturnType<typeof buildReportData>;
 
@@ -31,7 +30,7 @@ export function buildReportData(
   lang: ReportLang = "pt",
 ) {
   const ctx = buildContext(lead, result, lang);
-  const { r, L, NAO_INDICADO, fmt, ano, historico, flags } = ctx;
+  const { r, L, NAO_INDICADO, fmt, historico, flags } = ctx;
   const { eur, pct1 } = fmt;
 
   const perfil = buildPerfil(ctx);

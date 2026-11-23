@@ -7,7 +7,6 @@ export type FormCopy = {
   previous: string;
   next: string;
   submit: string;
-  saving: string;
   websiteLabel: string;
   selectPlaceholder: string;
   notApplicable: string;
@@ -112,7 +111,6 @@ export const formCopy: Record<Language, FormCopy> = {
     previous: "Anterior",
     next: "Seguinte",
     submit: "Calcular avaliação",
-    saving: "A calcular…",
     websiteLabel: "Website",
     selectPlaceholder: "Selecione…",
     notApplicable: "Não aplicável",
@@ -331,7 +329,6 @@ export const formCopy: Record<Language, FormCopy> = {
     previous: "Back",
     next: "Next",
     submit: "Calculate valuation",
-    saving: "Calculating…",
     websiteLabel: "Website",
     selectPlaceholder: "Select…",
     notApplicable: "Not applicable",
@@ -550,7 +547,6 @@ export const formCopy: Record<Language, FormCopy> = {
     previous: "Anterior",
     next: "Siguiente",
     submit: "Calcular valoración",
-    saving: "Calculando…",
     websiteLabel: "Sitio web",
     selectPlaceholder: "Seleccione…",
     notApplicable: "No aplicable",

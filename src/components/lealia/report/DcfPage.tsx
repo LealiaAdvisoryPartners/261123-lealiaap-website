@@ -32,7 +32,7 @@ function MapaTabela({
         <tr>
           <th>{dictDcf.linha}</th>
           {dcf.anos.map((a) => (
-            <th key={a.ano} className={a.tipo === "forecast" ? "report-dcf-fc" : "report-dcf-hist"}>
+            <th key={a.ano} className={a.tipo === "forecast" ? undefined : "report-dcf-hist"}>
               {a.ano}
               {a.tipo === "forecast" ? "F" : "A"}
             </th>
@@ -47,7 +47,7 @@ function MapaTabela({
             {dcf.anos.map((a) => {
               const v = l.get(a);
               return (
-                <td key={a.ano} className={a.tipo === "forecast" ? "report-dcf-fc" : "report-dcf-hist"}>
+                <td key={a.ano} className={a.tipo === "forecast" ? undefined : "report-dcf-hist"}>
                   {v === null ? "—" : (l.fmt ?? kEur)(v)}
                 </td>
               );

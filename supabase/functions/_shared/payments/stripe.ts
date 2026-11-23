@@ -35,15 +35,15 @@ async function stripe(caminho: string, corpo?: Record<string, string>): Promise<
   return dados;
 }
 
-export const TAXA_IVA = 0.23;
+const TAXA_IVA = 0.23;
 const TOTAL_CENT = Math.round(PRECO_RELATORIO_COMPLETO * 100);
 const BASE_CENT = Math.round(TOTAL_CENT / (1 + TAXA_IVA));
 const IVA_CENT = TOTAL_CENT - BASE_CENT;
 
 const ROTULOS = {
-  pt: { base: "Preço base (sem IVA)", iva: "IVA (23%)", fat: "Faturação", cf: "Consumidor final (sem NIF)" },
-  en: { base: "Base price (excl. VAT)", iva: "VAT (23%)", fat: "Invoicing", cf: "Final consumer (no VAT number)" },
-  es: { base: "Precio base (sin IVA)", iva: "IVA (23%)", fat: "Facturación", cf: "Consumidor final (sin NIF)" },
+  pt: { iva: "IVA (23%)", fat: "Faturação", cf: "Consumidor final (sem NIF)" },
+  en: { iva: "VAT (23%)", fat: "Invoicing", cf: "Final consumer (no VAT number)" },
+  es: { iva: "IVA (23%)", fat: "Facturación", cf: "Consumidor final (sin NIF)" },
 } as const;
 
 /** Cria a sessão de Checkout e devolve o endereço de pagamento. */

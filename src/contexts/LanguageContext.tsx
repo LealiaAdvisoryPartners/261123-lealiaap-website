@@ -35,7 +35,7 @@ export const LanguageProvider: React.FC<{ children: React.ReactNode }> = ({
   const setLanguage = (lang: Language) => {
     setLanguageState(lang);
     
-    // Save to localStorage (your existing behavior)
+    // Save to localStorage
     localStorage.setItem("language", lang);
     
     // Tell Netlify to override future IP redirects

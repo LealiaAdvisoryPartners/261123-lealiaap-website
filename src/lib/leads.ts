@@ -72,7 +72,6 @@ export type RegistarLeadResponse = {
   ok: boolean;
   emailEnviado?: boolean;
   relatorioUrl?: string | null;
-  pdfUrl?: string | null;
   /** Slug legível da avaliação; âncora do pagamento do relatório completo. */
   ref?: string | null;
 };

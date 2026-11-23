@@ -2,39 +2,31 @@ import { useEffect, useRef, useState } from "react";
 import { CreditCard, Loader2, Lock, Mail, ShieldCheck } from "lucide-react";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { checkoutCopy } from "@/translations/checkout";
-import { consultarPagamento, criarPagamento, type EstadoPagamento, type MetodoPagamento } from "@/lib/payments";
+import { consultarPagamento, criarPagamento, type EstadoPagamento } from "@/lib/payments";
 import { pushEvent, pushPurchaseOnce } from "@/lib/tracking/datalayer";
 
 type Fase = "form" | "aguardar" | "pago" | "encaminhar";
 
-const MOTIVOS: Record<string, keyof ReturnType<typeof textos>["errors"]> = {
-  telemovel_invalido: "phone",
+const MOTIVOS: Record<string, keyof (typeof checkoutCopy)["pt"]["errors"]> = {
   referencia_invalida: "missingRef",
   submissao_inexistente: "notFound",
   falha_gateway: "gateway",
 };
 
-const textos = (lang: "pt" | "en" | "es") => checkoutCopy[lang];
-
 export function UpgradeCheckout({
   referencia,
-  telefone: _telefone,
   reportUrl,
-  onPago,
   layout = "wide",
 }: {
   /** Slug ou token público da avaliação a que o pagamento fica associado. */
   referencia: string | null;
-  telefone?: string | null;
   reportUrl?: string | null;
-  onPago?: () => void;
   /** "stacked" mantém tudo numa coluna (para uso lado a lado com outro bloco). */
   layout?: "wide" | "stacked";
 }) {
   const { language } = useLanguage();
   const c = checkoutCopy[language];
 
-  const metodo: MetodoPagamento = "credit_card";
   const [comFatura, setComFatura] = useState(false);
   const [nif, setNif] = useState("");
   const [nomeFiscal, setNomeFiscal] = useState("");
@@ -45,12 +37,11 @@ export function UpgradeCheckout({
   const [fase, setFase] = useState<Fase>(pedidoRetorno ? "aguardar" : "form");
   const [erro, setErro] = useState<string | null>(null);
   const [orderId, setOrderId] = useState<string | null>(pedidoRetorno);
-  const [urlCompleto, setUrlCompleto] = useState<string | null>(null);
   // Pago antes da libertação: o relatório ainda está em elaboração (mesma regra dos e-mails).
   const [disponivel, setDisponivel] = useState(true);
   const sondagem = useRef<number | null>(null);
 
-  // Enquanto o cliente autoriza no telemóvel, vamos perguntando pelo estado.
+  // No regresso da Stripe, vamos perguntando pelo estado até o servidor o confirmar.
   useEffect(() => {
     if (fase !== "aguardar" || !orderId) return;
     const parar = () => {
@@ -66,7 +57,6 @@ export function UpgradeCheckout({
         pushPurchaseOnce(resposta?.compra);
         setDisponivel(!!resposta?.disponivel);
         setFase("pago");
-        onPago?.();
       } else if (estado === "failed" || estado === "expired") {
         parar();
         setFase("form");
@@ -76,7 +66,7 @@ export function UpgradeCheckout({
     void verificar();
     sondagem.current = window.setInterval(verificar, 3000);
     return parar;
-  }, [fase, orderId, c.errors.declined, onPago]);
+  }, [fase, orderId, c.errors.declined]);
 
   const pagar = async () => {
     if (!referencia) return setErro(c.errors.missingRef);
@@ -87,7 +77,6 @@ export function UpgradeCheckout({
 
     const resposta = await criarPagamento({
       ref: referencia,
-      metodo,
       idioma: language,
       nif: comFatura ? nif : null,
       nome_fiscal: comFatura ? nomeFiscal : null,
@@ -97,7 +86,6 @@ export function UpgradeCheckout({
     if (!resposta?.ok) {
       if (resposta?.erro === "ja_pago") {
         setFase("pago");
-        setUrlCompleto(reportUrl ?? null);
         return;
       }
       const chave = MOTIVOS[resposta?.erro ?? ""] ?? "generic";
@@ -124,8 +112,8 @@ export function UpgradeCheckout({
         {!disponivel && (
           <p className="mt-3 text-xs leading-relaxed font-light text-muted-foreground">{c.paidPendingInvoice}</p>
         )}
-        {disponivel && (urlCompleto ?? reportUrl) && (
-          <a className="btn-primary mt-8 inline-block" href={(urlCompleto ?? reportUrl) as string}>
+        {disponivel && reportUrl && (
+          <a className="btn-primary mt-8 inline-block" href={reportUrl}>
             {c.openReport}
           </a>
         )}
@@ -254,7 +242,7 @@ export function UpgradeCheckout({
           </button>
 
           {comFatura && (
-            <div className="mt-5 space-y-3 animate-fade-in">
+            <div className="mt-5 space-y-3">
               {[
                 { label: c.nifLabel, value: nif, set: setNif },
                 { label: c.fiscalNameLabel, value: nomeFiscal, set: setNomeFiscal },

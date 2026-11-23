@@ -3,7 +3,6 @@
 export const pt = {
   common: {
     naoIndicado: "Não indicado",
-    nao: "Não",
     neutro: "Neutro",
     positivo: "Positivo",
     negativo: "Negativo",

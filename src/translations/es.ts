@@ -34,7 +34,6 @@ export const es = {
   "nav.contact": "Contacto",
 
   // Hero
-  "hero.tagline": "Asesoramiento Estratégico para Resultados Transformadores",
   "hero.services": "ASESORAMIENTO M&A Y CONSULTORÍA ESTRATÉGICA",
   "hero.seo": "Venta de empresas y valoración para pymes en Portugal y España",
 
@@ -49,13 +48,6 @@ export const es = {
   "home.services.tag.modeling": "Corporate Finance",
   "home.team.heading": "Las {a:personas} detrás de la colaboración.",
   "home.values.heading": "Los principios que {a:guían} cada interacción.",
-  "home.marquee.ma": "M&A",
-  "home.marquee.buyside": "Asesoramiento Buy-Side",
-  "home.marquee.sellside": "Asesoramiento Sell-Side",
-  "home.marquee.performance": "Mejora del Desempeño",
-  "home.marquee.modeling": "Modelización Financiera",
-  "home.marquee.consulting": "Consultoría Estratégica",
-  "home.servicesoverview.heading": "Asesoramiento {a:diseñado} para transacciones ambiciosas",
 
   // Core Values
   "values.title": "Nuestros Principios",
@@ -105,8 +97,6 @@ export const es = {
   "contact.message.error": "El mensaje debe tener al menos 10 caracteres",
 
   // Footer
-  "footer.tagline": "Asesoramiento Estratégico para Resultados Transformadores",
-  "footer.quicklinks": "Enlaces Rápidos",
   "footer.copyright": "Todos los derechos reservados.",
   "footer.privacy": "Política de Privacidad",
   "footer.terms": "Términos y Condiciones",
@@ -254,7 +244,6 @@ export const es = {
 
   // Services Page
   "servicespage.nav": "Servicios",
-  "servicespage.overview": "Visión General",
   "servicespage.buyside": "M&A Buy-Side",
   "servicespage.sellside": "M&A Sell-Side",
   "servicespage.performance": "Mejora del Desempeño",
@@ -308,20 +297,9 @@ export const es = {
   "servicespage.modeling.item4": "Servicios Financieros Ad Hoc",
   "servicespage.modeling.item4.desc":
     "Contacte con nosotros para analizar necesidades específicas no contempladas en los servicios anteriores.",
-  "servicespage.modeling.item5": "Modelos LBO",
-  "servicespage.modeling.item6": "Modelos de Fusión",
   "servicespage.cta": "¿Listo para Alcanzar sus Objetivos Estratégicos?",
   "servicespage.cta.desc":
     "Hablemos sobre cómo podemos ayudar a su empresa a alcanzar sus objetivos estratégicos y crear valor a largo plazo.",
-  "valuation.eyebrow": "Herramienta",
-  "valuation.title": "Descubra cuánto vale su",
-  "valuation.title.accent": "empresa",
-  "valuation.description":
-    "Responda a unas preguntas sobre su empresa y reciba un rango de valoración indicativo, elaborado con la misma metodología que aplicamos en mandatos reales de M&A. Confidencial y sin compromiso.",
-  "valuation.soon.title": "La herramienta de valoración se está finalizando",
-  "valuation.soon.desc":
-    "Estará disponible en esta página muy pronto. Mientras tanto, contáctenos y prepararemos una valoración indicativa para usted.",
-  "valuation.openNewTab": "Abrir la herramienta de valoración en una pestaña nueva",
   "footer.faq": "FAQ",
   "seo.faq.title": "Preguntas Frecuentes sobre M&A y Valoración | Lealia",
   "seo.faq.description": "Respuestas sobre cómo vender o comprar una empresa, valoración de empresas, due diligence y el informe de valoración de Lealia en Portugal y España.",

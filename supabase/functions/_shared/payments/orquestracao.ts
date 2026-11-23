@@ -9,8 +9,6 @@
 import type { SupabaseClient } from "npm:@supabase/supabase-js@2";
 import { enviarPagamentoConfirmado, enviarRelatorioCompleto, notificarEquipaPagamento } from "../valuation/valuation-email.ts";
 
-export type EstadoSubmissao = "pending" | "sample_sent" | "full_paid";
-
 export type EventoSubmissao =
   | "submission_created"
   | "payment_initiated"
@@ -92,7 +90,7 @@ export async function confirmarPagamento(
   if (error) return { ok: false, jaProcessado: false, motivo: error.message };
   if (!pagamento) return { ok: false, jaProcessado: false, motivo: "pagamento_inexistente" };
 
-  // Idempotência: a ifthenpay repete o callback até receber 200.
+  // Idempotência: o Stripe repete o webhook até receber 200 e o estado-pagamento também pode confirmar.
   if (pagamento.status === "paid") return { ok: true, jaProcessado: true };
 
   // Reserva atómica do pagamento: só uma chamada passa daqui.
@@ -132,7 +130,7 @@ export async function confirmarPagamento(
     // Pago depois: comprovativo de pagamento e, logo a seguir, a entrega do relatório.
     const pago = { ...pagamento, paid_at: agora } as Record<string, unknown>;
     const disponivel = !libertacao || new Date(libertacao) <= new Date();
-    await enviarPagamentoConfirmado(linha, pago, libertacao ? new Date(libertacao) : new Date(), disponivel);
+    await enviarPagamentoConfirmado(linha, pago, disponivel);
     if (disponivel) await entregarRelatorioCompleto(admin, linha, pago);
     await notificarEquipaPagamento(linha, pagamento as Record<string, unknown>, urlRelatorioCompleto(linha));
   }
@@ -169,7 +167,7 @@ export async function entregarRelatorioCompleto(
   }
 
   const url = urlRelatorioCompleto(lead);
-  const enviado = await enviarRelatorioCompleto(admin, lead, url, pago);
+  const enviado = await enviarRelatorioCompleto(lead, url, pago);
   if (enviado) {
     await registarEvento(admin, "full_report_sent", {
       submissionId: id,

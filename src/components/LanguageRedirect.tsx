@@ -4,8 +4,10 @@ import { useLanguage } from "@/contexts/LanguageContext";
 import { buildPath, getLanguageFromPath } from "@/lib/routing";
 import { PAGE_SLUGS } from "@/pages";
 
-/** Um único segmento que não é uma página do site é um link de relatório. */
-/** Só na raiz: /pt/qualquer-coisa é uma página inexistente (404), não um relatório. */
+/**
+ * Link de relatório: um único segmento na raiz que não é uma página do site.
+ * /pt/qualquer-coisa é uma página inexistente (404), não um relatório.
+ */
 const isReportSlug = (pathname: string) => {
   const segments = pathname.split("/").filter(Boolean);
   return segments.length === 1 && !PAGE_SLUGS.has(segments[0]);

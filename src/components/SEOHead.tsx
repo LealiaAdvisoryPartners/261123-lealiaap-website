@@ -236,17 +236,16 @@ const SEOHead = ({ slug = "" }: SEOHeadProps) => {
   else schemas.push(breadcrumbFor());
   if (!OWN_SCHEMA.has(key)) schemas.push((PAGE_SCHEMA[key] ?? webPageSchema)(ctx));
 
+  // Só chamado em páginas com slug (a inicial não tem breadcrumb).
   function breadcrumbFor() {
-  return {
-    "@context": "https://schema.org",
-    "@type": "BreadcrumbList",
-    itemListElement: [
-      { "@type": "ListItem", position: 1, name: "Home", item: `${BASE_URL}/${language}/` },
-      ...(slug
-        ? [{ "@type": "ListItem", position: 2, name: title.split("|")[0].trim(), item: url }]
-        : []),
-    ],
-  };
+    return {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      itemListElement: [
+        { "@type": "ListItem", position: 1, name: "Home", item: `${BASE_URL}/${language}/` },
+        { "@type": "ListItem", position: 2, name: title.split("|")[0].trim(), item: url },
+      ],
+    };
   }
 
   return (

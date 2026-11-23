@@ -12,19 +12,15 @@ import { pageCopy } from "@/translations/valuation-page";
 import { pushEvent, pushGenerateLead } from "@/lib/tracking/datalayer";
 import { getAttribution } from "@/lib/tracking/attribution";
 
-export { CALENDLY_URL } from "@/lib/calendly";
-
 export function AvaliacaoTool() {
   const { language } = useLanguage();
   const copy = pageCopy[language];
   const [result, setResult] = useState<ValuationResult | null>(null);
   const [empresa, setEmpresa] = useState("");
   const [referencia, setReferencia] = useState<string | null>(null);
-  const [telefone, setTelefone] = useState("");
   const [loading, setLoading] = useState(false);
   const formRef = useRef<HTMLDivElement>(null);
   const resultRef = useRef<HTMLDivElement>(null);
-  const sampleRef = useRef<HTMLDivElement>(null);
 
   const scrollTo = (ref: React.RefObject<HTMLDivElement | null>) =>
     ref.current?.scrollIntoView({ behavior: "smooth", block: "start" });
@@ -35,7 +31,6 @@ export function AvaliacaoTool() {
 
   const handleSubmit = (data: FormState) => {
     setEmpresa(data.empresa);
-    setTelefone(data.telefone ?? "");
     setReferencia(null);
     setLoading(true);
     setResult(null);
@@ -124,7 +119,6 @@ export function AvaliacaoTool() {
                   <div className="lg:border-l lg:border-border lg:pl-16">
                     <UpgradeCheckout
                       referencia={referencia}
-                      telefone={telefone}
                       reportUrl={referencia ? `/${referencia}` : null}
                       layout="stacked"
                     />
@@ -141,7 +135,7 @@ export function AvaliacaoTool() {
       )}
 
       {/* Sample report */}
-      <section ref={sampleRef} className="scroll-mt-24 border-t border-border">
+      <section className="scroll-mt-24 border-t border-border">
         <div className="mx-auto max-w-7xl px-4 py-20 sm:px-6 md:py-28 lg:px-8">
           <p className="eyebrow">{copy.sampleSection.eyebrow}</p>
           <h2 className="section-title mt-5 max-w-2xl text-3xl md:text-5xl">{copy.sampleSection.heading}</h2>

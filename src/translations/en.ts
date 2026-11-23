@@ -34,7 +34,6 @@ export const en = {
   "nav.contact": "Contact Us",
 
   // Hero
-  "hero.tagline": "Strategic Advisory for Transformative Outcomes",
   "hero.services": "M&A ADVISORY & STRATEGIC CONSULTING",
   "hero.seo": "Company sales and valuation for SMEs in Portugal and Spain",
 
@@ -49,13 +48,6 @@ export const en = {
   "home.services.tag.modeling": "Corporate Finance",
   "home.team.heading": "The {a:people} behind the partnership.",
   "home.values.heading": "Principles that {a:guide} every engagement.",
-  "home.marquee.ma": "Mergers & Acquisitions",
-  "home.marquee.buyside": "Buy-side Advisory",
-  "home.marquee.sellside": "Sell-side Advisory",
-  "home.marquee.performance": "Performance Improvement",
-  "home.marquee.modeling": "Financial Modeling",
-  "home.marquee.consulting": "Strategic Consulting",
-  "home.servicesoverview.heading": "Advisory {a:crafted} for ambitious transactions",
 
   // Core Values
   "values.title": "Our Foundation",
@@ -104,8 +96,6 @@ export const en = {
   "contact.message.error": "Message must be at least 10 characters",
 
   // Footer
-  "footer.tagline": "Strategic Advisory for Transformative Outcomes",
-  "footer.quicklinks": "Quick Links",
   "footer.copyright": "All rights reserved.",
   "footer.privacy": "Privacy Policy",
   "footer.terms": "Terms and Conditions",
@@ -250,7 +240,6 @@ export const en = {
 
   // Services Page
   "servicespage.nav": "Services",
-  "servicespage.overview": "Overview",
   "servicespage.buyside": "M&A Buy-Side",
   "servicespage.sellside": "M&A Sell-Side",
   "servicespage.performance": "Performance Improvement",
@@ -304,20 +293,9 @@ export const en = {
   "servicespage.modeling.item4": "Ad Hoc Financial Services",
   "servicespage.modeling.item4.desc":
     "Reach out to us if you think we can help in a way that we have not mentioned here.",
-  "servicespage.modeling.item5": "LBO Models",
-  "servicespage.modeling.item6": "Merger Models",
   "servicespage.cta": "Ready to Achieve Your Strategic Goals?",
   "servicespage.cta.desc":
     "Let's discuss how we can help you achieve your strategic objectives and create lasting value for your business.",
-  "valuation.eyebrow": "Tool",
-  "valuation.title": "Know what your business is",
-  "valuation.title.accent": "worth",
-  "valuation.description":
-    "Answer a few questions about your company and receive an indicative valuation range, prepared with the same methodology we apply in live M&A mandates. Confidential and without obligation.",
-  "valuation.soon.title": "The valuation tool is being finalised",
-  "valuation.soon.desc":
-    "It will be available on this page shortly. In the meantime, reach out and we will prepare an indicative valuation for you directly.",
-  "valuation.openNewTab": "Open the valuation tool in a new tab",
   "footer.faq": "FAQ",
   "seo.faq.title": "M&A and Valuation FAQ | Lealia Advisory Partners",
   "seo.faq.description": "Answers on how to sell or buy a company, company valuation, due diligence and the Lealia valuation report for businesses in Portugal and Spain.",

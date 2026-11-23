@@ -4,7 +4,6 @@ import type { pt } from "./pt.ts";
 export const es: typeof pt = {
   common: {
     naoIndicado: "No indicado",
-    nao: "No",
     neutro: "Neutro",
     positivo: "Positivo",
     negativo: "Negativo",
