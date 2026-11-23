@@ -1,4 +1,6 @@
 import { motion } from "framer-motion";
+import { Link } from "react-router-dom";
+import { ArrowRight } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { AccentTitle } from "@/components/AccentTitle";
@@ -11,10 +13,12 @@ interface ServicesStepsProps {
   keyPrefix: string;
   /** Um ícone por passo, pela ordem dos passos. */
   icons: LucideIcon[];
+  /** Link discreto no fim da secção (ex.: página completa do processo). */
+  more?: { to: string; label: string };
 }
 
 /** Secção de serviço com processo em passos numerados (buy-side, sell-side). */
-export const ServicesSteps = ({ id, eyebrow, keyPrefix, icons }: ServicesStepsProps) => {
+export const ServicesSteps = ({ id, eyebrow, keyPrefix, icons, more }: ServicesStepsProps) => {
   const { t } = useLanguage();
   const steps = icons.map((icon, i) => ({ icon, label: t(`${keyPrefix}.step${i + 1}`) }));
 
@@ -65,6 +69,16 @@ export const ServicesSteps = ({ id, eyebrow, keyPrefix, icons }: ServicesStepsPr
             ))}
           </div>
         </div>
+
+        {more && (
+          <Link
+            to={more.to}
+            className="group mt-10 inline-flex items-center gap-2 text-sm font-body text-primary link-underline hover:text-accent transition-colors"
+          >
+            {more.label}
+            <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
+          </Link>
+        )}
       </motion.div>
     </section>
   );

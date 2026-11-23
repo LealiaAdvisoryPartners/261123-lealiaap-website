@@ -9,6 +9,9 @@ export const en = {
   "seo.services.title": "M&A & Corporate Finance Services | Lealia Advisory",
   "seo.services.description":
     "Buy-side and sell-side M&A advisory, performance improvement, financial modeling and valuations for SMEs and lower mid-market companies across Portugal & Spain.",
+  "seo.sell-side.title": "Sell a Company in Portugal & Spain, Step by Step | Lealia",
+  "seo.sell-side.description":
+    "Thinking of selling your company? We run the whole sale process, from valuation to closing, with partners at every step and full confidentiality. 4 to 9 months.",
   "seo.team.title": "Our Team | Lealia Advisory Partners",
   "seo.team.description":
     "Meet the Managing Partners of Lealia Advisory Partners, experienced M&A professionals who have completed more than 50 transactions, worth over €300m, in Portugal, Spain and Europe.",
@@ -29,6 +32,7 @@ export const en = {
   "nav.home": "Home",
   "nav.about": "About",
   "nav.services": "Services",
+  "nav.sellside": "Sell",
   "nav.team": "Team",
   "nav.valuation": "Valuation",
   "nav.contact": "Contact Us",
@@ -267,6 +271,7 @@ export const en = {
   "servicespage.sellside.step3": "Buyer Selection",
   "servicespage.sellside.step4": "Due Diligence Coordination",
   "servicespage.sellside.step5": "Negotiation & Completion",
+  "servicespage.sellside.more": "See the full process",
   "servicespage.performance.title": "Performance Improvement",
   "servicespage.performance.desc":
     "Our performance improvement services help businesses identify and capture operational efficiencies, enhance profitability, and drive sustainable growth. We work collaboratively with your team to develop and implement strategies that deliver measurable results.",

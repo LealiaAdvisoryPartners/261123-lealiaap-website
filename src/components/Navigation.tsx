@@ -33,7 +33,7 @@ const Navigation = () => {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex justify-between items-center h-20">
           {/* Logo */}
-          <Link to={buildPath(language, "/")} className="flex items-center transition-opacity hover:opacity-80">
+          <Link to={buildPath(language, "/")} className="flex shrink-0 items-center transition-opacity hover:opacity-80">
             <img src={logoHeader} alt="Lealia Advisory Partners" width={1348} height={236} decoding="async" className="h-8 w-auto" />
           </Link>
 

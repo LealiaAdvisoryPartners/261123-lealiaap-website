@@ -12,6 +12,7 @@ import { lazy, type ComponentType } from "react";
 import Index from "./Index.tsx";
 import About from "./About";
 import Services from "./Services";
+import SellSide from "./SellSide";
 import Team from "./Team";
 import Valuation from "./Valuation";
 import Privacy from "./Privacy";
@@ -34,6 +35,7 @@ export const SITE_PAGES: SitePage[] = [
   { slug: "", prerender: true, Component: Index, navKey: "nav.home" },
   { slug: "about", prerender: true, Component: About, navKey: "nav.about" },
   { slug: "services", prerender: true, Component: Services, navKey: "nav.services" },
+  { slug: "sell-side", prerender: true, Component: SellSide, navKey: "nav.sellside" },
   { slug: "team", prerender: true, Component: Team, navKey: "nav.team" },
   { slug: "valuation", prerender: true, Component: Valuation, navKey: "nav.valuation" },
   { slug: "privacy", prerender: true, Component: Privacy },

@@ -9,6 +9,9 @@ export const pt = {
   "seo.services.title": "Serviços de M&A e Corporate Finance | Lealia Advisory",
   "seo.services.description":
     "Assessoria M&A buy-side e sell-side, melhoria de performance, modelação financeira e avaliações para PMEs e empresas do lower mid-market na Península Ibérica.",
+  "seo.sell-side.title": "Vender Empresa em Portugal: Processo Passo a Passo | Lealia",
+  "seo.sell-side.description":
+    "Quer vender a sua empresa? Conduzimos todo o processo, da avaliação ao fecho, com os sócios em cada passo e total confidencialidade. Tipicamente 4 a 9 meses.",
   "seo.team.title": "Equipa | Lealia Advisory Partners",
   "seo.team.description":
     "Conheça os Managing Partners da Lealia Advisory Partners, profissionais com experiência em M&A, mais de 50 transações concluídas e mais de 300 M€ transacionados em Portugal, Espanha e Europa.",
@@ -29,6 +32,7 @@ export const pt = {
   "nav.home": "Início",
   "nav.about": "Sobre",
   "nav.services": "Serviços",
+  "nav.sellside": "Vender",
   "nav.team": "Equipa",
   "nav.valuation": "Avaliação",
   "nav.contact": "Contacte-nos",
@@ -268,6 +272,7 @@ export const pt = {
   "servicespage.sellside.step3": "Seleção de Compradores",
   "servicespage.sellside.step4": "Coordenação de Due Diligence",
   "servicespage.sellside.step5": "Negociação & Closing",
+  "servicespage.sellside.more": "Ver o processo completo",
   "servicespage.performance.title": "Melhoria de Performance",
   "servicespage.performance.desc":
     "Os nossos serviços de melhoria de performance ajudam as empresas a identificar e captar eficiências operacionais, aumentar a rentabilidade e impulsionar o crescimento sustentável. Colaboramos com a sua equipa no desenvolvimento e implementação de estratégias que produzem resultados duradouros.",
