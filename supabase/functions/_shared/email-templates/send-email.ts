@@ -5,6 +5,10 @@ import { TEMPLATES } from "./registry.ts";
 
 const FROM_EMAIL = "Lealia Advisory Partners <valuations@lealiaap.com>";
 
+/** Cópia oculta de todos os e-mails a clientes (os templates internos já vão para a equipa). */
+const BCC_EQUIPA = ["duarte.pereira@lealiaap.com", "ricardo.ferreira@lealiaap.com", "valuations@lealiaap.com"];
+const TEMPLATES_INTERNOS = new Set(["notificacao-lead", "notificacao-pagamento"]);
+
 export type SendTemplateEmailResult = { sent: true } | { sent: false; reason: string };
 
 export interface SendTemplateEmailOptions {
@@ -36,6 +40,9 @@ export async function sendTemplateEmail(
 
   const templateData = options.templateData ?? {};
   const html = await render(React.createElement(template.component, templateData));
+  const bcc = TEMPLATES_INTERNOS.has(templateName)
+    ? []
+    : BCC_EQUIPA.filter((e) => e.toLowerCase() !== recipient.trim().toLowerCase());
   const subject = typeof template.subject === "function" ? template.subject(templateData) : template.subject;
 
   const response = await fetch("https://api.resend.com/emails", {
@@ -48,6 +55,7 @@ export async function sendTemplateEmail(
     body: JSON.stringify({
       from: FROM_EMAIL,
       to: [recipient],
+      ...(bcc.length ? { bcc } : {}),
       subject,
       html,
       ...(options.replyTo ? { reply_to: options.replyTo } : {}),
