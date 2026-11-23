@@ -4,7 +4,7 @@ import { Helmet } from "react-helmet-async";
 import { supabase } from "@/integrations/supabase/client";
 import { ReportDocument } from "@/components/lealia/report";
 import { descarregarRelatorioPdf } from "@/lib/report-pdf";
-import { isLanguage } from "@/lib/routing";
+import { buildPath, isLanguage } from "@/lib/routing";
 import { CALENDLY_URL } from "@/lib/calendly";
 import { reportPageCopy } from "@/translations/report-page";
 import type { ReportData } from "@core/report-data";
@@ -103,7 +103,7 @@ const Relatorio = () => {
               </a>
             )}
             {!emPreparacao && (
-              <Link to="/valuation" className={expirado ? "btn-outline" : "btn-primary"}>
+              <Link to={buildPath(lang, "/valuation")} className={expirado ? "btn-outline" : "btn-primary"}>
                 {c.backTool}
               </Link>
             )}
@@ -125,7 +125,7 @@ const Relatorio = () => {
             </p>
           </div>
           <div className="flex items-center gap-3">
-            <Link to="/valuation" className="text-xs underline underline-offset-4 opacity-80">
+            <Link to={buildPath(lang, "/valuation")} className="text-xs underline underline-offset-4 opacity-80">
               {c.back}
             </Link>
             {dados.modo === "teaser" && dados.estado !== "full_paid" && (

@@ -22,7 +22,7 @@ export function ThankYouCard({
       <h2 className="section-title mt-4 text-3xl md:text-5xl">{c.heading}</h2>
 
       <div className="card-elegant mt-8 p-8 text-left sm:p-10">
-        <p className="body-justified text-sm leading-relaxed font-light text-muted-foreground">
+        <p className="text-sm leading-relaxed font-light text-muted-foreground">
           {v.p1Prefix}
           {empresa ? (
             <>
@@ -32,7 +32,7 @@ export function ThankYouCard({
           ) : null}
           {v.p1Suffix}
         </p>
-        <p className="body-justified mt-5 text-sm leading-relaxed font-light text-muted-foreground">
+        <p className="mt-5 text-sm leading-relaxed font-light text-muted-foreground">
           {calculoPossivel ? (
             <>
               {c.ok.p2Prefix}{" "}
@@ -48,7 +48,7 @@ export function ThankYouCard({
 
         <div className="mt-8 border-t border-border pt-8">
           <p className="eyebrow">{v.nextStepEyebrow}</p>
-          <p className="body-justified mt-3 text-sm font-light text-muted-foreground">{v.nextStepText}</p>
+          <p className="mt-3 text-sm font-light text-muted-foreground">{v.nextStepText}</p>
           <a className="btn-primary mt-6 inline-block" {...calendlyLinkProps}>
             {v.cta}
           </a>

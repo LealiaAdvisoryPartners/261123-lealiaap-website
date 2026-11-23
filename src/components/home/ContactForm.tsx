@@ -152,16 +152,16 @@ const ContactForm = () => {
       } else {
         pushEvent("form_error", { form_name: "contact" });
         toast({
-          title: "Error",
-          description: "Something went wrong. Please try again.",
+          title: t("contact.error.title"),
+          description: t("contact.error.generic"),
           variant: "destructive",
         });
       }
     } catch (error) {
       pushEvent("form_error", { form_name: "contact" });
       toast({
-        title: "Error",
-        description: "Network error. Please try again.",
+        title: t("contact.error.title"),
+        description: t("contact.error.network"),
         variant: "destructive",
       });
     }
@@ -217,7 +217,7 @@ const ContactForm = () => {
           <div className="text-center mb-12">
             <span className="eyebrow mb-6">{t("contact.title")}</span>
             <h2 className="section-title mt-6">
-              Let's <span className="serif-accent text-accent">talk</span>.
+              {t("contact.heading.lead")}<span className="serif-accent text-accent">{t("contact.heading.accent")}</span>.
             </h2>
 
             <div className="mt-6 flex flex-col sm:flex-row items-center justify-center gap-2 sm:gap-6 text-sm text-muted-foreground" style={{ letterSpacing: "0.12em" }}>

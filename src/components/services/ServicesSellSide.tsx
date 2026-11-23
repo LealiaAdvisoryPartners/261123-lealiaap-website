@@ -13,7 +13,7 @@ export const ServicesSellSide = () => {
       eyebrow="02 — Sell-side"
       keyPrefix="servicespage.sellside"
       icons={ICONS}
-      more={{ to: `${buildPath(language, "/sell-side")}/`, label: t("servicespage.sellside.more") }}
+      more={{ to: buildPath(language, "/sell-side"), label: t("servicespage.sellside.more") }}
     />
   );
 };

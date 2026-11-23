@@ -98,7 +98,7 @@ const Navigation = () => {
 
             {/* Language Toggle Mobile */}
             <div className="px-4 py-2 flex items-center gap-2">
-              <span className="text-sm text-muted-foreground">Language:</span>
+              <span className="text-sm text-muted-foreground">{t("nav.languageLabel")}</span>
               <LanguageToggle />
             </div>
 

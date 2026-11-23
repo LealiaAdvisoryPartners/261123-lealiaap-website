@@ -78,12 +78,12 @@ const Services = () => {
             scrollToSection={scrollToSection}
           />
 
-          <main className="flex-1 max-w-4xl">
+          <div className="flex-1 max-w-4xl">
             <ServicesBuySide />
             <ServicesSellSide />
             <ServicesPerformance />
             <ServicesModeling />
-          </main>
+          </div>
         </div>
       </section>
 

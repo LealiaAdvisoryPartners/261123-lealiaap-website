@@ -110,7 +110,7 @@ export function ValuationForm({ onSubmit }: { onSubmit: (data: FormState) => voi
 
   return (
     <div className="mx-auto max-w-2xl">
-      <p className="body-justified mb-8 whitespace-pre-line text-sm font-light text-muted-foreground">{copy.intro}</p>
+      <p className="mb-8 whitespace-pre-line text-sm font-light text-muted-foreground">{copy.intro}</p>
 
       <div className="mb-10">
         <div className="flex items-baseline justify-between">

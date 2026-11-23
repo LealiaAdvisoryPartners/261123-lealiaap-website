@@ -15,7 +15,7 @@ export function SampleReport() {
           <div key={s.numero} className="card-elegant p-8">
             <span className="num-index">{s.numero}</span>
             <h3 className="mt-3 text-xl">{s.titulo}</h3>
-            <p className="body-justified mt-3 text-sm leading-relaxed font-light text-muted-foreground">{s.texto}</p>
+            <p className="mt-3 text-sm leading-relaxed font-light text-muted-foreground">{s.texto}</p>
           </div>
         ))}
       </div>

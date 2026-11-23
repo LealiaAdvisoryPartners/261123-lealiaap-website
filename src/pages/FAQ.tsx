@@ -52,7 +52,7 @@ const FAQ = () => {
                     <h3 className="font-normal">{i.q}</h3>
                     <span className="text-accent transition-transform group-open:rotate-45">+</span>
                   </summary>
-                  <p className="body-justified mt-4 text-sm font-light leading-relaxed text-muted-foreground md:text-base">{i.a}</p>
+                  <p className="mt-4 text-sm font-light leading-relaxed text-muted-foreground md:text-base">{i.a}</p>
                 </details>
               ))}
             </div>

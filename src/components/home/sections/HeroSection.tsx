@@ -1,12 +1,14 @@
 import { motion, useScroll, useTransform, useMotionTemplate } from "framer-motion";
 import { useRef } from "react";
-import { ArrowDown } from "lucide-react";
+import { Link } from "react-router-dom";
+import { ArrowDown, ArrowRight } from "lucide-react";
 import { useLanguage } from "@/contexts/LanguageContext";
+import { buildPath } from "@/lib/routing";
 import logo from "@/assets/logo.png";
 
 /* ---------- Act I: Hero ---------- */
 const HeroSection = () => {
-  const { t } = useLanguage();
+  const { t, language } = useLanguage();
   const ref = useRef<HTMLDivElement>(null);
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end start"] });
   const y = useTransform(scrollYProgress, [0, 1], [0, 200]);
@@ -16,7 +18,7 @@ const HeroSection = () => {
   const filter = useMotionTemplate`blur(${blur}px)`;
 
   return (
-    <section ref={ref} className="relative h-[calc(100vh-4rem)] flex items-center justify-center">
+    <section ref={ref} className="relative min-h-[calc(100vh-4rem)] py-16 flex items-center justify-center">
       <motion.div
         style={{ y, opacity, scale, filter }}
         className="relative max-w-5xl mx-auto px-6 w-full flex flex-col items-center"
@@ -26,7 +28,7 @@ const HeroSection = () => {
           animate={{ opacity: 1, scale: 1, filter: "blur(0px)" }}
           transition={{ duration: 1.4, ease: [0.16, 1, 0.3, 1] }}
         >
-          <img src={logo} alt="Lealia Advisory Partners" width={936} height={253} {...{ fetchpriority: "high" }} className="w-full max-w-2xl mx-auto" />
+          <img src={logo} alt="Lealia Advisory Partners" width={936} height={253} {...{ fetchpriority: "high" }} className="w-full max-w-xl mx-auto" />
         </motion.div>
 
         <motion.h1
@@ -46,17 +48,35 @@ const HeroSection = () => {
           transition={{ duration: 1.4, delay: 1.1, ease: [0.16, 1, 0.3, 1] }}
           className="h-px w-32 bg-gradient-to-r from-transparent via-accent to-transparent mt-8 origin-center"
         />
+
+        <motion.div
+          initial={{ opacity: 0, y: 16 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 1, delay: 1.3, ease: [0.16, 1, 0.3, 1] }}
+          className="mt-8 flex flex-col items-center text-center"
+        >
+          <p className="max-w-xl text-base md:text-lg text-muted-foreground font-body font-light leading-relaxed">
+            {t("home.hero.tagline")}
+          </p>
+          <div className="mt-8 flex flex-col sm:flex-row items-center gap-3 sm:gap-4">
+            <Link to={buildPath(language, "/sell-side")} className="btn-gold group">
+              {t("home.hero.ctaSell")}
+              <ArrowRight className="ml-2 w-4 h-4 transition-transform group-hover:translate-x-1" aria-hidden />
+            </Link>
+            <Link to={buildPath(language, "/valuation")} className="btn-outline">
+              {t("home.hero.ctaValuation")}
+            </Link>
+          </div>
+        </motion.div>
       </motion.div>
 
-      <motion.div
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ duration: 1, delay: 1.4 }}
-        className="absolute bottom-8 left-0 right-0 flex justify-center text-muted-foreground/60"
-        style={{ opacity }}
-      >
-        <motion.div animate={{ y: [0, 8, 0] }} transition={{ duration: 2.4, repeat: Infinity, ease: "easeInOut" }}>
-          <ArrowDown className="w-4 h-4" />
+      {/* A opacidade de scroll e a de entrada ficam em elementos separados: partilhar o
+          mesmo MotionValue fazia a animação de entrada fixá-lo a 0 e esconder o hero. */}
+      <motion.div className="absolute bottom-8 left-0 right-0 flex justify-center text-muted-foreground/60" style={{ opacity }}>
+        <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 1, delay: 1.4 }}>
+          <motion.div animate={{ y: [0, 8, 0] }} transition={{ duration: 2.4, repeat: Infinity, ease: "easeInOut" }}>
+            <ArrowDown className="w-4 h-4" />
+          </motion.div>
         </motion.div>
       </motion.div>
     </section>

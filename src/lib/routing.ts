@@ -25,8 +25,21 @@ export function stripLanguage(pathname: string): string {
   return "/" + segments.slice(1).join("/");
 }
 
-/** buildPath("en", "/about") → "/en/about"; buildPath("en", "/") → "/en". */
+/** Rotas servidas por app.html: o _redirects reescreve-as sem barra final. */
+const APP_ONLY = new Set(["upgrade", "relatorio"]);
+
+/**
+ * buildPath("en", "/about") → "/en/about/"; buildPath("en", "/") → "/en/";
+ * buildPath("en", "/services#buy-side") → "/en/services/#buy-side".
+ * As páginas públicas levam sempre barra final (o Netlify serve as pastas
+ * pré-geradas em /<idioma>/<página>/ e faz 301 da forma sem barra); checkout
+ * e relatórios ficam sem barra, como o _redirects espera.
+ */
 export function buildPath(language: Language, path: string): string {
-  const slug = path.replace(/^\/+/, "");
-  return slug ? `/${language}/${slug}` : `/${language}`;
+  const match = path.match(/^([^?#]*)(.*)$/);
+  const [route, suffix] = [match?.[1] ?? path, match?.[2] ?? ""];
+  const segments = segmentsOf(route);
+  const base = `/${[language, ...segments].join("/")}`;
+  const isPublicPage = segments.length <= 1 && !APP_ONLY.has(segments[0] ?? "");
+  return `${base}${isPublicPage ? "/" : ""}${suffix}`;
 }

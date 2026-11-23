@@ -64,7 +64,7 @@ export function AvaliacaoTool() {
             {copy.hero.titlePrefix}
             <span className="serif-accent text-accent">{copy.hero.titleAccent}</span>
           </h1>
-          <p className="body-justified mt-8 max-w-2xl text-base leading-relaxed font-light text-muted-foreground md:text-lg">
+          <p className="mt-8 max-w-2xl text-base leading-relaxed font-light text-muted-foreground md:text-lg">
             {copy.hero.lead}
           </p>
           <div className="mt-10 flex flex-wrap gap-4">
@@ -87,7 +87,7 @@ export function AvaliacaoTool() {
             <div key={s.n} className="card-elegant p-8">
               <span className="num-index">{s.n}</span>
               <h3 className="mt-4 text-2xl">{s.t}</h3>
-              <p className="body-justified mt-3 text-sm leading-relaxed font-light text-muted-foreground">{s.d}</p>
+              <p className="mt-3 text-sm leading-relaxed font-light text-muted-foreground">{s.d}</p>
             </div>
           ))}
         </div>

@@ -63,29 +63,21 @@ const ServiceRow = ({ service, index }: { service: Service; index: number }) => 
 const ServicesSection = () => {
   const { t, language } = useLanguage();
 
-  const services: Service[] = [
-    {
-      no: "01",
-      title: t("services.ma"),
-      desc: t("services.ma.desc"),
-      tag: t("home.services.tag.ma"),
-      link: buildPath(language, "/services#buy-side"),
-    },
-    {
-      no: "02",
-      title: t("services.performance"),
-      desc: t("services.performance.desc"),
-      tag: t("home.services.tag.performance"),
-      link: buildPath(language, "/services#performance"),
-    },
-    {
-      no: "03",
-      title: t("services.modeling"),
-      desc: t("services.modeling.desc"),
-      tag: t("home.services.tag.modeling"),
-      link: buildPath(language, "/services#modeling"),
-    },
-  ];
+  // Cada serviço leva à página ou secção própria.
+  const services: Service[] = (
+    [
+      ["sellside", "/sell-side"],
+      ["buyside", "/services#buy-side"],
+      ["valuation", "/valuation"],
+      ["cf", "/services#modeling"],
+    ] as const
+  ).map(([key, path], i) => ({
+    no: String(i + 1).padStart(2, "0"),
+    title: t(`home.svc.${key}`),
+    desc: t(`home.svc.${key}.desc`),
+    tag: t(`home.svc.${key}.tag`),
+    link: buildPath(language, path),
+  }));
 
   return (
     <section className="relative px-6 py-16 md:py-24">

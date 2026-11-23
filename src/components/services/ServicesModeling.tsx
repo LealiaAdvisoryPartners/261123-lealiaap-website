@@ -20,7 +20,7 @@ export const ServicesModeling = () => {
         viewport={{ once: true }}
         transition={{ duration: 0.7 }}
       >
-        <span className="eyebrow mb-6">04 — Modeling</span>
+        <span className="eyebrow mb-6">04 — Corporate Finance</span>
         <h2 className="text-3xl md:text-4xl lg:text-5xl font-heading font-light text-primary tracking-tight mt-6 mb-6 leading-tight">
           <AccentTitle text={t("servicespage.modeling.title")} />
         </h2>

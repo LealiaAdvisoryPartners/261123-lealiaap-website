@@ -2,6 +2,7 @@ import { motion } from "framer-motion";
 import { ArrowRight } from "lucide-react";
 import type { ReactNode } from "react";
 import { useLanguage } from "@/contexts/LanguageContext";
+import { buildPath } from "@/lib/routing";
 import { Magnetic } from "@/components/motion/MagneticButton";
 import { AccentTitle } from "@/components/AccentTitle";
 
@@ -14,7 +15,7 @@ interface ContactCTAProps {
 
 /** Faixa escura de fecho com botão para o formulário de contacto da página inicial. */
 export const ContactCTA = ({ title, desc, orbs }: ContactCTAProps) => {
-  const { t } = useLanguage();
+  const { t, language } = useLanguage();
 
   return (
     <section className="relative overflow-hidden py-24 md:py-32" style={{ background: "var(--gradient-dark)" }}>
@@ -33,7 +34,7 @@ export const ContactCTA = ({ title, desc, orbs }: ContactCTAProps) => {
           {desc}
         </p>
         <Magnetic>
-          <button onClick={() => (window.location.href = "/#contact")} className="btn-gold group">
+          <button onClick={() => (window.location.href = `${buildPath(language, "/")}#contact`)} className="btn-gold group">
             {t("nav.contact")}
             <ArrowRight className="ml-2 w-4 h-4 transition-transform group-hover:translate-x-1" />
           </button>

@@ -37,8 +37,8 @@ const SellSide = () => {
   const { language } = useLanguage();
   const copy = sellSideCopy[language];
   const { journey, before, steps, fees, partners, faq, final } = copy;
-  const valuationPath = `${buildPath(language, "/valuation")}/`;
-  const teamPath = `${buildPath(language, "/team")}/`;
+  const valuationPath = buildPath(language, "/valuation");
+  const teamPath = buildPath(language, "/team");
 
   /** 0–6: etapa ativa; 7: viagem concluída (fim da etapa 6). */
   const [active, setActive] = useState(0);

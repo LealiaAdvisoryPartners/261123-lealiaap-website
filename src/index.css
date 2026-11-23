@@ -290,12 +290,6 @@
     letter-spacing: 0.18em;
     @apply text-accent;
   }
-
-  .body-justified {
-    text-align: justify;
-    text-align-last: left;
-    hyphens: auto;
-  }
 }
 
 /* ---------------------------------------------------------------
