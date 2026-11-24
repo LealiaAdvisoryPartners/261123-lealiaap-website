@@ -33,7 +33,7 @@ export const LOGO_URL = "https://www.lealiaap.com/email-logo.png";
 
 /** Página do pedido de reunião no idioma do e-mail, usada nos e-mails a clientes. */
 export const meetingUrl = (lang: string = "pt") =>
-  `https://www.lealiaap.com/${lang === "en" || lang === "es" ? lang : "pt"}/meeting/`;
+  `https://www.lealiaap.com/${lang === "en" || lang === "es" ? lang : "pt"}/contact/`;
 
 // -----------------------------------------------------------------------------
 // Estilos partilhados

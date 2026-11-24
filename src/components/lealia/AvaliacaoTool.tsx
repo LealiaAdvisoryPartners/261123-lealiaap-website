@@ -72,7 +72,7 @@ export function AvaliacaoTool() {
             <button className="btn-primary" onClick={() => scrollTo(formRef)}>
               {copy.hero.ctaPrimary}
             </button>
-            <Link className="btn-outline inline-block" to={buildPath(language, "/meeting")}>
+            <Link className="btn-outline inline-block" to={buildPath(language, "/contact")}>
               {copy.hero.ctaSecondary}
             </Link>
           </div>

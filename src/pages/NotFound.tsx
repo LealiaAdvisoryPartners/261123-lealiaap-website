@@ -26,7 +26,7 @@ const NotFound = () => {
       <nav aria-label="404" className="mt-10 flex flex-wrap gap-4">
         <Link to={buildPath(language, "/")} className="btn-gold">{c.home}</Link>
         <Link to={buildPath(language, "/services")} className="rounded-full border border-border px-6 py-3 text-sm transition-colors hover:text-accent">{c.services}</Link>
-        <a href={`${buildPath(language, "/")}#contact`} className="rounded-full border border-border px-6 py-3 text-sm transition-colors hover:text-accent">{c.contact}</a>
+        <Link to={buildPath(language, "/contact")} className="rounded-full border border-border px-6 py-3 text-sm transition-colors hover:text-accent">{c.contact}</Link>
       </nav>
     </section>
   );

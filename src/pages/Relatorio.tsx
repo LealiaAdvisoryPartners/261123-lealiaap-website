@@ -97,7 +97,7 @@ const Relatorio = () => {
           <p className="text-sm text-muted-foreground">{texto}</p>
           <div className="flex flex-wrap items-center justify-center gap-3">
             {expirado && (
-              <Link to={buildPath(lang, "/meeting")} className="btn-primary">
+              <Link to={buildPath(lang, "/contact")} className="btn-primary">
                 {c.schedule}
               </Link>
             )}

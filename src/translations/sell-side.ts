@@ -22,54 +22,6 @@ export type SellSideStep = {
   callout?: string;
 };
 
-/**
- * "Projeto Exemplo": teaser e memorando fictícios no modelo dos documentos da Lealia.
- * Os campos marcados como "desfocado" aparecem desfocados (simulam informação confidencial);
- * nunca usar dados de clientes reais.
- */
-export type SellSideExample = {
-  title: string;
-  intro: string;
-  badge: string;
-  tabs: { teaser: string; memo: string };
-  tabsLabel: string;
-  code: string;
-  sector: string;
-  /** Rótulo acessível dos valores desfocados. */
-  hiddenValue: string;
-  hiddenText: string;
-  hiddenPhoto: string;
-  nav: { prev: string; next: string; slideOf: string; goTo: string; slides: string; expand: string; close: string };
-  /** Aviso de confidencialidade no rodapé dos diapositivos. */
-  disclaimer: string;
-  opportunity: { title: string; subtitle: string };
-  executive: { title: string; subtitle: string };
-  overview: { title: string; subtitle: string };
-  summaryTitle: string;
-  /** Primeira frase legível; o resto desfocado. */
-  summaryLead: string;
-  summaryRest: string;
-  summarySecond: string;
-  highlights: { lead: string; text: string }[];
-  historyTitle: string;
-  revenue: string;
-  ebitda: string;
-  nextTitle: string;
-  nextSteps: string[];
-  keyInfoTitle: string;
-  /** 6 + 6 linhas (coluna da esquerda e da direita); valores desfocados. */
-  keyInfo: { label: string; value: string }[];
-  thanks: string;
-  keyFiguresTitle: string;
-  keyFigures: { label: string; value: string; note: string }[];
-  highlightsTitle: string;
-  cards: { title: string; text: string }[];
-  perimeterTitle: string;
-  perimeterLegend: [string, string];
-  productsTitle: string;
-  products: string[];
-};
-
 export type SellSideCopy = {
   hero: {
     eyebrow: string;
@@ -95,16 +47,11 @@ export type SellSideCopy = {
   };
   before: { short: string; title: string; body: string[]; cta: string };
   steps: SellSideStep[];
-  example: SellSideExample;
   fees: { eyebrow: string; title: string; body: string };
   partners: {
     eyebrow: string;
     title: string;
     body: string;
-    /** Legenda do mapa e nomes dos países (sem setores). */
-    mapLabel: string;
-    hq: string;
-    countries: { portugal: string; spain: string; romania: string; panama: string };
     cta: string;
   };
   faq: { eyebrow: string; title: string; items: { q: string; a: string }[] };
@@ -233,95 +180,6 @@ const pt: SellSideCopy = {
       receives: ["Apoio na negociação do contrato", "Acompanhamento até ao fecho"],
     },
   ],
-  example: {
-    title: "Projeto Exemplo",
-    intro: "O aspeto real de um teaser e de um memorando de informação da Lealia, com a informação confidencial desfocada.",
-    badge: "Exemplo ilustrativo · empresa fictícia",
-    tabs: { teaser: "Teaser", memo: "Memorando" },
-    tabsLabel: "Documentos do Projeto Exemplo",
-    code: "Projeto Exemplo",
-    sector: "Empresa industrial · Portugal",
-    hiddenValue: "valor confidencial",
-    hiddenText: "texto confidencial",
-    hiddenPhoto: "fotografia confidencial",
-    nav: {
-      prev: "Diapositivo anterior",
-      next: "Diapositivo seguinte",
-      slideOf: "Diapositivo {n} de {total}",
-      goTo: "Ir para o diapositivo {n}",
-      slides: "Diapositivos",
-      expand: "Ampliar",
-      close: "Fechar",
-    },
-    disclaimer:
-      "Este documento é estritamente confidencial e foi preparado pela Lealia Advisory Partners apenas para efeitos informativos. Não pode ser reproduzido nem divulgado, no todo ou em parte, sem autorização prévia por escrito. A informação não foi auditada e não constitui uma oferta ou recomendação de investimento.",
-    opportunity: { title: "Oportunidade de investimento", subtitle: "Empresa industrial de referência num nicho em crescimento" },
-    executive: { title: "Sumário executivo", subtitle: "Uma plataforma industrial rentável, pronta para a próxima fase" },
-    overview: { title: "1. Apresentação da empresa (1 de 2)", subtitle: "Mais de 30 anos de crescimento sustentado" },
-    summaryTitle: "Resumo e destaques do investimento",
-    summaryLead: "O Projeto Exemplo é uma empresa industrial portuguesa com mais de 30 anos de atividade.",
-    summaryRest:
-      "Fabrica componentes por medida para clientes industriais em Portugal e no resto da Europa, com uma carteira diversificada e relações comerciais de longa duração.",
-    summarySecond:
-      "Os acionistas procuram um parceiro para a próxima fase de crescimento e admitem a venda de uma participação maioritária. A equipa de gestão mantém-se para assegurar a transição.",
-    highlights: [
-      { lead: "Líder de nicho:", text: "posição consolidada num segmento com barreiras à entrada e clientes de longa duração." },
-      { lead: "Crescimento rentável:", text: "vendas a crescer acima do mercado, com margens estáveis nos últimos quatro anos." },
-      { lead: "Capacidade instalada:", text: "fábrica preparada para absorver mais volume sem investimento relevante." },
-    ],
-    historyTitle: "Volume de negócios e EBITDA históricos (reportados)",
-    revenue: "Volume de negócios (M€)",
-    ebitda: "EBITDA (M€)",
-    nextTitle: "Próximos passos:",
-    nextSteps: [
-      "Análise e discussão da oportunidade com a Lealia (1–2 semanas)",
-      "Avaliação preliminar e estrutura(s) da transação (1–2 semanas)",
-      "Visita · Sessão com especialistas · Arranque do processo",
-    ],
-    keyInfoTitle: "Informação-chave",
-    keyInfo: [
-      { label: "País", value: "Portugal" },
-      { label: "Setor", value: "Indústria" },
-      { label: "Subsetor", value: "Metalomecânica" },
-      { label: "Localizações", value: "2 unidades" },
-      { label: "Área total", value: "12 500 m²" },
-      { label: "Colaboradores", value: "120" },
-      { label: "Volume de negócios", value: "20,4 M€" },
-      { label: "CAGR", value: "8,2%" },
-      { label: "EBITDA reportado", value: "2,9 M€" },
-      { label: "EBITDA ajustado", value: "3,2 M€" },
-      { label: "Margem", value: "15,7%" },
-      { label: "Dívida líquida", value: "1,8 M€" },
-    ],
-    thanks: "Obrigado",
-    keyFiguresTitle: "Números-chave",
-    keyFigures: [
-      { label: "Volume de negócios", value: "20,4 M€", note: "CAGR de 8,2% em quatro anos" },
-      { label: "EBITDA ajustado", value: "3,2 M€", note: "margem de 15,7%" },
-      { label: "Colaboradores", value: "120", note: "dois turnos" },
-      { label: "Clientes ativos", value: "180+", note: "top 10 com 41% das vendas" },
-      { label: "Exportação", value: "46%", note: "14 países" },
-      { label: "Capex médio", value: "0,6 M€", note: "3% das vendas" },
-    ],
-    highlightsTitle: "Destaques do investimento",
-    cards: [
-      { title: "Plataforma industrial escalável", text: "Capacidade instalada para crescer em volume com investimento reduzido e processos certificados." },
-      { title: "Posicionamento de nicho comprovado", text: "Relações de mais de dez anos com os principais clientes e elevada taxa de repetição de encomendas." },
-      { title: "Expansão de margem", text: "Automação e compras centralizadas com impacto já visível no EBITDA do último exercício." },
-      { title: "Perímetro mais rentável", text: "Atividades não estratégicas fora do perímetro, concentrando a operação no negócio principal." },
-    ],
-    perimeterTitle: "Perímetro da transação e crescimento do EBITDA reportado",
-    perimeterLegend: ["No perímetro", "Fora do perímetro"],
-    productsTitle: "Produtos e serviços",
-    products: [
-      "Componentes estampados",
-      "Conjuntos soldados",
-      "Maquinação CNC",
-      "Tratamento de superfície",
-      "Engenharia de produto",
-      "Logística dedicada",
-    ],
-  },
   fees: {
     eyebrow: "Como somos pagos",
     title: "Os nossos honorários ficam definidos numa proposta, antes de começarmos.",
@@ -331,9 +189,6 @@ const pt: SellSideCopy = {
     eyebrow: "Quem conduz o seu processo",
     title: "Os sócios acompanham o processo do início ao fim.",
     body: "Antes da Lealia, os nossos sócios lideraram mais de 50 transações, com mais de 300 M€ transacionados, para empresas detidas por fundos de private equity e grupos familiares, da originação ao fecho.",
-    mapLabel: "Países onde os sócios conduziram transações",
-    hq: "Lisboa · sede",
-    countries: { portugal: "Portugal", spain: "Espanha", romania: "Roménia", panama: "Panamá" },
     cta: "Conhecer a equipa",
   },
   faq: {
@@ -512,95 +367,6 @@ const en: SellSideCopy = {
       receives: ["Support negotiating the agreement", "Support through to closing"],
     },
   ],
-  example: {
-    title: "Project Example",
-    intro: "The real look of a Lealia teaser and information memorandum, with the confidential information blurred.",
-    badge: "Illustrative example · fictitious company",
-    tabs: { teaser: "Teaser", memo: "Memorandum" },
-    tabsLabel: "Project Example documents",
-    code: "Project Example",
-    sector: "Industrial company · Portugal",
-    hiddenValue: "confidential value",
-    hiddenText: "confidential text",
-    hiddenPhoto: "confidential photo",
-    nav: {
-      prev: "Previous slide",
-      next: "Next slide",
-      slideOf: "Slide {n} of {total}",
-      goTo: "Go to slide {n}",
-      slides: "Slides",
-      expand: "Enlarge",
-      close: "Close",
-    },
-    disclaimer:
-      "This document is strictly confidential and has been prepared by Lealia Advisory Partners for information purposes only. It may not be reproduced or disclosed, in whole or in part, without prior written consent. The information has not been audited and does not constitute an offer or investment recommendation.",
-    opportunity: { title: "Investment Opportunity", subtitle: "A leading industrial company in a growing niche" },
-    executive: { title: "Executive Summary", subtitle: "A profitable industrial platform, ready for its next stage" },
-    overview: { title: "1. Company Overview (1 of 2)", subtitle: "Over 30 years of sustained growth" },
-    summaryTitle: "Summary & Investment Highlights",
-    summaryLead: "Project Example is a Portuguese industrial company with over 30 years of activity.",
-    summaryRest:
-      "It manufactures custom components for industrial customers in Portugal and the rest of Europe, with a diversified portfolio and long-standing commercial relationships.",
-    summarySecond:
-      "The shareholders are looking for a partner for the next stage of growth and are open to selling a majority stake. The management team will stay on to ensure the transition.",
-    highlights: [
-      { lead: "Niche leader:", text: "established position in a segment with barriers to entry and long-standing customers." },
-      { lead: "Profitable growth:", text: "sales growing faster than the market, with stable margins over the last four years." },
-      { lead: "Installed capacity:", text: "plant ready to absorb more volume without significant investment." },
-    ],
-    historyTitle: "Historical Revenue & EBITDA (reported)",
-    revenue: "Revenue (€m)",
-    ebitda: "EBITDA (€m)",
-    nextTitle: "Next Steps:",
-    nextSteps: [
-      "Analysis and discussion of the opportunity with Lealia (1–2 weeks)",
-      "Preliminary valuation and transaction structure(s) (1–2 weeks)",
-      "Site visit · Expert session · Process kick-off",
-    ],
-    keyInfoTitle: "Key information",
-    keyInfo: [
-      { label: "Country", value: "Portugal" },
-      { label: "Industry", value: "Industrials" },
-      { label: "Sub-industry", value: "Metalworking" },
-      { label: "Locations", value: "2 sites" },
-      { label: "Total area", value: "12,500 m²" },
-      { label: "Employees", value: "120" },
-      { label: "Revenue", value: "€20.4m" },
-      { label: "CAGR", value: "8.2%" },
-      { label: "Reported EBITDA", value: "€2.9m" },
-      { label: "Adj. EBITDA", value: "€3.2m" },
-      { label: "Margin", value: "15.7%" },
-      { label: "NFD", value: "€1.8m" },
-    ],
-    thanks: "Thank you",
-    keyFiguresTitle: "Key figures",
-    keyFigures: [
-      { label: "Revenue", value: "€20.4m", note: "8.2% CAGR over four years" },
-      { label: "Adj. EBITDA", value: "€3.2m", note: "15.7% margin" },
-      { label: "Employees", value: "120", note: "two shifts" },
-      { label: "Active customers", value: "180+", note: "top 10 at 41% of sales" },
-      { label: "Exports", value: "46%", note: "14 countries" },
-      { label: "Average capex", value: "€0.6m", note: "3% of sales" },
-    ],
-    highlightsTitle: "Investment highlights",
-    cards: [
-      { title: "Scalable industrial platform", text: "Installed capacity to grow volume with limited investment and certified processes." },
-      { title: "Proven niche positioning", text: "Relationships of more than ten years with key customers and a high repeat-order rate." },
-      { title: "Margin expansion", text: "Automation and centralised purchasing already visible in last year’s EBITDA." },
-      { title: "More profitable perimeter", text: "Non-core activities carved out, focusing the operation on the main business." },
-    ],
-    perimeterTitle: "Transaction Perimeter & Reported EBITDA Growth",
-    perimeterLegend: ["In perimeter", "Out of perimeter"],
-    productsTitle: "Products & Services",
-    products: [
-      "Stamped components",
-      "Welded assemblies",
-      "CNC machining",
-      "Surface treatment",
-      "Product engineering",
-      "Dedicated logistics",
-    ],
-  },
   fees: {
     eyebrow: "How we are paid",
     title: "Our fees are set out in a proposal before we begin.",
@@ -610,9 +376,6 @@ const en: SellSideCopy = {
     eyebrow: "Who runs your process",
     title: "The partners are with you from start to finish.",
     body: "Before Lealia, our partners led more than 50 transactions, with over €300m transacted, for companies owned by private equity funds and family groups, from origination to closing.",
-    mapLabel: "Countries where our partners have led transactions",
-    hq: "Lisbon · HQ",
-    countries: { portugal: "Portugal", spain: "Spain", romania: "Romania", panama: "Panama" },
     cta: "Meet the team",
   },
   faq: {
@@ -791,95 +554,6 @@ const es: SellSideCopy = {
       receives: ["Apoyo en la negociación del contrato", "Acompañamiento hasta el cierre"],
     },
   ],
-  example: {
-    title: "Proyecto Ejemplo",
-    intro: "El aspecto real de un teaser y de un memorando informativo de Lealia, con la información confidencial difuminada.",
-    badge: "Ejemplo ilustrativo · empresa ficticia",
-    tabs: { teaser: "Teaser", memo: "Memorando" },
-    tabsLabel: "Documentos del Proyecto Ejemplo",
-    code: "Proyecto Ejemplo",
-    sector: "Empresa industrial · Portugal",
-    hiddenValue: "valor confidencial",
-    hiddenText: "texto confidencial",
-    hiddenPhoto: "fotografía confidencial",
-    nav: {
-      prev: "Diapositiva anterior",
-      next: "Diapositiva siguiente",
-      slideOf: "Diapositiva {n} de {total}",
-      goTo: "Ir a la diapositiva {n}",
-      slides: "Diapositivas",
-      expand: "Ampliar",
-      close: "Cerrar",
-    },
-    disclaimer:
-      "Este documento es estrictamente confidencial y ha sido preparado por Lealia Advisory Partners solo con fines informativos. No puede reproducirse ni divulgarse, total o parcialmente, sin autorización previa por escrito. La información no ha sido auditada y no constituye una oferta ni una recomendación de inversión.",
-    opportunity: { title: "Oportunidad de inversión", subtitle: "Empresa industrial de referencia en un nicho en crecimiento" },
-    executive: { title: "Resumen ejecutivo", subtitle: "Una plataforma industrial rentable, preparada para la siguiente fase" },
-    overview: { title: "1. Presentación de la empresa (1 de 2)", subtitle: "Más de 30 años de crecimiento sostenido" },
-    summaryTitle: "Resumen y puntos clave de la inversión",
-    summaryLead: "Proyecto Ejemplo es una empresa industrial portuguesa con más de 30 años de actividad.",
-    summaryRest:
-      "Fabrica componentes a medida para clientes industriales en Portugal y el resto de Europa, con una cartera diversificada y relaciones comerciales de larga duración.",
-    summarySecond:
-      "Los accionistas buscan un socio para la siguiente fase de crecimiento y contemplan la venta de una participación mayoritaria. El equipo directivo se mantiene para asegurar la transición.",
-    highlights: [
-      { lead: "Líder de nicho:", text: "posición consolidada en un segmento con barreras de entrada y clientes de larga duración." },
-      { lead: "Crecimiento rentable:", text: "ventas creciendo por encima del mercado, con márgenes estables en los últimos cuatro años." },
-      { lead: "Capacidad instalada:", text: "fábrica preparada para absorber más volumen sin inversiones relevantes." },
-    ],
-    historyTitle: "Facturación y EBITDA históricos (reportados)",
-    revenue: "Facturación (M€)",
-    ebitda: "EBITDA (M€)",
-    nextTitle: "Próximos pasos:",
-    nextSteps: [
-      "Análisis y discusión de la oportunidad con Lealia (1–2 semanas)",
-      "Valoración preliminar y estructura(s) de la operación (1–2 semanas)",
-      "Visita · Sesión con expertos · Inicio del proceso",
-    ],
-    keyInfoTitle: "Información clave",
-    keyInfo: [
-      { label: "País", value: "Portugal" },
-      { label: "Sector", value: "Industria" },
-      { label: "Subsector", value: "Metalmecánica" },
-      { label: "Ubicaciones", value: "2 centros" },
-      { label: "Superficie total", value: "12.500 m²" },
-      { label: "Empleados", value: "120" },
-      { label: "Facturación", value: "20,4 M€" },
-      { label: "TACC", value: "8,2%" },
-      { label: "EBITDA reportado", value: "2,9 M€" },
-      { label: "EBITDA ajustado", value: "3,2 M€" },
-      { label: "Margen", value: "15,7%" },
-      { label: "Deuda neta", value: "1,8 M€" },
-    ],
-    thanks: "Gracias",
-    keyFiguresTitle: "Cifras clave",
-    keyFigures: [
-      { label: "Facturación", value: "20,4 M€", note: "TACC del 8,2% en cuatro años" },
-      { label: "EBITDA ajustado", value: "3,2 M€", note: "margen del 15,7%" },
-      { label: "Empleados", value: "120", note: "dos turnos" },
-      { label: "Clientes activos", value: "180+", note: "top 10 con el 41% de las ventas" },
-      { label: "Exportación", value: "46%", note: "14 países" },
-      { label: "Capex medio", value: "0,6 M€", note: "3% de las ventas" },
-    ],
-    highlightsTitle: "Puntos clave de la inversión",
-    cards: [
-      { title: "Plataforma industrial escalable", text: "Capacidad instalada para crecer en volumen con inversión reducida y procesos certificados." },
-      { title: "Posicionamiento de nicho probado", text: "Relaciones de más de diez años con los principales clientes y alta tasa de repetición de pedidos." },
-      { title: "Expansión de margen", text: "Automatización y compras centralizadas con impacto ya visible en el EBITDA del último ejercicio." },
-      { title: "Perímetro más rentable", text: "Actividades no estratégicas fuera del perímetro, concentrando la operación en el negocio principal." },
-    ],
-    perimeterTitle: "Perímetro de la operación y crecimiento del EBITDA reportado",
-    perimeterLegend: ["En el perímetro", "Fuera del perímetro"],
-    productsTitle: "Productos y servicios",
-    products: [
-      "Componentes estampados",
-      "Conjuntos soldados",
-      "Mecanizado CNC",
-      "Tratamiento de superficies",
-      "Ingeniería de producto",
-      "Logística dedicada",
-    ],
-  },
   fees: {
     eyebrow: "Cómo cobramos",
     title: "Nuestros honorarios quedan definidos en una propuesta, antes de empezar.",
@@ -889,9 +563,6 @@ const es: SellSideCopy = {
     eyebrow: "Quién dirige su proceso",
     title: "Los socios acompañan el proceso de principio a fin.",
     body: "Antes de Lealia, nuestros socios lideraron más de 50 transacciones, con más de 300 M€ transaccionados, para empresas participadas por fondos de private equity y grupos familiares, desde la originación hasta el cierre.",
-    mapLabel: "Países donde nuestros socios han liderado transacciones",
-    hq: "Lisboa · sede central",
-    countries: { portugal: "Portugal", spain: "España", romania: "Rumanía", panama: "Panamá" },
     cta: "Conocer al equipo",
   },
   faq: {

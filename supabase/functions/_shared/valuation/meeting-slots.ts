@@ -7,8 +7,8 @@ export const MEETING_MIN_BUSINESS_DAYS = 2;
 /** Janela máxima, em dias de calendário a partir de hoje (Lisboa). */
 export const MEETING_MAX_DAYS_AHEAD = 60;
 
-/** Horas possíveis (hora de Lisboa): 09:00 a 18:00, de 30 em 30 minutos. */
-export const MEETING_TIMES: readonly string[] = Array.from({ length: 19 }, (_, i) => {
+/** Horas possíveis (hora de Lisboa): 09:00 a 20:00, de 30 em 30 minutos (23 horas). */
+export const MEETING_TIMES: readonly string[] = Array.from({ length: 23 }, (_, i) => {
   const minutos = 9 * 60 + i * 30;
   return `${String(Math.floor(minutos / 60)).padStart(2, "0")}:${minutos % 60 === 0 ? "00" : "30"}`;
 });
@@ -31,7 +31,8 @@ function parseIso(iso: string): Date | null {
 
 const toIso = (d: Date) => d.toISOString().slice(0, 10);
 
-function addDays(iso: string, dias: number): string {
+/** Soma (ou subtrai) dias de calendário a uma data "AAAA-MM-DD" válida. */
+export function addDays(iso: string, dias: number): string {
   const d = parseIso(iso) as Date;
   d.setUTCDate(d.getUTCDate() + dias);
   return toIso(d);
@@ -81,15 +82,31 @@ export function latestMeetingDate(now: Date = new Date()): string {
 
 export type MeetingDateError = "invalid" | "too_soon" | "too_far" | "not_business_day";
 
-/** Valida a data pedida; null quando é aceite. */
-export function meetingDateError(iso: string, now: Date = new Date()): MeetingDateError | null {
+/** Primeira e última data possíveis (inclusive). */
+export type MeetingDateBounds = { min: string; max: string };
+
+export function meetingDateBounds(now: Date = new Date()): MeetingDateBounds {
+  return { min: earliestMeetingDate(now), max: latestMeetingDate(now) };
+}
+
+/** Valida a data contra limites já calculados (útil para validar muitas datas); null quando é aceite. */
+export function meetingDateErrorWithin(iso: string, { min, max }: MeetingDateBounds): MeetingDateError | null {
   if (typeof iso !== "string" || !parseIso(iso)) return "invalid";
   // Comparação lexicográfica: as datas ISO ordenam como texto.
-  if (iso < earliestMeetingDate(now)) return "too_soon";
-  if (iso > latestMeetingDate(now)) return "too_far";
+  if (iso < min) return "too_soon";
+  if (iso > max) return "too_far";
   if (!isBusinessDay(iso)) return "not_business_day";
   return null;
 }
+
+/** Valida a data pedida; null quando é aceite. */
+export function meetingDateError(iso: string, now: Date = new Date()): MeetingDateError | null {
+  return meetingDateErrorWithin(iso, meetingDateBounds(now));
+}
+
+/** A data pode ser escolhida no calendário: a mesma regra que o servidor aplica. */
+export const isSelectableMeetingDate = (iso: string, bounds: MeetingDateBounds): boolean =>
+  meetingDateErrorWithin(iso, bounds) === null;
 
 export const isMeetingTime = (v: unknown): v is string => typeof v === "string" && MEETING_TIMES.includes(v);
 

@@ -5,7 +5,7 @@ import { TEAM } from "@/lib/team";
 import { Page } from "../primitives";
 
 /** URL absoluto: o slide também é exportado em PDF. */
-const meetingUrl = (lang: ReportLang) => `https://www.lealiaap.com/${lang}/meeting/`;
+const meetingUrl = (lang: ReportLang) => `https://www.lealiaap.com/${lang}/contact/`;
 
 export function Slide14Final({ d, lang }: { d: ReportData; lang: ReportLang }) {
   const dict = t(lang).doc;

@@ -82,7 +82,7 @@ export const ServicePageLayout = ({ slug }: { slug: ServicePageSlug }) => {
             </div>
             <div className="mt-10 flex flex-col sm:flex-row sm:items-center gap-4">
               <Magnetic>
-                <Link to={path("/meeting")} className="btn-gold group">
+                <Link to={path("/contact")} className="btn-gold group">
                   {hero.ctaPartner}
                   <ArrowRight className="ml-2 w-4 h-4 transition-transform group-hover:translate-x-1" />
                 </Link>
@@ -289,7 +289,7 @@ export const ServicePageLayout = ({ slug }: { slug: ServicePageSlug }) => {
           <p className="text-lg md:text-xl text-primary-foreground/70 font-body font-light leading-relaxed mb-12 max-w-2xl mx-auto">{final.body}</p>
           <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
             <Magnetic>
-              <Link to={path("/meeting")} className="btn-gold group">
+              <Link to={path("/contact")} className="btn-gold group">
                 {final.ctaPartner}
                 <ArrowRight className="ml-2 w-4 h-4 transition-transform group-hover:translate-x-1" />
               </Link>

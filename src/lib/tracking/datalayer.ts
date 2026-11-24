@@ -40,7 +40,7 @@ export type EventParams = {
   payment_status?: "paid";
 };
 
-const PUBLIC_SLUGS = new Set(["", "about", "services", "team", "valuation", "privacy", "terms", "faq", "meeting", "sell-side", "buy-side", "corporate-finance", "performance"]);
+const PUBLIC_SLUGS = new Set(["", "about", "services", "team", "valuation", "privacy", "terms", "faq", "contact", "sell-side", "buy-side", "corporate-finance", "performance"]);
 const CHECKOUT_SLUGS = new Set(["upgrade"]);
 
 /** Caminho sem identificadores nem query: relatórios, checkout e links curtos ficam "/report". */

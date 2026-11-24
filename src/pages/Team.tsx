@@ -4,10 +4,14 @@ import { useLanguage } from "@/contexts/LanguageContext";
 import SEOHead from "@/components/SEOHead";
 import { PageHero, FloatingOrb } from "@/components/PageHero";
 import { ContactCTA } from "@/components/ContactCTA";
+import { AccentTitle } from "@/components/AccentTitle";
+import { TrackRecordMap } from "@/components/team/TrackRecordMap";
 import { TEAM, linkedinUrl } from "@/lib/team";
+import { teamMapCopy } from "@/translations/team-map";
 
 const Team = () => {
-  const { t } = useLanguage();
+  const { t, language } = useLanguage();
+  const mapCopy = teamMapCopy[language];
   const teamMembers = TEAM.map((m) => ({
     ...m,
     role: t("teampage.role"),
@@ -152,6 +156,37 @@ const Team = () => {
               </motion.article>
             );
           })}
+        </div>
+      </section>
+
+      {/* Onde os sócios já conduziram transações */}
+      <section aria-labelledby="track-record-title" className="relative pb-20 md:pb-28">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <motion.div
+            initial={{ opacity: 0, y: 24 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, margin: "-80px" }}
+            transition={{ duration: 0.8 }}
+            className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-16 items-start pt-16 md:pt-20 border-t border-border/60"
+          >
+            <div className="lg:col-span-6">
+              <span className="eyebrow">{mapCopy.eyebrow}</span>
+              <h2 id="track-record-title" className="mt-6 text-3xl md:text-4xl lg:text-[2.75rem] font-heading font-light text-primary tracking-tight leading-tight">
+                <AccentTitle text={mapCopy.title} />
+              </h2>
+            </div>
+            <p className="lg:col-span-6 lg:pt-14 text-lg text-muted-foreground font-body font-light leading-relaxed">{mapCopy.body}</p>
+          </motion.div>
+          {/* Mapa a toda a largura do contentor */}
+          <motion.div
+            initial={{ opacity: 0, y: 24 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, margin: "-80px" }}
+            transition={{ duration: 0.8 }}
+            className="mt-12 md:mt-16"
+          >
+            <TrackRecordMap copy={mapCopy} />
+          </motion.div>
         </div>
       </section>
 

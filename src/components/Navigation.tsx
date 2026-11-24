@@ -113,10 +113,6 @@ const Navigation = () => {
     if (!servicesRef.current?.contains(e.relatedTarget as Node | null)) setServicesOpen(false);
   };
 
-  const scrollToContact = () => {
-    window.location.href = `${buildPath(language, "/")}#contact`;
-  };
-
   const plainLinks = [
     { slug: "", label: t("nav.home") },
     { slug: "about", label: t("nav.about") },
@@ -280,9 +276,9 @@ const Navigation = () => {
               transition={{ duration: 0.6, delay: 0.4 }}
             >
               <Magnetic>
-                <button type="button" onClick={scrollToContact} className="btn-gold whitespace-nowrap">
+                <Link to={buildPath(language, "/contact")} className="btn-gold whitespace-nowrap">
                   {t("nav.contact")}
-                </button>
+                </Link>
               </Magnetic>
             </motion.div>
           </div>
@@ -378,15 +374,13 @@ const Navigation = () => {
               animate={{ opacity: 1 }}
               transition={{ duration: 0.6, delay: 0.4 }}
             >
-              <button type="button"
-                onClick={() => {
-                  setIsOpen(false);
-                  scrollToContact();
-                }}
+              <Link
+                to={buildPath(language, "/contact")}
+                onClick={() => setIsOpen(false)}
                 className="btn-gold w-full text-center"
               >
                 {t("nav.contact")}
-              </button>
+              </Link>
             </motion.div>
           </div>
         )}

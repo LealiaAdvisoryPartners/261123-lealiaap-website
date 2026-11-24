@@ -1,5 +1,6 @@
 import { motion } from "framer-motion";
 import { ArrowRight } from "lucide-react";
+import { Link } from "react-router-dom";
 import type { ReactNode } from "react";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { buildPath } from "@/lib/routing";
@@ -13,7 +14,7 @@ interface ContactCTAProps {
   orbs: ReactNode;
 }
 
-/** Faixa escura de fecho com botão para o formulário de contacto da página inicial. */
+/** Faixa escura de fecho com botão para a página de contacto. */
 export const ContactCTA = ({ title, desc, orbs }: ContactCTAProps) => {
   const { t, language } = useLanguage();
 
@@ -34,10 +35,10 @@ export const ContactCTA = ({ title, desc, orbs }: ContactCTAProps) => {
           {desc}
         </p>
         <Magnetic>
-          <button onClick={() => (window.location.href = `${buildPath(language, "/")}#contact`)} className="btn-gold group">
+          <Link to={buildPath(language, "/contact")} className="btn-gold group">
             {t("nav.contact")}
             <ArrowRight className="ml-2 w-4 h-4 transition-transform group-hover:translate-x-1" />
-          </button>
+          </Link>
         </Magnetic>
       </motion.div>
     </section>

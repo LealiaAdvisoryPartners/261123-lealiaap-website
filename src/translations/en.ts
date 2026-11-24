@@ -322,6 +322,6 @@ export const en = {
   "footer.faq": "FAQ",
   "seo.faq.title": "M&A and Valuation FAQ | Lealia Advisory Partners",
   "seo.faq.description": "Answers on how to sell or buy a company, company valuation, due diligence and the Lealia valuation report for businesses in Portugal and Spain.",
-  "seo.meeting.title": "Book a Call with a Partner | Lealia Advisory Partners",
-  "seo.meeting.description": "Choose a preferred day and time for a call with Lealia’s partners about selling, buying or valuing a company. We confirm by phone or email.",
+  "seo.contact.title": "Contact Us | Lealia Advisory Partners",
+  "seo.contact.description": "Send a message or book a call with Lealia’s partners about selling, buying or valuing a company. We reply by email or phone.",
 };

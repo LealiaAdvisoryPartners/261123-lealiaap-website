@@ -1,6 +1,6 @@
 import { useRef } from "react";
 import { useScroll, useSpring } from "framer-motion";
-import ContactForm from "@/components/home/ContactForm";
+import ContactSection from "@/components/home/ContactSection";
 import FluidBackdrop from "@/components/home/FluidBackdrop";
 import HeroSection from "@/components/home/sections/HeroSection";
 import ManifestoSection from "@/components/home/sections/ManifestoSection";
@@ -27,7 +27,7 @@ const FluidHome = () => {
       <TeamSection />
       <ValuesSection />
       <div className="relative">
-        <ContactForm />
+        <ContactSection />
       </div>
     </div>
   );

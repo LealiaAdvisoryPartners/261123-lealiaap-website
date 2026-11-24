@@ -10,9 +10,7 @@ import { Magnetic } from "@/components/motion/MagneticButton";
 import { SellSideHero } from "@/components/sell-side/SellSideHero";
 import { JourneyMobileBar, JourneyRail } from "@/components/sell-side/JourneyNav";
 import { JourneyStep } from "@/components/sell-side/JourneyStep";
-import { ExampleProject } from "@/components/sell-side/ExampleProject";
 import { StatFigure } from "@/components/sell-side/StatFigure";
-import { TrackRecordMap } from "@/components/sell-side/TrackRecordMap";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { buildPath } from "@/lib/routing";
 import { scrollToId } from "@/lib/scroll";
@@ -38,7 +36,7 @@ const SellSide = () => {
   const { journey, before, steps, fees, partners, faq, final } = copy;
   const valuationPath = buildPath(language, "/valuation");
   const teamPath = buildPath(language, "/team");
-  const meetingPath = buildPath(language, "/meeting");
+  const meetingPath = buildPath(language, "/contact");
 
   /** 0–6: etapa ativa; 7: viagem concluída (fim da etapa 6). */
   const [active, setActive] = useState(0);
@@ -97,7 +95,6 @@ const SellSide = () => {
     })),
   };
 
-  const step2 = steps[1];
   const step4 = steps[3];
 
   return (
@@ -190,8 +187,6 @@ const SellSide = () => {
 
                     {step.emphasis && <p className="text-primary font-normal">{step.emphasis}</p>}
 
-                    {step === step2 && <ExampleProject ex={copy.example} />}
-
                     {step === step4 && step.statsCaption && (
                       <figure className="!mt-10">
                         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -271,10 +266,6 @@ const SellSide = () => {
                 <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
               </Link>
             </div>
-          </motion.div>
-          {/* Mapa a toda a largura do contentor */}
-          <motion.div {...reveal} className="mt-12 md:mt-16">
-            <TrackRecordMap partners={partners} />
           </motion.div>
         </div>
       </section>

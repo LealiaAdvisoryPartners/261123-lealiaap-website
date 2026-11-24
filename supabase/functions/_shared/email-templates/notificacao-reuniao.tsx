@@ -1,4 +1,4 @@
-// Notificação interna: um visitante pediu uma reunião (formulário /<idioma>/meeting/).
+// Notificação interna: um visitante pediu uma reunião (formulário /<idioma>/contact/).
 import * as React from "npm:react@18.3.1";
 import type { TemplateEntry } from "./registry.ts";
 import {

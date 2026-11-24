@@ -1,7 +1,7 @@
 /**
  * Cliques em e-mail, telefone e LinkedIn, ouvidos ao nível do documento.
  * Envia para o dataLayer sem texto do link. Os pedidos de reunião contam como
- * lead no envio do formulário (/meeting), não no clique.
+ * lead no envio do formulário (/contact), não no clique.
  */
 import { pushEvent } from "./datalayer";
 

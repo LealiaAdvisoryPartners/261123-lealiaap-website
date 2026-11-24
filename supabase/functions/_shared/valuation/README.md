@@ -28,7 +28,7 @@ Do not copy it again: edit here and both sides update.
 | `report-i18n/` | PT/EN/ES dictionaries + locale-aware formatters. |
 | `attribution.ts` | Campaign attribution fields (UTM/click IDs), shared by the browser capture and `registar-lead` validation. |
 | `timeline.ts` | Process timeline shown in the report and on the site. |
-| `meeting-slots.ts` | Meeting-request rules (earliest day = 2 business days ahead in Lisbon time, fixed PT holidays, 60-day window, 09:00–18:00 slots, email/phone checks), shared by the `/meeting` form and `pedido-reuniao`. |
+| `meeting-slots.ts` | Meeting-request rules (earliest day = 2 business days ahead in Lisbon time, fixed PT holidays, 60-day window, 09:00–20:00 slots, email/phone checks), shared by the meeting form on `/contact` (and the home contact section) and `pedido-reuniao`. |
 | `report-slug.ts` | Readable public report slugs (`empresa-abcd`). |
 | `report-schedule.ts` | When the report email is dispatched. |
 | `cors.ts` | Shared CORS headers + `json()` helper (edge only). |
