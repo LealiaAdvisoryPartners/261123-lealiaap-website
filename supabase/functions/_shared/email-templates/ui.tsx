@@ -31,8 +31,9 @@ export const FONT = "-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helv
 
 export const LOGO_URL = "https://www.lealiaap.com/email-logo.png";
 
-/** Agendamento de reunião de avaliação (Calendly), usado nos e-mails a clientes. */
-export const CALENDLY_URL = "https://calendly.com/lealiaap-drp/valuationcall";
+/** Página do pedido de reunião no idioma do e-mail, usada nos e-mails a clientes. */
+export const meetingUrl = (lang: string = "pt") =>
+  `https://www.lealiaap.com/${lang === "en" || lang === "es" ? lang : "pt"}/meeting/`;
 
 // -----------------------------------------------------------------------------
 // Estilos partilhados
@@ -565,11 +566,18 @@ export const ClientFooter = ({ disclaimer }: { disclaimer: React.ReactNode }) =>
 );
 
 /** Rodapé das notificações internas (com ou sem o e-mail de contacto). */
-export const InternalFooter = ({ withEmail = false }: { withEmail?: boolean }) => (
+export const InternalFooter = ({
+  withEmail = false,
+  source = "pela ferramenta de pré-avaliação",
+}: {
+  withEmail?: boolean;
+  /** Origem do e-mail, a seguir a "gerado automaticamente". */
+  source?: string;
+}) => (
   <>
     <Hr style={hrInternal} />
     <Text style={footerInternal}>
-      Email interno gerado automaticamente pela ferramenta de pré-avaliação.
+      Email interno gerado automaticamente {source}.
       <br />
       <strong>Lealia Advisory Partners</strong>
       {" · "}

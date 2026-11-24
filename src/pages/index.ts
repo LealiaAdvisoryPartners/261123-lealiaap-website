@@ -23,6 +23,7 @@ import Terms from "./Terms";
 // Checkout: fora da pré-geração e carregado à parte.
 const Upgrade = lazy(() => import("./Upgrade"));
 import FAQ from "./FAQ";
+import Meeting from "./Meeting";
 
 export interface SitePage {
   /** Segmento do URL; vazio na página inicial. */
@@ -48,6 +49,7 @@ export const SITE_PAGES: SitePage[] = [
   { slug: "privacy", prerender: true, Component: Privacy },
   { slug: "terms", prerender: true, Component: Terms },
   { slug: "faq", prerender: true, Component: FAQ },
+  { slug: "meeting", prerender: true, Component: Meeting },
   { slug: "upgrade", Component: Upgrade },
 ];
 

@@ -3,7 +3,8 @@ import { ValuationForm, type FormState } from "@/components/lealia/form";
 import { ThankYouCard } from "@/components/lealia/ThankYouCard";
 import { UpgradeCheckout } from "@/components/lealia/checkout/UpgradeCheckout";
 import { SampleReport } from "@/components/lealia/SampleReport";
-import { calendlyLinkProps } from "@/lib/calendly";
+import { Link } from "react-router-dom";
+import { buildPath } from "@/lib/routing";
 import { calcularValuation, type ValuationResult } from "@core/valuation";
 import { registarLead } from "@/lib/leads";
 import { leadDoFormulario, valuationInputDoFormulario } from "@/components/lealia/submeter-avaliacao";
@@ -71,9 +72,9 @@ export function AvaliacaoTool() {
             <button className="btn-primary" onClick={() => scrollTo(formRef)}>
               {copy.hero.ctaPrimary}
             </button>
-            <a className="btn-outline inline-block" {...calendlyLinkProps}>
+            <Link className="btn-outline inline-block" to={buildPath(language, "/meeting")}>
               {copy.hero.ctaSecondary}
-            </a>
+            </Link>
           </div>
         </div>
       </section>

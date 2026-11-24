@@ -2,7 +2,7 @@ import { useCallback, useEffect, useMemo, useState } from "react";
 import { Link } from "react-router-dom";
 import { Helmet } from "react-helmet-async";
 import { motion } from "framer-motion";
-import { ArrowRight, ArrowUpRight, ChevronDown, Check, TrendingUp } from "lucide-react";
+import { ArrowRight, ChevronDown, Check, TrendingUp } from "lucide-react";
 import SEOHead, { HREFLANG, ORG_ID, WEBSITE_ID } from "@/components/SEOHead";
 import { AccentTitle } from "@/components/AccentTitle";
 import { FloatingOrb } from "@/components/PageHero";
@@ -15,7 +15,6 @@ import { StatFigure } from "@/components/sell-side/StatFigure";
 import { TrackRecordMap } from "@/components/sell-side/TrackRecordMap";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { buildPath } from "@/lib/routing";
-import { calendlyLinkProps } from "@/lib/calendly";
 import { scrollToId } from "@/lib/scroll";
 import { sellSideCopy } from "@/translations/sell-side";
 
@@ -39,6 +38,7 @@ const SellSide = () => {
   const { journey, before, steps, fees, partners, faq, final } = copy;
   const valuationPath = buildPath(language, "/valuation");
   const teamPath = buildPath(language, "/team");
+  const meetingPath = buildPath(language, "/meeting");
 
   /** 0–6: etapa ativa; 7: viagem concluída (fim da etapa 6). */
   const [active, setActive] = useState(0);
@@ -107,7 +107,7 @@ const SellSide = () => {
         <script type="application/ld+json">{JSON.stringify(faqSchema)}</script>
       </Helmet>
 
-      <SellSideHero copy={copy} valuationPath={valuationPath} journey={items} goTo={goTo} />
+      <SellSideHero copy={copy} valuationPath={valuationPath} meetingPath={meetingPath} journey={items} goTo={goTo} />
 
       {/* A viagem, passo a passo */}
       <section aria-labelledby="journey-title" className="relative pb-8">
@@ -330,10 +330,10 @@ const SellSide = () => {
                 <ArrowRight className="ml-2 w-4 h-4 transition-transform group-hover:translate-x-1" />
               </Link>
             </Magnetic>
-            <a className="btn-outline group" {...calendlyLinkProps}>
+            <Link to={meetingPath} className="btn-outline group">
               {final.ctaPartner}
-              <ArrowUpRight className="w-4 h-4" />
-            </a>
+              <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
+            </Link>
           </div>
         </motion.div>
       </section>

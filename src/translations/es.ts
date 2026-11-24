@@ -326,4 +326,6 @@ export const es = {
   "footer.faq": "FAQ",
   "seo.faq.title": "Preguntas Frecuentes sobre M&A y Valoración | Lealia",
   "seo.faq.description": "Respuestas sobre cómo vender o comprar una empresa, valoración de empresas, due diligence y el informe de valoración de Lealia en Portugal y España.",
+  "seo.meeting.title": "Reservar una Conversación con un Socio | Lealia Advisory",
+  "seo.meeting.description": "Indique el día y la hora que prefiera para hablar con los socios de Lealia sobre la venta, compra o valoración de una empresa. Confirmamos por teléfono o email.",
 };

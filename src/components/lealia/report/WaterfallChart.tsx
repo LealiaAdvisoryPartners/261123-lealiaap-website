@@ -4,7 +4,15 @@ import { kEurFmt } from "./primitives";
 
 export function WaterfallChart({ items, lang }: { items: ReportData["ponte"]; lang: ReportLang }) {
   if (!items.length) return null;
-  const kEur = kEurFmt(lang);
+  // Milhares de euros com uma casa decimal quando necessário (87,5), para que os
+  // valores do gráfico também somem como a tabela.
+  const kEurInt = kEurFmt(lang);
+  const kEur = (v: number) => {
+    const k = Math.round(v / 100) / 10;
+    if (Number.isInteger(k)) return kEurInt(k * 1000);
+    const [int, dec] = Math.abs(k).toFixed(1).split(".");
+    return `${k < 0 ? "-" : ""}${kEurInt(Number(int) * 1000)}${lang === "en" ? "." : ","}${dec}`;
+  };
   const dictWaterfall = t(lang).doc.waterfall;
 
   const chartItems = items.map((item, index) => {
@@ -39,16 +47,13 @@ export function WaterfallChart({ items, lang }: { items: ReportData["ponte"]; la
           const bottomValue = item.isTotal ? Math.min(0, item.valor) : Math.min(item.previous, item.next);
           const top = y(topValue);
           const height = Math.max(2, y(bottomValue) - top);
-          const shortLabel =
-            item.tipo === "base"
-              ? dictWaterfall.enterpriseValue
-              : item.tipo === "total"
-                ? dictWaterfall.equityValue
-                : item.valor < 0
-                  ? dictWaterfall.divida
-                  : item.label === t(lang).ponte.maisCaixa
-                    ? dictWaterfall.caixa
-                    : dictWaterfall.imovel;
+          const shortLabel = {
+            ev: dictWaterfall.enterpriseValue,
+            caixa: dictWaterfall.caixa,
+            divida: dictWaterfall.divida,
+            imovel: dictWaterfall.imovel,
+            equity: dictWaterfall.equityValue,
+          }[item.chave];
           const className =
             item.tipo === "total"
               ? "report-waterfall-total"

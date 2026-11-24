@@ -1,6 +1,6 @@
 import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
-import { ArrowRight, ArrowUpRight, Clock } from "lucide-react";
+import { ArrowRight, Clock } from "lucide-react";
 import SEOHead from "@/components/SEOHead";
 import { AccentTitle } from "@/components/AccentTitle";
 import { FloatingOrb } from "@/components/PageHero";
@@ -8,7 +8,6 @@ import { SplitText } from "@/components/motion/SplitText";
 import { Magnetic } from "@/components/motion/MagneticButton";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { buildPath } from "@/lib/routing";
-import { calendlyLinkProps } from "@/lib/calendly";
 import { servicePagesCopy, type ServicePageSlug } from "@/translations/service-pages";
 
 const EASE = [0.16, 1, 0.3, 1] as const;
@@ -83,10 +82,10 @@ export const ServicePageLayout = ({ slug }: { slug: ServicePageSlug }) => {
             </div>
             <div className="mt-10 flex flex-col sm:flex-row sm:items-center gap-4">
               <Magnetic>
-                <a className="btn-gold group" {...calendlyLinkProps}>
+                <Link to={path("/meeting")} className="btn-gold group">
                   {hero.ctaPartner}
-                  <ArrowUpRight className="ml-2 w-4 h-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-                </a>
+                  <ArrowRight className="ml-2 w-4 h-4 transition-transform group-hover:translate-x-1" />
+                </Link>
               </Magnetic>
               {hero.secondary && (
                 <Link to={path(hero.secondary.path)} className="btn-outline group">
@@ -290,10 +289,10 @@ export const ServicePageLayout = ({ slug }: { slug: ServicePageSlug }) => {
           <p className="text-lg md:text-xl text-primary-foreground/70 font-body font-light leading-relaxed mb-12 max-w-2xl mx-auto">{final.body}</p>
           <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
             <Magnetic>
-              <a className="btn-gold group" {...calendlyLinkProps}>
+              <Link to={path("/meeting")} className="btn-gold group">
                 {final.ctaPartner}
-                <ArrowUpRight className="ml-2 w-4 h-4" />
-              </a>
+                <ArrowRight className="ml-2 w-4 h-4 transition-transform group-hover:translate-x-1" />
+              </Link>
             </Magnetic>
             <Link to={path(final.secondary.path)} className="btn-outline group">
               {final.secondary.label}

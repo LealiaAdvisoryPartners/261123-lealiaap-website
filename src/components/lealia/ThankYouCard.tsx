@@ -1,6 +1,7 @@
 import { useLanguage } from "@/contexts/LanguageContext";
 import { pageCopy } from "@/translations/valuation-page";
-import { calendlyLinkProps } from "@/lib/calendly";
+import { Link } from "react-router-dom";
+import { buildPath } from "@/lib/routing";
 
 export function ThankYouCard({
   empresa,
@@ -49,9 +50,9 @@ export function ThankYouCard({
         <div className="mt-8 border-t border-border pt-8">
           <p className="eyebrow">{v.nextStepEyebrow}</p>
           <p className="mt-3 text-sm font-light text-muted-foreground">{v.nextStepText}</p>
-          <a className="btn-primary mt-6 inline-block" {...calendlyLinkProps}>
+          <Link className="btn-primary mt-6 inline-block" to={buildPath(language, "/meeting")}>
             {v.cta}
-          </a>
+          </Link>
         </div>
       </div>
     </div>

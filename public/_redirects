@@ -95,6 +95,9 @@ https://www.lealiaadvisorypartners.pt/* https://www.lealiaap.com/pt/:splat 301!
 /terms  /pt/terms/  302!  Country=PT,BR,CV,AO,MZ
 /terms  /es/terms/  302!  Country=ES,AR,CL,CO,PE,VE,MX,BO,PY,UY,EC,CR,GT,SV,HN,NI,PA,DO
 /terms  /en/terms/  302!
+/meeting  /pt/meeting/  302!  Country=PT,BR,CV,AO,MZ
+/meeting  /es/meeting/  302!  Country=ES,AR,CL,CO,PE,VE,MX,BO,PY,UY,EC,CR,GT,SV,HN,NI,PA,DO
+/meeting  /en/meeting/  302!
 
 # Raízes de idioma sem barra: vão para a pasta pré-gerada (antes da regra dos links curtos)
 /pt  /pt/  301!

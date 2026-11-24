@@ -21,7 +21,6 @@ export const EVENTS = [
   "click_email",
   "click_phone",
   "click_linkedin",
-  "click_book_meeting",
   "valuation_start",
   "valuation_step",
   "valuation_complete",
@@ -41,7 +40,7 @@ export type EventParams = {
   payment_status?: "paid";
 };
 
-const PUBLIC_SLUGS = new Set(["", "about", "services", "team", "valuation", "privacy", "terms", "faq"]);
+const PUBLIC_SLUGS = new Set(["", "about", "services", "team", "valuation", "privacy", "terms", "faq", "meeting", "sell-side", "buy-side", "corporate-finance", "performance"]);
 const CHECKOUT_SLUGS = new Set(["upgrade"]);
 
 /** Caminho sem identificadores nem query: relatórios, checkout e links curtos ficam "/report". */
@@ -120,7 +119,7 @@ export function pushEvent(event: TrackEvent, params: EventParams = {}) {
   });
 }
 
-export type LeadLocation = "contact_form" | "valuation_form";
+export type LeadLocation = "contact_form" | "valuation_form" | "meeting_form";
 
 /** Payload exato do lead: só estes dois campos, nunca dados pessoais. */
 export function generateLeadPayload(location: LeadLocation = "contact_form") {

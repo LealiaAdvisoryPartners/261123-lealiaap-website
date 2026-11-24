@@ -1,9 +1,11 @@
 import logo from "@/assets/lealia-logo.png";
 import type { ReportData } from "@core/report-data";
 import { type ReportLang, t } from "@core/report-i18n";
-import { CALENDLY_URL } from "@/lib/calendly";
 import { TEAM } from "@/lib/team";
 import { Page } from "../primitives";
+
+/** URL absoluto: o slide também é exportado em PDF. */
+const meetingUrl = (lang: ReportLang) => `https://www.lealiaap.com/${lang}/meeting/`;
 
 export function Slide14Final({ d, lang }: { d: ReportData; lang: ReportLang }) {
   const dict = t(lang).doc;
@@ -17,12 +19,7 @@ export function Slide14Final({ d, lang }: { d: ReportData; lang: ReportLang }) {
           <div className="report-next-step-card report-final-card">
             <strong>{dict.p14.proximoPassoTitulo}</strong>
             <p>{dict.p14.proximoPassoDesc}</p>
-            <a
-              href={CALENDLY_URL}
-              target="_blank"
-              rel="noreferrer"
-              className="report-next-step-btn"
-            >
+            <a href={meetingUrl(lang)} className="report-next-step-btn">
               {dict.p14.agendarReuniao}
             </a>
           </div>

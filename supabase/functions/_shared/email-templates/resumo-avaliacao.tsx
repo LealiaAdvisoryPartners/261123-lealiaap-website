@@ -2,7 +2,6 @@ import * as React from "npm:react@18.3.1";
 import type { TemplateEntry } from "./registry.ts";
 import { dict, type Lang } from "./resumo-avaliacao.copy.ts";
 import {
-  CALENDLY_URL,
   ClientFooter,
   EditorialBlock,
   EmailShell,
@@ -12,6 +11,7 @@ import {
   Text,
   assuntoPorEmpresa,
   bodyText,
+  meetingUrl,
 } from "./ui.tsx";
 
 interface Props {
@@ -20,7 +20,6 @@ interface Props {
   relatorioUrl?: string | null;
   pdfUrl?: string | null;
   upgradeUrl?: string | null;
-  calendlyUrl?: string;
   lang?: Lang;
 }
 
@@ -30,7 +29,6 @@ const Email = ({
   relatorioUrl,
   pdfUrl,
   upgradeUrl,
-  calendlyUrl = CALENDLY_URL,
   lang = "pt",
 }: Props) => {
   const reportUrl = relatorioUrl || pdfUrl;
@@ -66,7 +64,7 @@ const Email = ({
         />
       )}
 
-      <SupportNote text={t.meetingNote} href={calendlyUrl} linkLabel={t.meetingLink} />
+      <SupportNote text={t.meetingNote} href={meetingUrl(lang)} linkLabel={t.meetingLink} />
     </EmailShell>
   );
 };

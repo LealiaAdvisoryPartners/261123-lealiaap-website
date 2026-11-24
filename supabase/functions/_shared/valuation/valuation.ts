@@ -507,18 +507,23 @@ export function calcularValuation(input: ValuationInput): ValuationResult {
   const multiplo_ajustado_max = banda.max * fator;
   const multiplo_ajustado_medio = (multiplo_ajustado_min + multiplo_ajustado_max) / 2;
 
+  // O EV é a estimativa indicativa: arredondado ao milhar. Há um só EV base (o do
+  // cenário Base), usado no bridge, nos cenários e no resumo.
   const ev_min = roundToThousand(ebitda_normalizado_final * multiplo_ajustado_min);
   const ev_max = roundToThousand(ebitda_normalizado_final * multiplo_ajustado_max);
+  const ev_medio = roundToThousand(ebitda_normalizado_final * multiplo_ajustado_medio);
 
   const divida_financeira = input.divida_financeira ?? 0;
   const caixa = input.caixa_e_depositos ?? 0;
   const divida_liquida = divida_financeira - caixa;
   const posicao_liquida: "Posição Líquida" = "Posição Líquida";
 
-  const equityDe = (ev: number) => roundToThousand(ev - divida_liquida + valor_imovel_a_adicionar);
+  // Equity = EV − dívida + caixa + imóvel, exato ao euro (sem novo arredondamento),
+  // para que a ponte EV → Equity e os cenários somem sempre certo.
+  const equityDe = (ev: number) => Math.round(ev - divida_liquida + valor_imovel_a_adicionar);
   const equity_min = equityDe(ev_min);
   const equity_max = equityDe(ev_max);
-  const equity_medio = roundToThousand((equity_min + equity_max) / 2);
+  const equity_medio = equityDe(ev_medio);
 
   // Equity value mínimo negativo: a estrutura de capital não permite uma
   // estimativa fiável por múltiplo de EBITDA.
@@ -538,8 +543,8 @@ export function calcularValuation(input: ValuationInput): ValuationResult {
     {
       nome: "Base",
       multiplo: multiplo_ajustado_medio,
-      ev: roundToThousand(ebitda_normalizado_final * multiplo_ajustado_medio),
-      equity: equityDe(roundToThousand(ebitda_normalizado_final * multiplo_ajustado_medio)),
+      ev: ev_medio,
+      equity: equity_medio,
       pressuposto: "Processo normal, informação financeira preparada e continuidade operacional assegurada.",
     },
     {
@@ -759,7 +764,7 @@ export function calcularValuation(input: ValuationInput): ValuationResult {
     fator_ajustes: fator,
     ev_min,
     ev_max,
-    ev_medio: roundToThousand((ev_min + ev_max) / 2),
+    ev_medio,
     divida_financeira,
     caixa,
     divida_liquida,

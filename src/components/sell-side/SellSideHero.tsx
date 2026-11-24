@@ -1,10 +1,9 @@
 import { motion } from "framer-motion";
 import { Link } from "react-router-dom";
-import { ArrowDown, ArrowRight, ArrowUpRight, Clock } from "lucide-react";
+import { ArrowDown, ArrowRight, Clock } from "lucide-react";
 import { SplitText } from "@/components/motion/SplitText";
 import { Magnetic } from "@/components/motion/MagneticButton";
 import { FloatingOrb } from "@/components/PageHero";
-import { calendlyLinkProps } from "@/lib/calendly";
 import type { SellSideCopy } from "@/translations/sell-side";
 import { StatFigure } from "./StatFigure";
 
@@ -13,13 +12,14 @@ const EASE = [0.16, 1, 0.3, 1] as const;
 interface SellSideHeroProps {
   copy: SellSideCopy;
   valuationPath: string;
+  meetingPath: string;
   /** Etapas da viagem (antes de decidir + 6 etapas), para a pré-visualização à direita. */
   journey: { id: string; label: string }[];
   goTo: (id: string) => void;
 }
 
 /** Abertura: título, CTAs, faixa de números e "Onde está hoje?". */
-export const SellSideHero = ({ copy, valuationPath, journey, goTo }: SellSideHeroProps) => {
+export const SellSideHero = ({ copy, valuationPath, meetingPath, journey, goTo }: SellSideHeroProps) => {
   const { hero, stats, chooser, journey: j } = copy;
 
   return (
@@ -55,10 +55,10 @@ export const SellSideHero = ({ copy, valuationPath, journey, goTo }: SellSideHer
                     <ArrowRight className="ml-2 w-4 h-4 transition-transform group-hover:translate-x-1" />
                   </Link>
                 </Magnetic>
-                <a className="btn-outline group" {...calendlyLinkProps}>
+                <Link to={meetingPath} className="btn-outline group">
                   {hero.ctaPartner}
-                  <ArrowUpRight className="w-4 h-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-                </a>
+                  <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
+                </Link>
               </div>
             </motion.div>
 

@@ -5,7 +5,7 @@ import { sendTemplateEmail } from "../email-templates/send-email.ts";
 import type { SupabaseClient } from "npm:@supabase/supabase-js@2";
 import { LOCALE, idiomaDe, type ReportLang } from "./report-i18n/format.ts";
 
-const NOTIFICACAO_INTERNA = ["duarte.pereira@lealiaap.com", "ricardo.ferreira@lealiaap.com"];
+export const NOTIFICACAO_INTERNA = ["duarte.pereira@lealiaap.com", "ricardo.ferreira@lealiaap.com"];
 
 // deno-lint-ignore no-explicit-any
 type Lead = Record<string, any>;

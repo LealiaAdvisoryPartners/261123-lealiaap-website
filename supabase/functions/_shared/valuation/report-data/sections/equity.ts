@@ -7,25 +7,18 @@ export function buildEquity(ctx: Ctx) {
   const { L, r, fmt, lead, NAO_INDICADO, lang } = ctx;
   const { eur } = fmt;
 
+  // Uma só base: EV do cenário Base; o Equity é a soma exata das linhas acima
+  // (r.equity_medio = ev_medio + caixa − dívida + imóvel), por isso a ponte fecha sempre.
+  // `chave` identifica cada linha (o gráfico não deve adivinhar pelo sinal: dívida 0 é −0).
   const ponte = r
     ? [
-        { label: L.ponte.enterpriseValueBase, valor: r.ev_medio, tipo: "base" as const },
-        { label: L.ponte.maisCaixa, valor: r.caixa, tipo: "ajuste" as const },
-        { label: L.ponte.menosDivida, valor: -r.divida_financeira, tipo: "ajuste" as const },
+        { chave: "ev" as const, label: L.ponte.enterpriseValueBase, valor: r.ev_medio, tipo: "base" as const },
+        { chave: "caixa" as const, label: L.ponte.maisCaixa, valor: r.caixa, tipo: "ajuste" as const },
+        { chave: "divida" as const, label: L.ponte.menosDivida, valor: r.divida_financeira ? -r.divida_financeira : 0, tipo: "ajuste" as const },
         ...(r.valor_imovel > 0
-          ? [
-              {
-                label: L.ponte.maisImovel,
-                valor: r.valor_imovel,
-                tipo: "ajuste" as const,
-              },
-            ]
+          ? [{ chave: "imovel" as const, label: L.ponte.maisImovel, valor: r.valor_imovel, tipo: "ajuste" as const }]
           : []),
-        {
-          label: L.ponte.equityValueBase,
-          valor: Math.round((r.equity_min + r.equity_max) / 2),
-          tipo: "total" as const,
-        },
+        { chave: "equity" as const, label: L.ponte.equityValueBase, valor: r.equity_medio, tipo: "total" as const },
       ].map((l) => ({
         ...l,
         formatado: `${l.tipo === "ajuste" && l.valor > 0 ? "+" : ""}${eur(l.valor)}`,

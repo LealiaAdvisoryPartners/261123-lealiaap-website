@@ -212,6 +212,27 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.lealiaap.com/en/faq/" />
   </url>
   <url>
+    <loc>https://www.lealiaap.com/en/meeting/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.lealiaap.com/en/meeting/" />
+    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://www.lealiaap.com/pt/meeting/" />
+    <xhtml:link rel="alternate" hreflang="es-ES" href="https://www.lealiaap.com/es/meeting/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.lealiaap.com/en/meeting/" />
+  </url>
+  <url>
+    <loc>https://www.lealiaap.com/pt/meeting/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.lealiaap.com/en/meeting/" />
+    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://www.lealiaap.com/pt/meeting/" />
+    <xhtml:link rel="alternate" hreflang="es-ES" href="https://www.lealiaap.com/es/meeting/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.lealiaap.com/en/meeting/" />
+  </url>
+  <url>
+    <loc>https://www.lealiaap.com/es/meeting/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.lealiaap.com/en/meeting/" />
+    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://www.lealiaap.com/pt/meeting/" />
+    <xhtml:link rel="alternate" hreflang="es-ES" href="https://www.lealiaap.com/es/meeting/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.lealiaap.com/en/meeting/" />
+  </url>
+  <url>
     <loc>https://www.lealiaap.com/en/privacy/</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.lealiaap.com/en/privacy/" />
     <xhtml:link rel="alternate" hreflang="pt-PT" href="https://www.lealiaap.com/pt/privacy/" />

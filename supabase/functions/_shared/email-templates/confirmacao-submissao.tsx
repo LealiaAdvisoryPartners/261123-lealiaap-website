@@ -2,7 +2,6 @@ import * as React from "npm:react@18.3.1";
 import type { TemplateEntry } from "./registry.ts";
 import { dict, type Lang } from "./confirmacao-submissao.copy.ts";
 import {
-  CALENDLY_URL,
   ClientFooter,
   CtaCard,
   EditorialBlock,
@@ -14,13 +13,13 @@ import {
   assuntoPorEmpresa,
   bodyText,
   reportLink,
+  meetingUrl,
 } from "./ui.tsx";
 
 interface Props {
   nome: string;
   empresa?: string;
   calculoPossivel?: boolean;
-  calendlyUrl?: string;
   upgradeUrl?: string | null;
   lang?: Lang;
 }
@@ -30,7 +29,6 @@ const Email = ({
   empresa,
   calculoPossivel = true,
   upgradeUrl,
-  calendlyUrl = CALENDLY_URL,
   lang = "pt",
 }: Props) => {
   const t = dict[lang] ?? dict.pt;
@@ -79,12 +77,12 @@ const Email = ({
       )}
 
       {calculoPossivel ? (
-        <SupportNote text={t.meetingNote} href={calendlyUrl} linkLabel={t.meetingLink} />
+        <SupportNote text={t.meetingNote} href={meetingUrl(lang)} linkLabel={t.meetingLink} />
       ) : (
         <CtaCard
           eyebrowText={t.ctaEyebrow}
           title={t.ctaTitleImpossivel}
-          href={calendlyUrl}
+          href={meetingUrl(lang)}
           buttonLabel={t.ctaButtonImpossivel}
         />
       )}
