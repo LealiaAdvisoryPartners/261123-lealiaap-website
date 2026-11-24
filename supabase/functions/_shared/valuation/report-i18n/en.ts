@@ -570,7 +570,7 @@ export const en: typeof pt = {
     conteudoReservado: "Reserved content",
     lockedTexto:
       "This section is reserved for Full Report subscribers. Unlock the complete analysis to access this section, detailed DCF projections, the sensitivity matrix and the market preparation plan.",
-    lockedCta: "Get the Full Report",
+    lockedCta: "Get the Full Report · €299",
 
     cover: {
       titulo: "Indicative Valuation Report",

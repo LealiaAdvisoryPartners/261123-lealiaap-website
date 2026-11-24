@@ -119,7 +119,7 @@ export function pushEvent(event: TrackEvent, params: EventParams = {}) {
   });
 }
 
-export type LeadLocation = "contact_form" | "valuation_form" | "meeting_form" | "investor_form";
+export type LeadLocation = "contact_form" | "valuation_form" | "meeting_form";
 
 /** Payload exato do lead: só estes dois campos, nunca dados pessoais. */
 export function generateLeadPayload(location: LeadLocation = "contact_form") {

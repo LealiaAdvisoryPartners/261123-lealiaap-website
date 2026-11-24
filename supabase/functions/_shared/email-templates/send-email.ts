@@ -7,7 +7,7 @@ const FROM_EMAIL = "Lealia Advisory Partners <valuations@lealiaap.com>";
 
 /** Cópia oculta de todos os e-mails a clientes (os templates internos já vão para a equipa). */
 const BCC_EQUIPA = ["duarte.pereira@lealiaap.com", "ricardo.ferreira@lealiaap.com", "valuations@lealiaap.com"];
-const TEMPLATES_INTERNOS = new Set(["notificacao-lead", "notificacao-pagamento", "notificacao-reuniao", "notificacao-investidor"]);
+const TEMPLATES_INTERNOS = new Set(["notificacao-lead", "notificacao-pagamento", "notificacao-reuniao"]);
 
 export type SendTemplateEmailResult = { sent: true } | { sent: false; reason: string };
 

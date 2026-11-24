@@ -305,7 +305,7 @@ const pt: ServicePagesCopy = {
     desc: "Avaliações independentes de empresas, unidades de negócio e ativos individuais. A metodologia é escolhida caso a caso (por exemplo, fluxos de caixa descontados, múltiplos de mercado e transações comparáveis), com análise dos drivers de valor e análise de cenários e de sensibilidade. Servem processos de M&A, reorganizações societárias, entradas e saídas de acionistas, planos de incentivos ou litígios.",
     items: [
       { tag: "Online", title: "Relatório preliminar gratuito", text: "Um intervalo de valor indicativo, enviado em menos de 3 dias úteis." },
-      { tag: "Online", title: "Relatório completo", text: "Equity bridge, avaliação por DCF com projeções e WACC, matriz de sensibilidades, drivers de valor e riscos e plano de preparação para o mercado." },
+      { tag: "Online", title: "Relatório completo", text: "Equity bridge, DCF, sensibilidades, drivers e riscos." },
       { tag: "Sob orçamento", title: "Avaliações à medida", text: "Trabalhos de avaliação complexos ou específicos, com orçamento próprio." },
     ],
   },
@@ -563,7 +563,7 @@ const en: ServicePagesCopy = {
     desc: "Independent valuations of companies, business units and individual assets. The methodology is chosen case by case (for example, discounted cash flow, market multiples and comparable transactions), with value-driver analysis and scenario and sensitivity analysis. They support M&A processes, corporate reorganisations, shareholder entries and exits, incentive schemes or litigation.",
     items: [
       { tag: "Online", title: "Free preliminary report", text: "An indicative value range, sent in under 3 business days." },
-      { tag: "Online", title: "Full report", text: "Equity bridge, DCF valuation with projections and WACC, sensitivity matrix, value drivers and risks, and a market-readiness plan." },
+      { tag: "Online", title: "Full report", text: "Equity bridge, DCF, sensitivities, drivers and risks." },
       { tag: "Under quote", title: "Bespoke valuations", text: "Complex or bespoke valuation work, quoted separately." },
     ],
   },
@@ -821,7 +821,7 @@ const es: ServicePagesCopy = {
     desc: "Valoraciones independientes de empresas, unidades de negocio y activos individuales. La metodología se elige caso a caso (por ejemplo, descuento de flujos de caja, múltiplos de mercado y transacciones comparables), con análisis de los drivers de valor y análisis de escenarios y de sensibilidad. Sirven para procesos de M&A, reorganizaciones societarias, entradas y salidas de accionistas, planes de incentivos o litigios.",
     items: [
       { tag: "Online", title: "Informe preliminar gratuito", text: "Un rango de valor indicativo, enviado en menos de 3 días hábiles." },
-      { tag: "Online", title: "Informe completo", text: "Equity bridge, valoración por DCF con proyecciones y WACC, matriz de sensibilidades, drivers de valor y riesgos, y plan de preparación para el mercado." },
+      { tag: "Online", title: "Informe completo", text: "Equity bridge, DCF, sensibilidades, drivers y riesgos." },
       { tag: "Bajo presupuesto", title: "Valoraciones a medida", text: "Trabajos de valoración complejos o específicos, con presupuesto propio." },
     ],
   },
