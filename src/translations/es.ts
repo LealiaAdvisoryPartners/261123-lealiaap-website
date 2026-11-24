@@ -32,7 +32,7 @@ export const es = {
     "Política de privacidad de Lealia Advisory Partners: cómo recopilamos, utilizamos, conservamos y protegemos su información personal, y cómo ejercer sus derechos.",
   "seo.upgrade.title": "Informe Completo de Valoración | Lealia Advisory Partners",
   "seo.upgrade.description":
-    "Desbloquee el informe completo de valoración de su empresa por 299 €: valoración por múltiplos y DCF, sensibilidades, drivers de valor y plan de preparación para el mercado.",
+    "Desbloquee el informe completo de valoración de su empresa: valoración por múltiplos y DCF, sensibilidades, drivers de valor y plan de preparación para el mercado.",
   "seo.terms.title": "Términos y Condiciones | Lealia Advisory Partners",
   "seo.terms.description":
     "Términos y Condiciones aplicables a los servicios de valoración de empresas de Lealia, incluido el informe indicativo, el informe completo y el pago.",

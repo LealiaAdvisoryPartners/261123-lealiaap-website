@@ -95,9 +95,6 @@ An indicative value range, the company profile, the scope and multiples-based va
 **What does the full report include?**
 Every section of the report: executive summary, value scenarios, equity bridge, value drivers and risks, DCF valuation with projections and WACC, sensitivity matrix and market-readiness plan.
 
-**How much does the full report cost?**
-The full report costs €299, VAT included. The invoice is sent to the email provided within 3 business days at most.
-
 **What is the difference between the preliminary and the full report?**
 The preliminary report is free and gives an indicative value range to decide next steps. The full report is paid and more detailed, with documented analysis and assumptions.
 
@@ -229,9 +226,6 @@ Um intervalo de valor indicativo, o perfil da empresa, o âmbito e o método de 
 **O que inclui o relatório completo?**
 Todas as secções do relatório: sumário executivo, cenários de valor, equity bridge, drivers de valor e riscos, avaliação por DCF com projeções e WACC, matriz de sensibilidades e plano de preparação para o mercado.
 
-**Quanto custa o relatório completo?**
-O relatório completo custa 299 €, com IVA incluído. A fatura é enviada para o e-mail indicado no prazo máximo de 3 dias úteis.
-
 **Qual a diferença entre o relatório preliminar e o completo?**
 O preliminar é gratuito e dá um intervalo de valor indicativo, para decidir os próximos passos. O completo é pago e mais detalhado, com análise e pressupostos documentados.
 
@@ -362,9 +356,6 @@ Un rango de valor indicativo, el perfil de la empresa, el alcance y el método d
 
 **¿Qué incluye el informe completo?**
 Todas las secciones del informe: resumen ejecutivo, escenarios de valor, equity bridge, drivers de valor y riesgos, valoración por DCF con proyecciones y WACC, matriz de sensibilidades y plan de preparación para el mercado.
-
-**¿Cuánto cuesta el informe completo?**
-El informe completo cuesta 299 €, IVA incluido. La factura se envía al correo indicado en un plazo máximo de 3 días hábiles.
 
 **¿Qué diferencia hay entre el informe preliminar y el completo?**
 El preliminar es gratuito y ofrece un rango de valor indicativo para decidir los próximos pasos. El completo es de pago y más detallado, con análisis y supuestos documentados.

@@ -1,3 +1,4 @@
+import type { ReactNode } from "react";
 import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
 import { ArrowRight, Clock } from "lucide-react";
@@ -42,8 +43,17 @@ const TextLink = ({ to, label }: { to: string; label: string }) => (
   </Link>
 );
 
-/** Página de serviço (buy-side, corporate finance, performance): versão leve da página de sell-side. */
-export const ServicePageLayout = ({ slug }: { slug: ServicePageSlug }) => {
+/**
+ * Página de serviço (buy-side, corporate finance, performance): versão leve da página de sell-side.
+ * `replaceRelated` substitui a secção "Serviços relacionados" por outra (recebe a classe do fundo alternado).
+ */
+export const ServicePageLayout = ({
+  slug,
+  replaceRelated,
+}: {
+  slug: ServicePageSlug;
+  replaceRelated?: (toneClass: string) => ReactNode;
+}) => {
   const { language } = useLanguage();
   const { hero, steps, offer, context, how, related, final } = servicePagesCopy[language].pages[slug];
   const path = (p: string) => buildPath(language, p);
@@ -240,43 +250,47 @@ export const ServicePageLayout = ({ slug }: { slug: ServicePageSlug }) => {
         </div>
       </section>
 
-      {/* Serviços relacionados */}
-      <section aria-labelledby="service-related-title" className={`relative py-20 md:py-28 ${tone("related")}`}>
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <motion.div {...reveal} className="mb-10">
-            <span className="eyebrow">{related.eyebrow}</span>
-            <h2 id="service-related-title" className={H2}>
-              <AccentTitle text={related.title} />
-            </h2>
-          </motion.div>
-          <ul className="grid grid-cols-1 md:grid-cols-3 gap-4 md:gap-6">
-            {related.items.map((item, i) => (
-              <motion.li
-                key={item.path}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.6, delay: i * 0.08, ease: EASE }}
-              >
-                <Link
-                  to={path(item.path)}
-                  className="group card-elegant h-full flex flex-col items-start p-7 md:p-8 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2"
+      {/* Serviços relacionados (ou a secção que os substitui) */}
+      {replaceRelated ? (
+        replaceRelated(tone("related"))
+      ) : (
+        <section aria-labelledby="service-related-title" className={`relative py-20 md:py-28 ${tone("related")}`}>
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <motion.div {...reveal} className="mb-10">
+              <span className="eyebrow">{related.eyebrow}</span>
+              <h2 id="service-related-title" className={H2}>
+                <AccentTitle text={related.title} />
+              </h2>
+            </motion.div>
+            <ul className="grid grid-cols-1 md:grid-cols-3 gap-4 md:gap-6">
+              {related.items.map((item, i) => (
+                <motion.li
+                  key={item.path}
+                  initial={{ opacity: 0, y: 20 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ duration: 0.6, delay: i * 0.08, ease: EASE }}
                 >
-                  <span className="text-xl md:text-2xl font-heading font-light text-primary tracking-tight leading-snug group-hover:text-accent transition-colors">
-                    {item.label}
-                  </span>
-                  <span className="mt-3 block text-sm font-body font-light text-muted-foreground leading-relaxed">{item.text}</span>
-                  <span className="mt-auto pt-8">
-                    <span className="inline-flex items-center justify-center w-10 h-10 rounded-full border border-accent/40 text-accent transition-all duration-500 group-hover:bg-accent group-hover:text-accent-foreground group-hover:border-accent">
-                      <ArrowRight className="w-4 h-4" aria-hidden />
+                  <Link
+                    to={path(item.path)}
+                    className="group card-elegant h-full flex flex-col items-start p-7 md:p-8 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2"
+                  >
+                    <span className="text-xl md:text-2xl font-heading font-light text-primary tracking-tight leading-snug group-hover:text-accent transition-colors">
+                      {item.label}
                     </span>
-                  </span>
-                </Link>
-              </motion.li>
-            ))}
-          </ul>
-        </div>
-      </section>
+                    <span className="mt-3 block text-sm font-body font-light text-muted-foreground leading-relaxed">{item.text}</span>
+                    <span className="mt-auto pt-8">
+                      <span className="inline-flex items-center justify-center w-10 h-10 rounded-full border border-accent/40 text-accent transition-all duration-500 group-hover:bg-accent group-hover:text-accent-foreground group-hover:border-accent">
+                        <ArrowRight className="w-4 h-4" aria-hidden />
+                      </span>
+                    </span>
+                  </Link>
+                </motion.li>
+              ))}
+            </ul>
+          </div>
+        </section>
+      )}
 
       {/* Fecho da página */}
       <section className="on-dark relative overflow-hidden py-24 md:py-32" style={{ background: "var(--gradient-dark)" }}>

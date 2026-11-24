@@ -577,7 +577,7 @@ export const pt = {
     conteudoReservado: "Conteúdo reservado",
     lockedTexto:
       "Esta secção está reservada aos subscritores do Relatório Completo. Desbloqueie a análise integral para aceder a esta secção, às projeções DCF detalhadas, à matriz de sensibilidades e ao plano de preparação para o mercado.",
-    lockedCta: "Adquirir Relatório Completo · 299 €",
+    lockedCta: "Adquirir Relatório Completo",
 
     cover: {
       titulo: "Relatório de Avaliação Indicativa",

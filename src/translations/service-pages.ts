@@ -4,7 +4,7 @@ import type { Language } from "@/contexts/language-context";
  * Páginas de serviço (/<idioma>/buy-side/, /corporate-finance/, /performance/) e a secção
  * "Avaliação" da página de Serviços.
  * Factos apenas da apresentação de clientes da Lealia; PT é a fonte, EN e ES são traduções.
- * Sem montantes de honorários (exceto o relatório completo de 299 €, já público).
+ * Sem montantes de honorários nem preços (o preço do relatório completo só aparece no checkout).
  */
 
 export type ServicePageSlug = "buy-side" | "corporate-finance" | "performance";
@@ -305,7 +305,7 @@ const pt: ServicePagesCopy = {
     desc: "Avaliações independentes de empresas, unidades de negócio e ativos individuais. A metodologia é escolhida caso a caso (por exemplo, fluxos de caixa descontados, múltiplos de mercado e transações comparáveis), com análise dos drivers de valor e análise de cenários e de sensibilidade. Servem processos de M&A, reorganizações societárias, entradas e saídas de acionistas, planos de incentivos ou litígios.",
     items: [
       { tag: "Online", title: "Relatório preliminar gratuito", text: "Um intervalo de valor indicativo, enviado em menos de 3 dias úteis." },
-      { tag: "Online", title: "Relatório completo", text: "299 € (IVA incluído)." },
+      { tag: "Online", title: "Relatório completo", text: "Equity bridge, avaliação por DCF com projeções e WACC, matriz de sensibilidades, drivers de valor e riscos e plano de preparação para o mercado." },
       { tag: "Sob orçamento", title: "Avaliações à medida", text: "Trabalhos de avaliação complexos ou específicos, com orçamento próprio." },
     ],
   },
@@ -563,7 +563,7 @@ const en: ServicePagesCopy = {
     desc: "Independent valuations of companies, business units and individual assets. The methodology is chosen case by case (for example, discounted cash flow, market multiples and comparable transactions), with value-driver analysis and scenario and sensitivity analysis. They support M&A processes, corporate reorganisations, shareholder entries and exits, incentive schemes or litigation.",
     items: [
       { tag: "Online", title: "Free preliminary report", text: "An indicative value range, sent in under 3 business days." },
-      { tag: "Online", title: "Full report", text: "€299 (VAT included)." },
+      { tag: "Online", title: "Full report", text: "Equity bridge, DCF valuation with projections and WACC, sensitivity matrix, value drivers and risks, and a market-readiness plan." },
       { tag: "Under quote", title: "Bespoke valuations", text: "Complex or bespoke valuation work, quoted separately." },
     ],
   },
@@ -821,7 +821,7 @@ const es: ServicePagesCopy = {
     desc: "Valoraciones independientes de empresas, unidades de negocio y activos individuales. La metodología se elige caso a caso (por ejemplo, descuento de flujos de caja, múltiplos de mercado y transacciones comparables), con análisis de los drivers de valor y análisis de escenarios y de sensibilidad. Sirven para procesos de M&A, reorganizaciones societarias, entradas y salidas de accionistas, planes de incentivos o litigios.",
     items: [
       { tag: "Online", title: "Informe preliminar gratuito", text: "Un rango de valor indicativo, enviado en menos de 3 días hábiles." },
-      { tag: "Online", title: "Informe completo", text: "299 € (IVA incluido)." },
+      { tag: "Online", title: "Informe completo", text: "Equity bridge, valoración por DCF con proyecciones y WACC, matriz de sensibilidades, drivers de valor y riesgos, y plan de preparación para el mercado." },
       { tag: "Bajo presupuesto", title: "Valoraciones a medida", text: "Trabajos de valoración complejos o específicos, con presupuesto propio." },
     ],
   },

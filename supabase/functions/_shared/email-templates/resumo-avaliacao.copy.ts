@@ -20,7 +20,7 @@ export const dict = {
     ctaEyebrow: "PRÓXIMO PASSO — REUNIÃO DE 20 MINUTOS",
     ctaTitle: "Discussão estratégica e enquadramento de mercado com os sócios.",
     ctaButton: "Agendar reunião",
-    upgradeEyebrow: "RELATÓRIO COMPLETO DE AVALIAÇÃO — 299 €",
+    upgradeEyebrow: "RELATÓRIO COMPLETO DE AVALIAÇÃO",
     upgradeTitle: "As secções reservadas do relatório integram o relatório completo (14 páginas).",
     upgradeButton: "Solicitar o relatório completo →",
     disclaimer:
@@ -43,7 +43,7 @@ export const dict = {
     ctaEyebrow: "NEXT STEP — 20-MINUTE MEETING",
     ctaTitle: "Strategic discussion and market context with the partners.",
     ctaButton: "Schedule a meeting",
-    upgradeEyebrow: "FULL VALUATION REPORT — €299",
+    upgradeEyebrow: "FULL VALUATION REPORT",
     upgradeTitle: "The reserved sections of the report form part of the full report (14 pages).",
     upgradeButton: "Request the full report →",
     disclaimer:
@@ -67,7 +67,7 @@ export const dict = {
     ctaEyebrow: "PRÓXIMO PASO — REUNIÓN DE 20 MINUTOS",
     ctaTitle: "Discusión estratégica y contexto de mercado con los socios.",
     ctaButton: "Agendar reunión",
-    upgradeEyebrow: "INFORME COMPLETO DE VALORACIÓN — 299 €",
+    upgradeEyebrow: "INFORME COMPLETO DE VALORACIÓN",
     upgradeTitle: "Las secciones reservadas del informe forman parte del informe completo (14 páginas).",
     upgradeButton: "Solicitar el informe completo →",
     disclaimer:

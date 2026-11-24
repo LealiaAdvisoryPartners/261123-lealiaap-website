@@ -9,7 +9,7 @@ export const dict = {
     meetingNote:
       "Se preferir enquadrar desde já o contexto estratégico da empresa, pode marcar uma conversa de 20 minutos com os sócios:",
     meetingLink: "agendar reunião",
-    upgradeEyebrow: "RELATÓRIO COMPLETO DE AVALIAÇÃO — 299 €",
+    upgradeEyebrow: "RELATÓRIO COMPLETO DE AVALIAÇÃO",
     upgradeTitle: "Para decisões de gestão ou conversas com investidores, pode solicitar desde já a versão integral.",
     upgradeButton: "Solicitar o relatório completo →",
     preview: "Recebemos a sua submissão. Enviamos o relatório assim que estiver finalizado.",
@@ -40,7 +40,7 @@ export const dict = {
     meetingNote:
       "Should you wish to discuss the strategic context of your company in the meantime, you can book a 20-minute conversation with the partners:",
     meetingLink: "schedule a meeting",
-    upgradeEyebrow: "FULL VALUATION REPORT — €299",
+    upgradeEyebrow: "FULL VALUATION REPORT",
     upgradeTitle: "For management decisions or investor conversations, you can request the full version right away.",
     upgradeButton: "Request the full report →",
     preview: "We have received your submission. We will send you the report as soon as it is ready.",
@@ -72,7 +72,7 @@ export const dict = {
     meetingNote:
       "Si prefiere comentar ya el contexto estratégico de su empresa, puede agendar una conversación de 20 minutos con los socios:",
     meetingLink: "agendar reunión",
-    upgradeEyebrow: "INFORME COMPLETO DE VALORACIÓN — 299 €",
+    upgradeEyebrow: "INFORME COMPLETO DE VALORACIÓN",
     upgradeTitle: "Para decisiones de gestión o conversaciones con inversores, puede solicitar ya la versión integral.",
     upgradeButton: "Solicitar el informe completo →",
     preview: "Hemos recibido su solicitud. Le enviaremos el informe en cuanto esté finalizado.",

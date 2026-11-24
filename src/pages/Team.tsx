@@ -14,7 +14,6 @@ const Team = () => {
   const mapCopy = teamMapCopy[language];
   const teamMembers = TEAM.map((m) => ({
     ...m,
-    role: t("teampage.role"),
     linkedin: linkedinUrl(m),
     linkedinPath: `/${m.linkedinHandle}`,
     bio: [1, 2, 3, 4].map((p) => t(`${m.bioKey}.p${p}`)),
@@ -98,7 +97,6 @@ const Team = () => {
                 <h2 className="text-3xl md:text-4xl lg:text-5xl font-heading font-light text-primary tracking-tight mt-4 mb-3 leading-tight">
                   {member.name}
                 </h2>
-                <p className="serif-accent text-lg md:text-xl text-accent">{member.role}</p>
               </>
             );
 

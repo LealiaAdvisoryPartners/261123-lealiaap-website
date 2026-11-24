@@ -32,7 +32,7 @@ export const en = {
     "Lealia Advisory Partners privacy policy: how we collect, use, retain and protect your personal information, and how you can exercise your data protection rights.",
   "seo.upgrade.title": "Full Valuation Report | Lealia Advisory Partners",
   "seo.upgrade.description":
-    "Unlock the full valuation report for your company for \u20AC299: market multiples and DCF valuation, sensitivities, value drivers and a market-readiness plan.",
+    "Unlock the full valuation report for your company: market multiples and DCF valuation, sensitivities, value drivers and a market-readiness plan.",
   "seo.terms.title": "Terms and Conditions | Lealia Advisory Partners",
   "seo.terms.description":
     "Terms and Conditions governing the business valuation services of Lealia Advisory Partners, including the indicative report, the full report and online payment.",

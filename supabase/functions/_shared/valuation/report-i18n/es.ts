@@ -582,7 +582,7 @@ export const es: typeof pt = {
     conteudoReservado: "Contenido reservado",
     lockedTexto:
       "Esta sección está reservada a los suscriptores del Informe Completo. Desbloquee el análisis íntegro para acceder a esta sección, a las proyecciones DCF detalladas, a la matriz de sensibilidades y al plan de preparación para el mercado.",
-    lockedCta: "Adquirir Informe Completo · 299 €",
+    lockedCta: "Adquirir Informe Completo",
 
     cover: {
       titulo: "Informe de Valoración Indicativa",

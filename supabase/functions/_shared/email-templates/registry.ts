@@ -6,6 +6,7 @@ import { template as relatorioCompletoTemplate } from "./relatorio-completo.tsx"
 import { template as notificacaoPagamentoTemplate } from "./notificacao-pagamento.tsx";
 import { template as pagamentoConfirmadoTemplate } from "./pagamento-confirmado.tsx";
 import { template as notificacaoReuniaoTemplate } from "./notificacao-reuniao.tsx";
+import { template as notificacaoInvestidorTemplate } from "./notificacao-investidor.tsx";
 
 export interface TemplateEntry {
   // deno-lint-ignore no-explicit-any
@@ -27,4 +28,5 @@ export const TEMPLATES: Record<string, TemplateEntry> = {
   "notificacao-pagamento": notificacaoPagamentoTemplate,
   "pagamento-confirmado": pagamentoConfirmadoTemplate,
   "notificacao-reuniao": notificacaoReuniaoTemplate,
+  "notificacao-investidor": notificacaoInvestidorTemplate,
 };

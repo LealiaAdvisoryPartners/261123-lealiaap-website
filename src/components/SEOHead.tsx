@@ -143,7 +143,7 @@ const PAGE_SCHEMA: Record<string, (c: SchemaContext) => Record<string, unknown>>
       url,
       offers: [
         { "@type": "Offer", name: v.free, description: v.freeDesc, price: "0", priceCurrency: "EUR", url },
-        { "@type": "Offer", name: v.full, price: "299", priceCurrency: "EUR" },
+        { "@type": "Offer", name: v.full },
       ],
     };
   },
