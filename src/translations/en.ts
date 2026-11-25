@@ -11,10 +11,10 @@ export const en = {
     "Buy-side and sell-side M&A advisory, performance improvement, financial modeling and valuations for SMEs and lower mid-market companies across Portugal & Spain.",
   "seo.sell-side.title": "Sell a Company in Portugal & Spain, Step by Step | Lealia",
   "seo.sell-side.description":
-    "Thinking of selling your company? We run the whole sale process, from valuation to closing, with partners at every step and full confidentiality. 4 to 9 months.",
+    "Thinking of selling your company? We run the whole sale process, from valuation to closing, with partners at every step and full confidentiality. Typically 4 to 9 months.",
   "seo.buy-side.title": "M&A Buy-side Advisory: Acquisitions in Iberia | Lealia",
   "seo.buy-side.description":
-    "Support on acquisition strategy, target identification and analysis, deal structuring, NBO/LOI, due diligence and documentation. Expected timeline: 3 to 6 months.",
+    "Support on acquisition strategy, target identification and analysis, deal structuring, NBO/LOI, due diligence and documentation. Expected timeline: 3 to 9 months.",
   "seo.corporate-finance.title": "Corporate Finance: Business Plans & Feasibility Studies | Lealia",
   "seo.corporate-finance.description":
     "Integrated business plans with scenarios, feasibility studies with a go/no-go recommendation and ad hoc financial support, for your current business or new projects.",
@@ -23,10 +23,10 @@ export const en = {
     "Diagnosis, strategy, implementation and monitoring to improve profitability and cash generation, as a standalone project or as preparation for a sale.",
   "seo.team.title": "Our Team | Lealia Advisory Partners",
   "seo.team.description":
-    "Meet the Managing Partners of Lealia Advisory Partners, experienced M&A professionals who have completed more than 50 transactions, worth over €300m, in Portugal, Spain and Europe.",
+    "Meet the Managing Partners of Lealia Advisory Partners, experienced M&A professionals who have completed more than 50 transactions, worth over €400m, in Portugal, Spain and Europe.",
   "seo.valuation.title": "Company Valuation | Free Preliminary Report for SMEs | Lealia Advisory",
   "seo.valuation.description":
-    "Find out what your business is worth with Lealia's free preliminary valuation report. Market multiples & DCF methodology, 100% confidential for Iberian SMEs.",
+    "Find out what your business is worth with Lealia's free, 100% confidential preliminary report: an indicative value range based on market multiples. Full report with DCF.",
   "seo.privacy.title": "Privacy Policy | Lealia Advisory Partners",
   "seo.privacy.description":
     "Lealia Advisory Partners privacy policy: how we collect, use, retain and protect your personal information, and how you can exercise your data protection rights.",
@@ -58,7 +58,7 @@ export const en = {
   "home.services.subheading": "Four disciplines. One conviction: the right counsel changes the outcome.",
   "home.hero.tagline": "Advisory on selling, buying and valuing companies in Portugal and Spain.",
   "home.hero.ctaSell": "Sell your company",
-  "home.hero.ctaValuation": "Free preliminary report",
+  "home.hero.ctaValuation": "Value my company",
   "home.svc.sellside": "M&A Sell-side",
   "home.svc.sellside.tag": "Selling a company",
   "home.svc.sellside.desc": "We guide the sale of your company, from valuation to closing.",
@@ -78,9 +78,9 @@ export const en = {
   "values.title": "Our Foundation",
   "values.integrity": "Tailored Solutions",
   "values.integrity.desc": "We provided tailored financial advisory for each client and every transaction.",
-  "values.excellence": "Industry Knowledge",
+  "values.excellence": "Sector Analysis",
   "values.excellence.desc":
-    "Market-focused, sector-deep advisory identifying transaction value, risks, and opportunities.",
+    "Market-focused advisory, with sector analysis on every mandate to identify value, risks and opportunities.",
   "values.partnership": "Network",
   "values.partnership.desc": "Iberian–European network connecting you with the right counterparts.",
   "values.innovation": "Dedicated Team",
@@ -90,7 +90,7 @@ export const en = {
   // Team Preview
   "team.title": "Our Team",
   "team.subtitle":
-    "Our founders and MP's are experienced professionals with deep M&A and financial expertise who have successfully led 50+ transactions, worth over €300m, over the entire M&A lifecycle. ",
+    "Our founders and MP's are experienced professionals with deep M&A and financial expertise who have successfully led 50+ transactions, worth over €400m, over the entire M&A lifecycle. ",
   "team.cta": "Meet Our Team",
 
   // Services Overview
@@ -215,17 +215,17 @@ export const en = {
   // About Page
   "about.title": "About Lealia",
   "about.intro":
-    "Lealia Advisory Partners is an independent financial advisory firm focused on SMEs and lower mid-market firms in Iberia. We specialize in M&A and complementary corporate finance services across industries. With deep industry expertise and a client-centric approach, we deliver exceptional results that create lasting value for our clients.",
+    "Lealia Advisory Partners is an independent financial advisory firm focused on SMEs and lower mid-market firms in Iberia. We specialize in M&A and complementary corporate finance services across industries. With in-depth market knowledge and a client-centric approach, we deliver solutions that create lasting value for our clients.",
   "about.whyus.title": "Why Lealia?",
   "about.whyus.rigor": "Rigour in execution",
   "about.whyus.rigor.desc": "From the teaser to the financial model, every document is prepared and reviewed by the partners. We test the numbers before they reach an investor, so due diligence brings no surprises.",
   "about.whyus.rigor.proof": "Partner review on every document",
   "about.whyus.partners": "Partners from start to finish",
   "about.whyus.partners.desc": "The people you meet in the first meeting are the ones at the table at closing. Your deal is never handed to a junior team halfway through.",
-  "about.whyus.partners.proof": "50+ transactions and €300M+ in the partners' track record",
+  "about.whyus.partners.proof": "50+ transactions and €400M+ in the partners' track record",
   "about.whyus.confidential": "Confidentiality",
-  "about.whyus.confidential.desc": "No investor sees any information before signing a confidentiality agreement. Every contact goes through Lealia, and nothing is sent out without your approval.",
-  "about.whyus.confidential.proof": "NDA · contacts only via Lealia · materials approved by you",
+  "about.whyus.confidential.desc": "No investor receives detailed information before signing a confidentiality agreement. Every contact goes through Lealia, and the teaser circulates without revealing the company's name.",
+  "about.whyus.confidential.proof": "NDA · contacts only via Lealia · anonymous teaser",
   "about.whyus.network": "Investor network",
   "about.whyus.network.desc": "Before going to market, we map the sector and the most relevant buyers: investment funds, private equity and corporates in Portugal, Spain and across Europe.",
   "about.whyus.network.proof": "Partners' track record across 11 countries",
@@ -242,14 +242,14 @@ export const en = {
   "about.story.p1":
     "Lealia Advisory Partners was created to provide high-quality strategic advice and partner-led execution, with a strong focus on M&A and corporate finance transactions in the Iberian SME and lower mid-market segment across all industries. We offer end-to-end support, always aligned with our clients’ short and long-term objectives.",
   "about.story.p2":
-    "Our founders and Managing Partners bring extensive experience, having worked directly with private equity–backed and family-owned businesses with a strong appetite for M&A. Over their careers, they have been involved in more than 50 transactions, worth over €300m, from origination through to closing, working closely with multiple stakeholders at each stage of the process.",
+    "Our founders and Managing Partners bring extensive experience, having worked directly with private equity–backed and family-owned businesses with a strong appetite for M&A. Over their careers, they have been involved in more than 50 transactions, worth over €400m, from origination through to closing, working closely with multiple stakeholders at each stage of the process.",
   "about.story.p3":
     "Looking ahead, our ambition is to become the trusted long-term partner for entrepreneurs, families and investors navigating strategic decisions in the Iberian market. We are building Lealia on a simple principle: independent, conflict-free advice, rigorous analysis and a genuinely collaborative approach, so that every mandate is treated as a long-term relationship rather than a one-off transaction.",
 
   // Team Page
   "teampage.title": "Meet Our Team",
   "teampage.intro":
-    "Our team combines deep industry expertise, analytical rigor, and a genuine commitment to client success. Our founders and managing partners have a hands-on approach to consulting and take their experience in M&A advisory, strategy consulting, and operational improvement to every engagement.",
+    "Our team combines market knowledge, analytical rigor, and a genuine commitment to client success. Our founders and managing partners have a hands-on approach to consulting and take their experience in M&A advisory, strategy consulting, and operational improvement to every engagement.",
   "teampage.role": "Managing Partner",
   "teampage.bio1.p1":
     "Ricardo is an M&A professional with around 10 years of experience leading cross-border transactions across Europe.",
@@ -281,7 +281,7 @@ export const en = {
   "servicespage.overview.p1":
     "At Lealia Advisory Partners, we offer comprehensive advisory services designed to help businesses navigate complex transactions, optimize performance, and achieve strategic growth objectives.",
   "servicespage.overview.p2":
-    "Our expertise spans the full spectrum of M&A advisory, from buy-side and sell-side transactions to performance improvement, modeling and feasibility studies. We combine deep industry knowledge with rigorous analytical capabilities to deliver optimal returns to our clients.",
+    "Our expertise spans the full spectrum of M&A advisory, from buy-side and sell-side transactions to performance improvement, modeling and feasibility studies. We combine analysis of each sector with analytical rigour to maximise the value created for our clients.",
   "servicespage.overview.p3":
     "Each engagement is tailored to your unique needs, ensuring that our strategies align with your business objectives and create lasting value.",
   "servicespage.buyside.title": "M&A Buy-Side Advisory",

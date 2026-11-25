@@ -77,7 +77,7 @@ const pt: SellSideCopy = {
     {
       figures: [
         { n: 50, post: "+", caption: "transações" },
-        { n: 300, post: " M€+", caption: "transacionados" },
+        { n: 400, post: " M€+", caption: "transacionados" },
       ],
       label: "pelos nossos sócios",
     },
@@ -136,7 +136,6 @@ const pt: SellSideCopy = {
           text: "o documento completo, com a história da empresa, os números, os pontos fortes e o potencial, entregue só a quem assinou o NDA.",
         },
       ],
-      emphasis: "Nenhum documento sai sem a sua aprovação.",
       receives: ["Avaliação", "Teaser", "Memorando de informação"],
       callout:
         "Se ainda há margem para melhorar os resultados antes de vender, podemos começar por aí: reforçar a rentabilidade e o reporting antes do processo ajuda a posicionar a empresa e a maximizar o valor na venda.",
@@ -183,12 +182,12 @@ const pt: SellSideCopy = {
   fees: {
     eyebrow: "Como somos pagos",
     title: "Os nossos honorários ficam definidos numa proposta, antes de começarmos.",
-    body: "Dependem da dimensão e da complexidade da operação. A remuneração principal é sempre um success fee: depende de a venda se concretizar e é paga à medida que o comprador lhe paga o preço.",
+    body: "Dependem da dimensão e da complexidade da operação. A remuneração principal é sempre um success fee: depende de a venda se concretizar.",
   },
   partners: {
     eyebrow: "Quem conduz o seu processo",
     title: "Os sócios acompanham o processo do início ao fim.",
-    body: "Antes da Lealia, os nossos sócios lideraram mais de 50 transações, com mais de 300 M€ transacionados, para empresas detidas por fundos de private equity e grupos familiares, da originação ao fecho.",
+    body: "Antes da Lealia, os nossos sócios lideraram mais de 50 transações, com mais de 400 M€ transacionados, para empresas detidas por fundos de private equity e grupos familiares, da originação ao fecho.",
     cta: "Conhecer a equipa",
   },
   faq: {
@@ -240,7 +239,7 @@ const pt: SellSideCopy = {
   final: {
     title: "O primeiro passo não o compromete a nada.",
     body: "Comece por saber quanto vale a sua empresa, ou fale diretamente com um dos sócios.",
-    ctaValuation: "Pedir o relatório preliminar gratuito",
+    ctaValuation: "Avaliar a minha empresa",
     ctaPartner: "Marcar conversa com um sócio",
   },
 };
@@ -264,7 +263,7 @@ const en: SellSideCopy = {
     {
       figures: [
         { n: 50, post: "+", caption: "transactions" },
-        { pre: "€", n: 300, post: "m+", caption: "transacted" },
+        { pre: "€", n: 400, post: "m+", caption: "transacted" },
       ],
       label: "by our partners",
     },
@@ -323,7 +322,6 @@ const en: SellSideCopy = {
           text: "the full document, with the company’s history, figures, strengths and potential, shared only with those who have signed the NDA.",
         },
       ],
-      emphasis: "No document goes out without your approval.",
       receives: ["Valuation", "Teaser", "Information memorandum"],
       callout:
         "If there is still room to improve results before selling, we can start there: strengthening profitability and reporting ahead of the process helps position the company and maximize value at sale.",
@@ -370,12 +368,12 @@ const en: SellSideCopy = {
   fees: {
     eyebrow: "How we are paid",
     title: "Our fees are set out in a proposal before we begin.",
-    body: "They depend on the size and complexity of the transaction. The main component is always a success fee: it depends on the sale going through and is paid as the buyer pays you the price.",
+    body: "They depend on the size and complexity of the transaction. The main component is always a success fee: it depends on the sale going through.",
   },
   partners: {
     eyebrow: "Who runs your process",
     title: "The partners are with you from start to finish.",
-    body: "Before Lealia, our partners led more than 50 transactions, with over €300m transacted, for companies owned by private equity funds and family groups, from origination to closing.",
+    body: "Before Lealia, our partners led more than 50 transactions, with over €400m transacted, for companies owned by private equity funds and family groups, from origination to closing.",
     cta: "Meet the team",
   },
   faq: {
@@ -427,7 +425,7 @@ const en: SellSideCopy = {
   final: {
     title: "The first step commits you to nothing.",
     body: "Start by finding out what your company is worth, or talk directly to one of the partners.",
-    ctaValuation: "Request the free preliminary report",
+    ctaValuation: "Value my company",
     ctaPartner: "Book a call with a partner",
   },
 };
@@ -451,7 +449,7 @@ const es: SellSideCopy = {
     {
       figures: [
         { n: 50, post: "+", caption: "transacciones" },
-        { n: 300, post: " M€+", caption: "transaccionados" },
+        { n: 400, post: " M€+", caption: "transaccionados" },
       ],
       label: "por nuestros socios",
     },
@@ -510,7 +508,6 @@ const es: SellSideCopy = {
           text: "el documento completo, con la historia de la empresa, las cifras, los puntos fuertes y el potencial, que solo se entrega a quien ha firmado el NDA.",
         },
       ],
-      emphasis: "Ningún documento sale sin su aprobación.",
       receives: ["Valoración", "Teaser", "Memorando informativo"],
       callout:
         "Si todavía hay margen para mejorar los resultados antes de vender, podemos empezar por ahí: reforzar la rentabilidad y el reporting antes del proceso ayuda a posicionar la empresa y a maximizar el valor en la venta.",
@@ -557,12 +554,12 @@ const es: SellSideCopy = {
   fees: {
     eyebrow: "Cómo cobramos",
     title: "Nuestros honorarios quedan definidos en una propuesta, antes de empezar.",
-    body: "Dependen del tamaño y la complejidad de la operación. La remuneración principal es siempre un success fee: depende de que la venta se materialice y se paga a medida que el comprador le paga el precio.",
+    body: "Dependen del tamaño y la complejidad de la operación. La remuneración principal es siempre un success fee: depende de que la venta se materialice.",
   },
   partners: {
     eyebrow: "Quién dirige su proceso",
     title: "Los socios acompañan el proceso de principio a fin.",
-    body: "Antes de Lealia, nuestros socios lideraron más de 50 transacciones, con más de 300 M€ transaccionados, para empresas participadas por fondos de private equity y grupos familiares, desde la originación hasta el cierre.",
+    body: "Antes de Lealia, nuestros socios lideraron más de 50 transacciones, con más de 400 M€ transaccionados, para empresas participadas por fondos de private equity y grupos familiares, desde la originación hasta el cierre.",
     cta: "Conocer al equipo",
   },
   faq: {
@@ -614,7 +611,7 @@ const es: SellSideCopy = {
   final: {
     title: "El primer paso no le compromete a nada.",
     body: "Empiece por saber cuánto vale su empresa, o hable directamente con uno de los socios.",
-    ctaValuation: "Solicitar el informe preliminar gratuito",
+    ctaValuation: "Valorar mi empresa",
     ctaPartner: "Reservar una conversación con un socio",
   },
 };

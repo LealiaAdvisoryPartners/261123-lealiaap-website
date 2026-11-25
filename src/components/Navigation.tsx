@@ -61,6 +61,16 @@ const Navigation = () => {
 
   useEffect(() => clearCloseTimer, [clearCloseTimer]);
 
+  // Menu móvel: Esc fecha-o (acessibilidade de teclado).
+  useEffect(() => {
+    if (!isOpen) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setIsOpen(false);
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [isOpen]);
+
   const openOnHover = () => {
     clearCloseTimer();
     setServicesOpen(true);

@@ -81,7 +81,7 @@ export function safePageFields(pathname: string, origin: string, referrer: strin
   };
 }
 
-const SAFE_TEXT = /^[a-z0-9_\-]{1,40}$/i;
+const SAFE_TEXT = /^[a-z0-9_-]{1,40}$/i;
 
 export function sanitizeParams(event: TrackEvent, p: EventParams): Record<string, unknown> {
   const out: Record<string, unknown> = {};

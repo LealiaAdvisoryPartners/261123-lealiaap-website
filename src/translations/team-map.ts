@@ -32,7 +32,7 @@ export type TeamMapCopy = {
 const pt: TeamMapCopy = {
   eyebrow: "Onde já trabalhámos",
   title: "Transações em 11 países.",
-  body: "Antes da Lealia, os nossos sócios lideraram mais de 50 transações, com mais de 300 M€ transacionados, em 11 países da Europa e das Américas.",
+  body: "Antes da Lealia, os nossos sócios lideraram mais de 50 transações, com mais de 400 M€ transacionados, em 11 países da Europa e das Américas.",
   mapLabel: "Países onde os sócios conduziram transações",
   hq: "Lisboa · sede",
   countries: [
@@ -53,7 +53,7 @@ const pt: TeamMapCopy = {
 const en: TeamMapCopy = {
   eyebrow: "Where we have worked",
   title: "Transactions in 11 countries.",
-  body: "Before Lealia, our partners led more than 50 transactions, with over €300m transacted, across 11 countries in Europe and the Americas.",
+  body: "Before Lealia, our partners led more than 50 transactions, with over €400m transacted, across 11 countries in Europe and the Americas.",
   mapLabel: "Countries where our partners have led transactions",
   hq: "Lisbon · HQ",
   countries: [
@@ -74,7 +74,7 @@ const en: TeamMapCopy = {
 const es: TeamMapCopy = {
   eyebrow: "Dónde hemos trabajado",
   title: "Transacciones en 11 países.",
-  body: "Antes de Lealia, nuestros socios lideraron más de 50 transacciones, con más de 300 M€ transaccionados, en 11 países de Europa y América.",
+  body: "Antes de Lealia, nuestros socios lideraron más de 50 transacciones, con más de 400 M€ transaccionados, en 11 países de Europa y América.",
   mapLabel: "Países donde nuestros socios han liderado transacciones",
   hq: "Lisboa · sede central",
   countries: [

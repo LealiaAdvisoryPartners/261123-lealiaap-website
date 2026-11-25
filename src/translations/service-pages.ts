@@ -75,7 +75,7 @@ const pt: ServicePagesCopy = {
       steps: {
         eyebrow: "O processo",
         title: "Cinco passos, da estratégia ao fecho",
-        duration: "Duração prevista: 3 a 6 meses",
+        duration: "Duração prevista: 3 a 9 meses",
         items: [
           {
             title: "Estratégia e critérios de investimento",
@@ -302,7 +302,7 @@ const pt: ServicePagesCopy = {
   valuation: {
     nav: "Avaliação",
     title: "Avaliação de Empresas",
-    desc: "Avaliações independentes de empresas, unidades de negócio e ativos individuais. A metodologia é escolhida caso a caso (por exemplo, fluxos de caixa descontados, múltiplos de mercado e transações comparáveis), com análise dos drivers de valor e análise de cenários e de sensibilidade. Servem processos de M&A, reorganizações societárias, entradas e saídas de acionistas, planos de incentivos ou litígios.",
+    desc: "Avaliações independentes de empresas, unidades de negócio e ativos individuais. A metodologia é escolhida caso a caso (por exemplo, fluxos de caixa descontados, múltiplos de mercado e transações comparáveis), com análise dos drivers de valor e análise de cenários e de sensibilidade. Servem processos de M&A, reorganizações societárias, entradas e saídas de acionistas ou planos de incentivos.",
     items: [
       { tag: "Online", title: "Relatório preliminar gratuito", text: "Um intervalo de valor indicativo, enviado em menos de 3 dias úteis." },
       { tag: "Online", title: "Relatório completo", text: "Equity bridge, DCF, sensibilidades, drivers e riscos." },
@@ -333,7 +333,7 @@ const en: ServicePagesCopy = {
       steps: {
         eyebrow: "The process",
         title: "Five steps, from strategy to closing",
-        duration: "Expected timeline: 3 to 6 months",
+        duration: "Expected timeline: 3 to 9 months",
         items: [
           {
             title: "Strategy and investment criteria",
@@ -560,7 +560,7 @@ const en: ServicePagesCopy = {
   valuation: {
     nav: "Valuation",
     title: "Company Valuation",
-    desc: "Independent valuations of companies, business units and individual assets. The methodology is chosen case by case (for example, discounted cash flow, market multiples and comparable transactions), with value-driver analysis and scenario and sensitivity analysis. They support M&A processes, corporate reorganisations, shareholder entries and exits, incentive schemes or litigation.",
+    desc: "Independent valuations of companies, business units and individual assets. The methodology is chosen case by case (for example, discounted cash flow, market multiples and comparable transactions), with value-driver analysis and scenario and sensitivity analysis. They support M&A processes, corporate reorganisations, shareholder entries and exits or incentive schemes.",
     items: [
       { tag: "Online", title: "Free preliminary report", text: "An indicative value range, sent in under 3 business days." },
       { tag: "Online", title: "Full report", text: "Equity bridge, DCF, sensitivities, drivers and risks." },
@@ -591,7 +591,7 @@ const es: ServicePagesCopy = {
       steps: {
         eyebrow: "El proceso",
         title: "Cinco pasos, de la estrategia al cierre",
-        duration: "Duración prevista: de 3 a 6 meses",
+        duration: "Duración prevista: de 3 a 9 meses",
         items: [
           {
             title: "Estrategia y criterios de inversión",
@@ -818,7 +818,7 @@ const es: ServicePagesCopy = {
   valuation: {
     nav: "Valoración",
     title: "Valoración de Empresas",
-    desc: "Valoraciones independientes de empresas, unidades de negocio y activos individuales. La metodología se elige caso a caso (por ejemplo, descuento de flujos de caja, múltiplos de mercado y transacciones comparables), con análisis de los drivers de valor y análisis de escenarios y de sensibilidad. Sirven para procesos de M&A, reorganizaciones societarias, entradas y salidas de accionistas, planes de incentivos o litigios.",
+    desc: "Valoraciones independientes de empresas, unidades de negocio y activos individuales. La metodología se elige caso a caso (por ejemplo, descuento de flujos de caja, múltiplos de mercado y transacciones comparables), con análisis de los drivers de valor y análisis de escenarios y de sensibilidad. Sirven para procesos de M&A, reorganizaciones societarias, entradas y salidas de accionistas o planes de incentivos.",
     items: [
       { tag: "Online", title: "Informe preliminar gratuito", text: "Un rango de valor indicativo, enviado en menos de 3 días hábiles." },
       { tag: "Online", title: "Informe completo", text: "Equity bridge, DCF, sensibilidades, drivers y riesgos." },

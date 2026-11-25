@@ -14,7 +14,7 @@ export const pt = {
     "Quer vender a sua empresa? Conduzimos todo o processo, da avaliação ao fecho, com os sócios em cada passo e total confidencialidade. Tipicamente 4 a 9 meses.",
   "seo.buy-side.title": "Assessoria em Aquisições (M&A Buy-side) | Lealia Advisory",
   "seo.buy-side.description":
-    "Apoio na estratégia de aquisições, identificação e análise de alvos, estruturação, NBO/LOI, due diligence e documentação. Duração prevista de 3 a 6 meses.",
+    "Apoio na estratégia de aquisições, identificação e análise de alvos, estruturação, NBO/LOI, due diligence e documentação. Duração prevista de 3 a 9 meses.",
   "seo.corporate-finance.title": "Corporate Finance: Planos de Negócio e Estudos de Viabilidade | Lealia",
   "seo.corporate-finance.description":
     "Planos de negócio integrados com cenários, estudos de viabilidade com recomendação go/no-go e apoio financeiro ad hoc, para a empresa atual ou novos projetos.",
@@ -23,10 +23,10 @@ export const pt = {
     "Diagnóstico, estratégia, implementação e monitorização para aumentar a rentabilidade e a geração de caixa, como projeto autónomo ou preparação para uma venda.",
   "seo.team.title": "Equipa | Lealia Advisory Partners",
   "seo.team.description":
-    "Conheça os Managing Partners da Lealia Advisory Partners, profissionais com experiência em M&A, mais de 50 transações concluídas e mais de 300 M€ transacionados em Portugal, Espanha e Europa.",
+    "Conheça os Managing Partners da Lealia Advisory Partners, profissionais com experiência em M&A, mais de 50 transações concluídas e mais de 400 M€ transacionados em Portugal, Espanha e Europa.",
   "seo.valuation.title": "Avaliação de Empresas | Relatório Preliminar Gratuito para PMEs | Lealia",
   "seo.valuation.description":
-    "Calcule quanto vale a sua empresa com o relatório preliminar gratuito da Lealia. Metodologia de múltiplos de mercado e DCF, confidencial e rigorosa para PMEs.",
+    "Saiba quanto vale a sua empresa com o relatório preliminar gratuito e confidencial da Lealia: um intervalo de valor indicativo por múltiplos de mercado. Relatório completo com DCF.",
   "seo.privacy.title": "Política de Privacidade | Lealia Advisory Partners",
   "seo.privacy.description":
     "Política de privacidade da Lealia Advisory Partners: como recolhemos, utilizamos e protegemos os seus dados pessoais, e como pode exercer os seus direitos.",
@@ -57,7 +57,7 @@ export const pt = {
   "home.services.subheading": "Quatro modalidades. Uma convicção: o aconselhamento certo altera o resultado.",
   "home.hero.tagline": "Assessoria na venda, compra e avaliação de empresas em Portugal e Espanha.",
   "home.hero.ctaSell": "Vender a sua empresa",
-  "home.hero.ctaValuation": "Relatório preliminar gratuito",
+  "home.hero.ctaValuation": "Avaliar a minha empresa",
   "home.svc.sellside": "M&A Sell-side",
   "home.svc.sellside.tag": "Venda de empresas",
   "home.svc.sellside.desc": "Acompanhamos a venda da sua empresa, da avaliação ao fecho.",
@@ -77,9 +77,9 @@ export const pt = {
   "values.title": "A Nossa Base",
   "values.integrity": "Soluções Personalizadas",
   "values.integrity.desc": "Prestamos assessoria financeira personalizada para cada cliente e transação.",
-  "values.excellence": "Conhecimento Setorial",
+  "values.excellence": "Análise Setorial",
   "values.excellence.desc":
-    "Assessoria focada no mercado e com profundo conhecimento setorial para identificar valor, riscos e oportunidades em cada transação.",
+    "Assessoria focada no mercado, com uma análise do setor em cada mandato para identificar valor, riscos e oportunidades.",
   "values.partnership": "Rede",
   "values.partnership.desc": "Rede ibérica-europeia ligando-o aos parceiros certos.",
   "values.innovation": "Equipa Dedicada",
@@ -90,7 +90,7 @@ export const pt = {
   // Pré-visualização da Equipa
   "team.title": "A Equipa",
   "team.subtitle":
-    "Os nossos fundadores e managing partners são profissionais experientes com profundo conhecimento em M&A e finanças, tendo liderado mais de 50 transações, com mais de 300 M€ transacionados, em todas as fases do ciclo de M&A.",
+    "Os nossos fundadores e managing partners são profissionais experientes com profundo conhecimento em M&A e finanças, tendo liderado mais de 50 transações, com mais de 400 M€ transacionados, em todas as fases do ciclo de M&A.",
   "team.cta": "Conheça a Equipa",
 
   // Visão Geral dos Serviços
@@ -223,10 +223,10 @@ export const pt = {
   "about.whyus.rigor.proof": "Revisão dos sócios em cada documento",
   "about.whyus.partners": "Sócios do início ao fim",
   "about.whyus.partners.desc": "Quem o recebe na primeira reunião é quem se senta à mesa no fecho. O processo não passa para uma equipa júnior a meio.",
-  "about.whyus.partners.proof": "Mais de 50 transações e mais de 300 M€ no percurso dos sócios",
+  "about.whyus.partners.proof": "Mais de 50 transações e mais de 400 M€ no percurso dos sócios",
   "about.whyus.confidential": "Confidencialidade",
-  "about.whyus.confidential.desc": "Nenhum investidor recebe informação sem assinar antes um acordo de confidencialidade. Os contactos passam todos pela Lealia e nenhum material sai sem a sua aprovação.",
-  "about.whyus.confidential.proof": "NDA · contactos só via Lealia · materiais aprovados por si",
+  "about.whyus.confidential.desc": "Nenhum investidor recebe informação detalhada sem assinar antes um acordo de confidencialidade. Os contactos passam todos pela Lealia e o teaser circula sem revelar o nome da empresa.",
+  "about.whyus.confidential.proof": "NDA · contactos só via Lealia · teaser anónimo",
   "about.whyus.network": "Rede de investidores",
   "about.whyus.network.desc": "Antes de ir ao mercado, mapeamos o setor e os compradores mais relevantes: fundos de investimento, private equity e empresas, em Portugal, Espanha e no resto da Europa.",
   "about.whyus.network.proof": "Percurso dos sócios em 11 países",
@@ -243,14 +243,14 @@ export const pt = {
   "about.story.p1":
     "A Lealia Advisory Partners nasceu com o propósito de prestar assessoria estratégica de elevada qualidade, com execução liderada diretamente pelos sócios. O nosso foco está em operações de M&A e corporate finance no segmento de PMEs e lower mid-market ibérico, abrangendo diversos setores de atividade e garantindo um acompanhamento integral ao longo de todo o processo.",
   "about.story.p2":
-    "Os fundadores e Managing Partners da Lealia possuem uma vasta experiência profissional, tendo trabalhado de perto com empresas participadas por private equity e com grupos familiares com forte ambição de crescimento através de M&A. Ao longo das suas carreiras, estiveram envolvidos em mais de 50 transações, com mais de 300 M€ transacionados, desde a originação até ao fecho, colaborando com múltiplas partes em todas as fases do processo.",
+    "Os fundadores e Managing Partners da Lealia possuem uma vasta experiência profissional, tendo trabalhado de perto com empresas participadas por private equity e com grupos familiares com forte ambição de crescimento através de M&A. Ao longo das suas carreiras, estiveram envolvidos em mais de 50 transações, com mais de 400 M€ transacionados, desde a originação até ao fecho, colaborando com múltiplas partes em todas as fases do processo.",
   "about.story.p3":
     "O nosso objetivo é sermos um parceiro de confiança para empresários, famílias e investidores nas suas decisões estratégicas no mercado ibérico. A Lealia foi construída com base em princípios claros: independência, ausência de conflitos de interesse, rigor analítico e uma abordagem verdadeiramente colaborativa, encarando cada mandato como uma relação de longo prazo e não como uma transação isolada.",
 
   // Página da Equipa
   "teampage.title": "Equipa",
   "teampage.intro":
-    "A nossa equipa combina profundo conhecimento setorial, rigor analítico e um compromisso genuíno com o sucesso dos nossos clientes. Os nossos fundadores e Managing Partners adotam uma abordagem prática e próxima em todos os mandatos, colocando ao serviço de cada projeto a sua experiência em assessoria de M&A, consultoria estratégica e eficiência operacional.",
+    "A nossa equipa combina conhecimento de mercado, rigor analítico e um compromisso genuíno com o sucesso dos nossos clientes. Os nossos fundadores e Managing Partners adotam uma abordagem prática e próxima em todos os mandatos, colocando ao serviço de cada projeto a sua experiência em assessoria de M&A, consultoria estratégica e eficiência operacional.",
   "teampage.role": "Managing Partner",
   "teampage.bio1.p1":
     "Profissional de M&A com cerca de 10 anos de experiência a liderar transações transfronteiriças na Europa.",
@@ -282,7 +282,7 @@ export const pt = {
   "servicespage.overview.p1":
     "Na Lealia Advisory Partners prestamos serviços de assessoria abrangentes, apoiando empresas na navegação de processos complexos, otimização de desempenho e concretização de objetivos estratégicos de crescimento.",
   "servicespage.overview.p2":
-    "A nossa atuação cobre todo o espectro de M&A e corporate finance, desde operações de compra e venda até iniciativas de melhoria de performance, modelização financeira e estudos de viabilidade. Combinamos profundo conhecimento setorial com rigor analítico para maximizar o valor criado para os nossos clientes.",
+    "A nossa atuação cobre todo o espectro de M&A e corporate finance, desde operações de compra e venda até iniciativas de melhoria de performance, modelização financeira e estudos de viabilidade. Combinamos a análise de cada setor com rigor analítico para maximizar o valor criado para os nossos clientes.",
   "servicespage.overview.p3":
     "Cada projeto é adaptado às suas necessidades, garantindo que a nossa estratégia está alinhada com os objetivos do negócio e contribuindo para valor duradouro.",
   "servicespage.buyside.title": "Assessoria em Aquisições (Buy-Side)",

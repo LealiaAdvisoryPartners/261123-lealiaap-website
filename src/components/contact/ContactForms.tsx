@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { CalendarClock, MessageSquare } from "lucide-react";
+import { CalendarClock, Mail, MessageSquare, Phone } from "lucide-react";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { contactCopy } from "@/translations/contact";
 import MessageForm from "./MessageForm";
@@ -39,16 +39,15 @@ function ContactCard({
 export function ContactDetails({ className = "" }: { className?: string }) {
   return (
     <div
-      className={`flex flex-col gap-2 text-sm text-muted-foreground sm:flex-row sm:gap-6 ${className}`}
-      style={{ letterSpacing: "0.12em" }}
+      className={`flex flex-col gap-3 text-base font-semibold text-primary sm:flex-row sm:gap-8 ${className}`}
+      style={{ letterSpacing: "0.08em" }}
     >
-      <a href="mailto:geral@lealiaap.com" className="link-underline transition-colors hover:text-accent">
+      <a href="mailto:geral@lealiaap.com" className="inline-flex items-center gap-2.5 link-underline transition-colors hover:text-accent">
+        <Mail aria-hidden className="h-4 w-4 text-accent" />
         GERAL@LEALIAAP.COM
       </a>
-      <span aria-hidden className="hidden text-border sm:inline">
-        ·
-      </span>
-      <a href="tel:+351929326311" className="link-underline transition-colors hover:text-accent">
+      <a href="tel:+351929326311" className="inline-flex items-center gap-2.5 link-underline transition-colors hover:text-accent">
+        <Phone aria-hidden className="h-4 w-4 text-accent" />
         +351 929 326 311
       </a>
     </div>

@@ -27,7 +27,7 @@ export const SplitText = ({
   highlightLast,
 }: SplitTextProps) => {
   const words = children.split(" ");
-  const Tag = motion[as] as any;
+  const Tag = motion[as] as typeof motion.h1;
 
   const isHighlighted = (idx: number) =>
     !!highlightLast && idx >= words.length - highlightLast;
