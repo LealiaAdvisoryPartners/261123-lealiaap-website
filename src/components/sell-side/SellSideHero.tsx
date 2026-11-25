@@ -122,12 +122,13 @@ export const SellSideHero = ({ copy, valuationPath, meetingPath, journey, goTo }
             {stats.map((stat, i) => (
               <div key={i} className="flex flex-col-reverse gap-3 py-8 md:px-8 first:md:pl-0 last:md:pr-0">
                 <dt className="text-sm font-body font-light text-muted-foreground leading-relaxed max-w-xs">{stat.label}</dt>
-                <dd className="flex items-end gap-6">
+                {/* flex-wrap: em tablet (3 colunas estreitas) os dois números do track record passam para baixo em vez de sair do ecrã */}
+                <dd className="flex flex-wrap items-end gap-x-6 gap-y-5">
                   {stat.figures.map((f, k) => (
                     <span key={k} className="flex flex-col">
                       <StatFigure
                         figure={f}
-                        className="font-heading font-light text-primary text-5xl md:text-[3.25rem] leading-none tracking-tight"
+                        className="font-heading font-light text-primary text-5xl md:text-[2.75rem] lg:text-[3.25rem] leading-none tracking-tight"
                       />
                       {f.caption && (
                         <span className="mt-2 text-[11px] uppercase tracking-[0.2em] text-accent font-medium">{f.caption}</span>
