@@ -8,25 +8,25 @@ export const en = {
     "Learn about Lealia Advisory Partners, an independent financial advisory firm focused on M&A and corporate finance for SMEs and lower mid-market firms in Iberia.",
   "seo.services.title": "M&A & Corporate Finance Services | Lealia Advisory",
   "seo.services.description":
-    "Buy-side and sell-side M&A advisory, performance improvement, financial modeling and valuations for SMEs and lower mid-market companies across Portugal & Spain.",
+    "Buy-side and sell-side M&A, performance improvement, financial modelling and valuations for SMEs and lower mid-market companies in Portugal and Spain.",
   "seo.sell-side.title": "Sell a Company in Portugal & Spain, Step by Step | Lealia",
   "seo.sell-side.description":
-    "Thinking of selling your company? We run the whole sale process, from valuation to closing, with partners at every step and full confidentiality. Typically 4 to 9 months.",
+    "Thinking of selling your company? We run the full sale, from valuation to closing, with partners at every step and full confidentiality. Typically 4–9 months.",
   "seo.buy-side.title": "M&A Buy-side Advisory: Acquisitions in Iberia | Lealia",
   "seo.buy-side.description":
     "Support on acquisition strategy, target identification and analysis, deal structuring, NBO/LOI, due diligence and documentation. Expected timeline: 3 to 9 months.",
-  "seo.corporate-finance.title": "Corporate Finance: Business Plans & Feasibility Studies | Lealia",
+  "seo.corporate-finance.title": "Business Plans & Feasibility Studies | Lealia Advisory",
   "seo.corporate-finance.description":
     "Integrated business plans with scenarios, feasibility studies with a go/no-go recommendation and ad hoc financial support, for your current business or new projects.",
-  "seo.performance.title": "Performance Improvement: Profitability & Cash | Lealia Advisory",
+  "seo.performance.title": "Performance Improvement: Profitability & Cash | Lealia",
   "seo.performance.description":
     "Diagnosis, strategy, implementation and monitoring to improve profitability and cash generation, as a standalone project or as preparation for a sale.",
   "seo.team.title": "Our Team | Lealia Advisory Partners",
   "seo.team.description":
-    "Meet the Managing Partners of Lealia Advisory Partners, experienced M&A professionals who have completed more than 50 transactions, worth over €400m, in Portugal, Spain and Europe.",
-  "seo.valuation.title": "Company Valuation | Free Preliminary Report for SMEs | Lealia Advisory",
+    "Meet Lealia’s Managing Partners: more than 50 completed transactions, worth over €400m, in Portugal, Spain and across Europe.",
+  "seo.valuation.title": "Company Valuation for SMEs | Lealia Advisory",
   "seo.valuation.description":
-    "Find out what your business is worth with Lealia's free, 100% confidential preliminary report: an indicative value range based on market multiples. Full report with DCF.",
+    "Find out what your company is worth with a free, 100% confidential preliminary report: a value range based on market multiples. Full report with DCF.",
   "seo.privacy.title": "Privacy Policy | Lealia Advisory Partners",
   "seo.privacy.description":
     "Lealia Advisory Partners privacy policy: how we collect, use, retain and protect your personal information, and how you can exercise your data protection rights.",

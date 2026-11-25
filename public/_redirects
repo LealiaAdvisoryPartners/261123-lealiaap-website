@@ -27,6 +27,7 @@ https://www.lealiaadvisorypartners.pt/* https://www.lealiaap.com/pt/:splat 301!
 # Exclude static assets and API routes from language redirects (must come BEFORE language redirects)
 /favicon.ico  /favicon.ico  200
 /email-logo.png /email-logo.png 200
+/og-image.png /og-image.png 200
 /sample-report/*  /sample-report/:splat  200
 /robots.txt   /robots.txt   200
 # Chave IndexNow (validação na raiz)

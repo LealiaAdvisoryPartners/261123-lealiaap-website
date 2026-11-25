@@ -15,7 +15,7 @@ export const pt = {
   "seo.buy-side.title": "Assessoria em Aquisições (M&A Buy-side) | Lealia Advisory",
   "seo.buy-side.description":
     "Apoio na estratégia de aquisições, identificação e análise de alvos, estruturação, NBO/LOI, due diligence e documentação. Duração prevista de 3 a 9 meses.",
-  "seo.corporate-finance.title": "Corporate Finance: Planos de Negócio e Estudos de Viabilidade | Lealia",
+  "seo.corporate-finance.title": "Planos de Negócio e Estudos de Viabilidade | Lealia",
   "seo.corporate-finance.description":
     "Planos de negócio integrados com cenários, estudos de viabilidade com recomendação go/no-go e apoio financeiro ad hoc, para a empresa atual ou novos projetos.",
   "seo.performance.title": "Melhoria de Performance: Rentabilidade e Caixa | Lealia Advisory",
@@ -23,10 +23,10 @@ export const pt = {
     "Diagnóstico, estratégia, implementação e monitorização para aumentar a rentabilidade e a geração de caixa, como projeto autónomo ou preparação para uma venda.",
   "seo.team.title": "Equipa | Lealia Advisory Partners",
   "seo.team.description":
-    "Conheça os Managing Partners da Lealia Advisory Partners, profissionais com experiência em M&A, mais de 50 transações concluídas e mais de 400 M€ transacionados em Portugal, Espanha e Europa.",
-  "seo.valuation.title": "Avaliação de Empresas | Relatório Preliminar Gratuito para PMEs | Lealia",
+    "Conheça os Managing Partners da Lealia: mais de 50 transações concluídas e mais de 400 M€ transacionados em Portugal, Espanha e no resto da Europa.",
+  "seo.valuation.title": "Avaliação de Empresas para PMEs | Lealia Advisory",
   "seo.valuation.description":
-    "Saiba quanto vale a sua empresa com o relatório preliminar gratuito e confidencial da Lealia: um intervalo de valor indicativo por múltiplos de mercado. Relatório completo com DCF.",
+    "Saiba quanto vale a sua empresa com o relatório preliminar gratuito e confidencial: intervalo de valor por múltiplos de mercado. Relatório completo com DCF.",
   "seo.privacy.title": "Política de Privacidade | Lealia Advisory Partners",
   "seo.privacy.description":
     "Política de privacidade da Lealia Advisory Partners: como recolhemos, utilizamos e protegemos os seus dados pessoais, e como pode exercer os seus direitos.",

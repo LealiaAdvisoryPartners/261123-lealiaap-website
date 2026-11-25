@@ -4,8 +4,8 @@ import { LANGUAGES } from "@/lib/routing";
 import { TEAM, linkedinUrl, type TeamMember } from "@/lib/team";
 
 const BASE_URL = "https://www.lealiaap.com";
-const OG_IMAGE =
-  "https://storage.googleapis.com/gpt-engineer-file-uploads/gfBsJlrY8AVsnIsP11IQGqm68GY2/social-images/social-1770631896542-Lealia_AP_Business_Card.png";
+/** Imagem de partilha alojada no próprio site (public/og-image.png), 1024×585. */
+const OG_IMAGE = `${BASE_URL}/og-image.png`;
 
 const OG_LOCALE: Record<string, string> = { en: "en_US", pt: "pt_PT", es: "es_ES" };
 
@@ -251,8 +251,8 @@ const SEOHead = ({ slug = "" }: SEOHeadProps) => {
       <meta property="og:url" content={url} />
       <meta property="og:locale" content={OG_LOCALE[language] ?? "en_US"} />
       <meta property="og:image" content={OG_IMAGE} />
-      <meta property="og:image:width" content="1920" />
-      <meta property="og:image:height" content="1080" />
+      <meta property="og:image:width" content="1024" />
+      <meta property="og:image:height" content="585" />
 
       <meta name="twitter:card" content="summary_large_image" />
       <meta name="twitter:title" content={title} />

@@ -12,10 +12,10 @@ export const es = {
   "seo.sell-side.title": "Vender Empresa en España y Portugal: Paso a Paso | Lealia",
   "seo.sell-side.description":
     "¿Quiere vender su empresa? Llevamos todo el proceso, de la valoración al cierre, con los socios en cada paso y total confidencialidad. Normalmente de 4 a 9 meses.",
-  "seo.buy-side.title": "Asesoramiento en Adquisiciones (M&A Buy-side) | Lealia Advisory",
+  "seo.buy-side.title": "Asesoramiento en Adquisiciones (M&A Buy-side) | Lealia",
   "seo.buy-side.description":
     "Apoyo en la estrategia de adquisiciones, identificación y análisis de objetivos, estructuración, NBO/LOI, due diligence y documentación. De 3 a 9 meses.",
-  "seo.corporate-finance.title": "Corporate Finance: Business Plans y Estudios de Viabilidad | Lealia",
+  "seo.corporate-finance.title": "Business Plans y Estudios de Viabilidad | Lealia Advisory",
   "seo.corporate-finance.description":
     "Business plans integrados con escenarios, estudios de viabilidad con recomendación go/no-go y apoyo financiero ad hoc, para la empresa actual o nuevos proyectos.",
   "seo.performance.title": "Mejora del Desempeño: Rentabilidad y Caja | Lealia Advisory",
@@ -23,10 +23,10 @@ export const es = {
     "Diagnóstico, estrategia, implementación y seguimiento para mejorar la rentabilidad y la generación de caja, como proyecto independiente o preparación para una venta.",
   "seo.team.title": "Equipo | Lealia Advisory Partners",
   "seo.team.description":
-    "Conozca a los Managing Partners de Lealia Advisory Partners, profesionales con amplia experiencia en M&A, más de 50 transacciones y más de 400 M€ en valor transaccionado en España, Portugal y Europa.",
-  "seo.valuation.title": "Valoración de Empresas | Informe Preliminar Gratuito para PYMEs | Lealia",
+    "Conozca a los Managing Partners de Lealia: más de 50 transacciones y más de 400 M€ transaccionados en España, Portugal y el resto de Europa.",
+  "seo.valuation.title": "Valoración de Empresas para PYMEs | Lealia Advisory",
   "seo.valuation.description":
-    "Descubra cuánto vale su empresa con el informe preliminar gratuito y confidencial de Lealia: un rango de valor indicativo por múltiplos de mercado. Informe completo con DCF.",
+    "Descubra cuánto vale su empresa con un informe preliminar gratuito y confidencial: rango de valor por múltiplos de mercado. Informe completo con DCF.",
   "seo.privacy.title": "Política de Privacidad | Lealia Advisory Partners",
   "seo.privacy.description":
     "Política de privacidad de Lealia Advisory Partners: cómo recopilamos, utilizamos, conservamos y protegemos su información personal, y cómo ejercer sus derechos.",
