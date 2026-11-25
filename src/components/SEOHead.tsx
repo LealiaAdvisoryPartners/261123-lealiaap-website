@@ -29,7 +29,7 @@ const ORGANIZATION = {
   logo: `${BASE_URL}/email-logo.png`,
   image: OG_IMAGE,
   email: "geral@lealiaap.com",
-  telephone: "+351935882323",
+  telephone: "+351929326311",
   address: { "@type": "PostalAddress", addressCountry: "PT", addressLocality: "Lisbon" },
   areaServed: ["Portugal", "Spain", "Europe"],
   sameAs: ["https://www.linkedin.com/company/lealia-ap/"],

@@ -220,19 +220,28 @@ export const es = {
   "about.title": "Sobre Lealia",
   "about.intro":
     "Lealia Advisory Partners es una firma independiente de asesoramiento financiero especializada en pymes y empresas del lower mid-market en la Península Ibérica. Estamos especializados en M&A y en servicios complementarios de corporate finance en múltiples sectores. Con un profundo conocimiento del mercado y un enfoque centrado en el cliente, generamos resultados que crean valor sostenible a largo plazo.",
-  "about.whyus.title": "¿Por Qué Elegirnos?",
-  "about.whyus.expertise": "Soluciones a Medida",
-  "about.whyus.expertise.desc":
-    "Nuestro equipo ofrece soluciones de asesoramiento financiero adaptadas a cada cliente y a cada transacción, combinando análisis riguroso, conocimiento sectorial, experiencia práctica en M&A y una comunicación clara y transparente.",
-  "about.whyus.tailored": "Conocimiento Sectorial",
-  "about.whyus.tailored.desc":
-    "En Lealia combinamos un análisis de mercado exhaustivo con un profundo conocimiento sectorial, lo que nos permite identificar de forma ágil los principales generadores de valor, riesgos y oportunidades en cada operación. Cuando es necesario, colaboramos con socios especializados.",
-  "about.whyus.track": "Red",
-  "about.whyus.track.desc":
-    "Aprovechamos una red consolidada de relaciones con fondos de inversión, private equity, asesores locales y corporates en Iberia y Europa, apoyada por mapeos sectoriales detallados que facilitan el contacto con los interlocutores más relevantes tanto en procesos buy-side como sell-side.",
-  "about.whyus.client": "Equipo Dedicado",
-  "about.whyus.client.desc":
-    "Nos posicionamos como socios a largo plazo del éxito de nuestros clientes. Nuestras relaciones se basan en la confianza, la transparencia y la alineación total con los objetivos estratégicos, actuando de forma proactiva y con una clara orientación a resultados.",
+  "about.whyus.title": "¿Por qué Lealia?",
+  "about.whyus.rigor": "Rigor en la ejecución",
+  "about.whyus.rigor.desc": "Del teaser al modelo financiero, cada documento lo preparan y revisan los socios. Probamos los números antes de que lleguen a un inversor, para que la due diligence no traiga sorpresas.",
+  "about.whyus.rigor.proof": "Revisión de los socios en cada documento",
+  "about.whyus.partners": "Socios de principio a fin",
+  "about.whyus.partners.desc": "Quien le recibe en la primera reunión es quien se sienta a la mesa en el cierre. El proceso no pasa a un equipo júnior a mitad de camino.",
+  "about.whyus.partners.proof": "Más de 50 transacciones y más de 300 M€ en la trayectoria de los socios",
+  "about.whyus.confidential": "Confidencialidad",
+  "about.whyus.confidential.desc": "Ningún inversor recibe información sin firmar antes un acuerdo de confidencialidad. Todos los contactos pasan por Lealia y ningún material sale sin su aprobación.",
+  "about.whyus.confidential.proof": "NDA · contactos solo vía Lealia · materiales aprobados por usted",
+  "about.whyus.network": "Red de inversores",
+  "about.whyus.network.desc": "Antes de salir al mercado, mapeamos el sector y los compradores más relevantes: fondos de inversión, private equity y empresas, en Portugal, España y el resto de Europa.",
+  "about.whyus.network.proof": "Trayectoria de los socios en 11 países",
+  "about.moments.title": "Cuándo nos buscan",
+  "about.moments.intro": "Trabajamos con empresas de todos los sectores. La conversación suele empezar por una de estas situaciones:",
+  "about.moments.sell": "Quiero vender mi empresa o preparar la sucesión",
+  "about.moments.buy": "Quiero crecer comprando otra empresa",
+  "about.moments.invest": "Soy inversor y busco empresas en la Península Ibérica",
+  "about.moments.value": "Quiero saber cuánto vale mi empresa",
+  "about.moments.finance": "Necesito un plan de negocio, financiación o mejorar la rentabilidad",
+  "about.cta": "Hablemos de su empresa",
+  "about.cta.desc": "Una primera conversación con los socios, confidencial y sin compromiso.",
   "about.story.title": "Historia",
   "about.story.p1":
     "Lealia Advisory Partners nace con el objetivo de ofrecer asesoramiento estratégico de alta calidad y ejecución liderada directamente por los socios, con un fuerte foco en transacciones de M&A y corporate finance en el segmento de pymes y lower mid-market ibérico.",
@@ -240,7 +249,6 @@ export const es = {
     "Nuestros fundadores y Managing Partners cuentan con una amplia experiencia trabajando con empresas participadas por private equity y grupos familiares con una clara vocación de crecimiento vía M&A. A lo largo de sus trayectorias han participado en más de 50 transacciones, por más de 300 M€, desde la originación hasta el cierre.",
   "about.story.p3":
     "Nuestra ambición es convertirnos en el socio de referencia para empresarios, familias e inversores en la toma de decisiones estratégicas en el mercado ibérico, bajo principios de independencia, ausencia de conflictos, rigor analítico y una colaboración genuina a largo plazo.",
-  "about.servicesLink": "Ver Servicios",
 
   // Team Page
   "teampage.title": "Nuestro Equipo",
