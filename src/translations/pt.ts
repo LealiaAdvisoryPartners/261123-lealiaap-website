@@ -217,19 +217,34 @@ export const pt = {
   "about.title": "Sobre a Lealia",
   "about.intro":
     "A Lealia Advisory Partners é uma sociedade independente de assessoria financeira, especializada no apoio a PMEs e empresas do lower mid-market na Península Ibérica. Atuamos em operações de M&A e em serviços financeiros complementares, abrangendo diversos setores de atividade. Com profundo conhecimento do mercado e uma abordagem centrada no cliente, entregamos soluções que geram valor sustentável e resultados duradouros.",
+  "about.stats.1.value": "+[X]%",
+  "about.stats.1.label": "entre a primeira oferta e o preço final, em média",
+  "about.stats.2.value": "[X]",
+  "about.stats.2.label": "investidores contactados por processo, em média",
+  "about.stats.3.value": "[X] meses",
+  "about.stats.3.label": "do mandato à assinatura, em média",
   "about.whyus.title": "Porquê a Lealia?",
-  "about.whyus.expertise": "Soluções à Medida",
-  "about.whyus.expertise.desc":
-    "A nossa equipa desenvolve soluções de assessoria financeira adaptadas às especificidades de cada cliente e de cada transação. Combinamos análise rigorosa, experiência setorial, prática consolidada em M&A e comunicação clara e transparente, assegurando total alinhamento com os objetivos estratégicos dos nossos clientes.",
-  "about.whyus.tailored": "Conhecimento Setorial",
-  "about.whyus.tailored.desc":
-    "Na Lealia, aliamos uma análise aprofundada de mercado a um sólido conhecimento setorial em múltiplas indústrias, permitindo-nos identificar de forma eficiente os principais motores de valor, riscos e oportunidades em cada operação. Sempre que relevante, colaboramos com parceiros especializados para reforçar a qualidade da assessoria prestada.",
-  "about.whyus.track": "Rede de Contactos",
-  "about.whyus.track.desc":
-    "Dispomos de uma rede consolidada de relações com fundos de investimento, private equity, consultores especializados e empresas na Península Ibérica e na Europa. Esta rede é complementada por mapeamentos setoriais detalhados, facilitando o acesso e o envolvimento dos parceiros mais relevantes em cada transação, tanto do lado vendedor como do lado comprador.",
-  "about.whyus.client": "Equipa Dedicada",
-  "about.whyus.client.desc":
-    "Assumimo-nos como parceiros de longo prazo do sucesso dos nossos clientes. As nossas relações assentam na confiança, transparência e comunicação aberta. Somos profissionais experientes, com um histórico comprovado de execução de transações, e atuamos de forma proativa, antecipando necessidades e assegurando um alinhamento total com os objetivos estratégicos definidos.",
+  "about.whyus.rigor": "Rigor na execução",
+  "about.whyus.rigor.desc": "Do teaser ao modelo financeiro, cada documento é preparado e revisto pelos sócios. Testamos os números antes de chegarem a um investidor, para que a due diligence não traga surpresas.",
+  "about.whyus.rigor.proof": "Revisão dos sócios em cada documento",
+  "about.whyus.partners": "Sócios do início ao fim",
+  "about.whyus.partners.desc": "Quem o recebe na primeira reunião é quem se senta à mesa no fecho. O processo não passa para uma equipa júnior a meio.",
+  "about.whyus.partners.proof": "Mais de 50 transações e mais de 300 M€ no percurso dos sócios",
+  "about.whyus.confidential": "Confidencialidade",
+  "about.whyus.confidential.desc": "Nenhum investidor recebe informação sem assinar antes um acordo de confidencialidade. Os contactos passam todos pela Lealia e nenhum material sai sem a sua aprovação.",
+  "about.whyus.confidential.proof": "NDA · contactos só via Lealia · materiais aprovados por si",
+  "about.whyus.network": "Rede de investidores",
+  "about.whyus.network.desc": "Antes de ir ao mercado, mapeamos o setor e os compradores mais relevantes: fundos de investimento, private equity e empresas, em Portugal, Espanha e no resto da Europa.",
+  "about.whyus.network.proof": "Percurso dos sócios em 11 países",
+  "about.moments.title": "Em que momento nos procuram",
+  "about.moments.intro": "Trabalhamos com empresas de todos os setores. Normalmente, a conversa começa por uma destas situações:",
+  "about.moments.sell": "Quero vender a empresa ou preparar a sucessão",
+  "about.moments.buy": "Quero crescer comprando outra empresa",
+  "about.moments.invest": "Sou investidor e procuro empresas na Península Ibérica",
+  "about.moments.value": "Quero saber quanto vale a minha empresa",
+  "about.moments.finance": "Preciso de um plano de negócio, de financiamento ou de melhorar a rentabilidade",
+  "about.cta": "Vamos falar sobre a sua empresa",
+  "about.cta.desc": "Uma primeira conversa com os sócios, confidencial e sem compromisso.",
   "about.story.title": "A Nossa História",
   "about.story.p1":
     "A Lealia Advisory Partners nasceu com o propósito de prestar assessoria estratégica de elevada qualidade, com execução liderada diretamente pelos sócios. O nosso foco está em operações de M&A e corporate finance no segmento de PMEs e lower mid-market ibérico, abrangendo diversos setores de atividade e garantindo um acompanhamento integral ao longo de todo o processo.",
@@ -237,7 +252,6 @@ export const pt = {
     "Os fundadores e Managing Partners da Lealia possuem uma vasta experiência profissional, tendo trabalhado de perto com empresas participadas por private equity e com grupos familiares com forte ambição de crescimento através de M&A. Ao longo das suas carreiras, estiveram envolvidos em mais de 50 transações, com mais de 300 M€ transacionados, desde a originação até ao fecho, colaborando com múltiplas partes em todas as fases do processo.",
   "about.story.p3":
     "O nosso objetivo é sermos um parceiro de confiança para empresários, famílias e investidores nas suas decisões estratégicas no mercado ibérico. A Lealia foi construída com base em princípios claros: independência, ausência de conflitos de interesse, rigor analítico e uma abordagem verdadeiramente colaborativa, encarando cada mandato como uma relação de longo prazo e não como uma transação isolada.",
-  "about.servicesLink": "Ver Serviços",
 
   // Página da Equipa
   "teampage.title": "Equipa",
@@ -246,20 +260,8 @@ export const pt = {
   "teampage.role": "Managing Partner",
   "teampage.bio1.p1":
     "Profissional de M&A com cerca de 10 anos de experiência a liderar transações transfronteiriças na Europa.",
-  "teampage.bio1.p2":
-    "Antes de fundar a Lealia, foi responsável pelo crescimento inorgânico de plataformas de saúde apoiadas por private equity (Veonet e a Affidea), gerindo todo o ciclo de vida das operações de M&A, desde a originação e avaliação até à negociação, assinatura e fecho das transações, bem como o acompanhamento de performance pós-closing.",
-  "teampage.bio1.p3":
-    "Iniciou a sua carreira profissional em Financial Advisory na Deloitte Portugal e integrou posteriormente a equipa de Transaction Services da PwC España, onde liderou projetos de due diligence financeira em múltiplos setores e geografias.",
-  "teampage.bio1.p4":
-    "Mestre em Finanças pela Católica Lisbon School of Business & Economics e Licenciado em Gestão pelo ISEG – Lisbon School of Economics and Management.",
   "teampage.bio2.p1":
     "Profissional de finanças e M&A com experiência em investimentos e transações transfronteiriças no setor das energias renováveis na Europa e América Latina.",
-  "teampage.bio2.p2":
-    "Liderou a modelização financeira e avaliação de projetos solares e de armazenamento de energia (BESS) no Grupo Infraventus, apoiando decisões de alocação de capital e processos de captação de financiamento. Geriu todo o ciclo transacional, incluindo a coordenação de due diligence, apoio à negociação, documentação contratual e atividades pós-fecho para portefólios multiativos.",
-  "teampage.bio2.p3":
-    "Antes de fundar a Lealia, acumulou experiência como consultor independente, desenvolvendo modelos de avaliação e materiais de investimento para projetos imobiliários em Portugal.",
-  "teampage.bio2.p4":
-    "Iniciou a sua carreira em Financial Planning & Analysis (FP&A) na Philip Morris International e é Licenciado em Economia pelo ISEG – Lisbon School of Economics and Management.",
   "teampage.cta": "Pronto para Trabalharmos Juntos?",
   "teampage.cta.desc":
     "Contacte a nossa equipa para esclarecer qualquer questão e perceber de que forma podemos apoiar a sua empresa.",

@@ -1,29 +1,43 @@
 import { motion } from "framer-motion";
-import { Mail, Linkedin } from "lucide-react";
+import { Mail, Linkedin, GraduationCap } from "lucide-react";
 import { useLanguage } from "@/contexts/LanguageContext";
 import SEOHead from "@/components/SEOHead";
 import { PageHero, FloatingOrb } from "@/components/PageHero";
 import { ContactCTA } from "@/components/ContactCTA";
 import { AccentTitle } from "@/components/AccentTitle";
+import { PendingText } from "@/components/PendingText";
 import { TrackRecordMap } from "@/components/team/TrackRecordMap";
 import { TEAM, linkedinUrl } from "@/lib/team";
 import { teamMapCopy } from "@/translations/team-map";
+import { teamProfileCopy } from "@/translations/team-profile";
 
+const reveal = (delay = 0) => ({
+  initial: { opacity: 0, y: 24 },
+  whileInView: { opacity: 1, y: 0 },
+  viewport: { once: true, margin: "-80px" },
+  transition: { duration: 0.7, delay },
+});
+
+/**
+ * Página Equipa, desenhada para os dois sócios terem o mesmo peso: cada secção põe-nos
+ * lado a lado (empilhados no telemóvel), com a mesma estrutura e o mesmo número de elementos.
+ */
 const Team = () => {
   const { t, language } = useLanguage();
   const mapCopy = teamMapCopy[language];
-  const teamMembers = TEAM.map((m) => ({
+  const profile = teamProfileCopy[language];
+  const partners = TEAM.map((m) => ({
     ...m,
     linkedin: linkedinUrl(m),
     linkedinPath: `/${m.linkedinHandle}`,
-    bio: [1, 2, 3, 4].map((p) => t(`${m.bioKey}.p${p}`)),
+    intro: t(`${m.bioKey}.p1`),
+    profile: profile.partners[m.id],
   }));
 
   return (
     <>
       <SEOHead slug="team" />
 
-      {/* Editorial Hero */}
       <PageHero
         eyebrow={t("nav.team")}
         title={t("teampage.title")}
@@ -34,31 +48,17 @@ const Team = () => {
         </p>
       </PageHero>
 
-      {/* Team Members */}
-      <section className="py-20 md:py-28">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-28 md:space-y-40">
-          {teamMembers.map((member, index) => {
-            const isEven = index % 2 === 0;
-
-            const imageBlock = (
-              <motion.div
-                initial={{ scale: 0.95, opacity: 0 }}
-                whileInView={{ scale: 1, opacity: 1 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.9 }}
-                className="relative group"
-              >
-                <div
-                  className={`absolute -inset-4 rounded-2xl blur-2xl transition-opacity duration-700 group-hover:opacity-100 opacity-60 ${
-                    isEven
-                      ? "bg-gradient-to-br from-accent/25 to-transparent"
-                      : "bg-gradient-to-bl from-primary/15 to-accent/15"
-                  }`}
-                />
+      {/* 1. Cartões dos sócios */}
+      <section className="py-16 md:py-24">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 md:grid-cols-2 gap-16 md:gap-10 lg:gap-16">
+          {partners.map((p, index) => (
+            <motion.article key={p.id} id={p.id} {...reveal(index * 0.12)} className="flex flex-col scroll-mt-28">
+              <div className="relative group w-full max-w-[18rem] lg:max-w-[20rem]">
+                <div className="absolute -inset-4 rounded-2xl blur-2xl opacity-60 transition-opacity duration-700 group-hover:opacity-100 bg-gradient-to-br from-accent/20 to-transparent" />
                 <div className="relative overflow-hidden rounded-2xl shadow-[var(--shadow-elegant)]">
                   <img
-                    src={member.image}
-                    alt={member.name}
+                    src={p.image}
+                    alt={p.name}
                     width={1206}
                     height={1206}
                     loading="lazy"
@@ -67,104 +67,155 @@ const Team = () => {
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-primary/20 via-transparent to-transparent" />
                 </div>
-              </motion.div>
-            );
-
-            const contactsBlock = (
-              <div className="flex flex-col gap-6 pt-6 border-t border-border/60">
-                <a
-                  href={`mailto:${member.email}`}
-                  className="group flex items-center gap-3 text-sm text-foreground hover:text-accent transition-colors"
-                >
-                  <Mail className="w-4 h-4 text-accent" />
-                  <span className="font-body link-underline break-all">{member.email}</span>
-                </a>
-                <a
-                  href={member.linkedin}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="group flex items-center gap-3 text-sm text-foreground hover:text-accent transition-colors"
-                >
-                  <Linkedin className="w-4 h-4 text-accent" />
-                  <span className="font-body link-underline">{member.linkedinPath}</span>
-                </a>
               </div>
-            );
 
-            const nameBlock = (
-              <>
-                <span className="eyebrow mb-5">{t("teampage.role")}</span>
-                <h2 className="text-3xl md:text-4xl lg:text-5xl font-heading font-light text-primary tracking-tight mt-4 mb-3 leading-tight">
-                  {member.name}
-                </h2>
-              </>
-            );
+              <span className="eyebrow mt-10">{t("teampage.role")}</span>
+              <h2 className="mt-4 text-3xl md:text-4xl lg:text-[2.75rem] font-heading font-light text-primary tracking-tight leading-tight">
+                {p.name}
+              </h2>
+              <p className="mt-5 font-body font-light text-muted-foreground leading-relaxed text-lg">{p.intro}</p>
 
-            const bioBlock = (
-              <div className="space-y-5 font-body font-light text-muted-foreground leading-relaxed">
-                {member.bio.map((paragraph, idx) => (
-                  <p key={idx}>{paragraph}</p>
+              {/* mt-auto: números e contactos alinham pela base nos dois cartões, mesmo com apresentações de tamanho diferente */}
+              <dl className="mt-auto pt-8 grid grid-cols-2 gap-4">
+                {p.profile.stats.map((s) => (
+                  <div key={s.label} className="gradient-border flex flex-col-reverse gap-2 p-5 md:p-6">
+                    <dt className="text-sm font-body font-light text-muted-foreground">{s.label}</dt>
+                    <dd className="font-heading font-light text-primary text-4xl md:text-5xl leading-none tracking-tight">
+                      <PendingText text={s.value} />
+                    </dd>
+                  </div>
                 ))}
+              </dl>
+
+              <div className="pt-8">
+                <div className="flex flex-col gap-4 pt-6 border-t border-border/60">
+                  <a
+                    href={`mailto:${p.email}`}
+                    className="flex items-center gap-3 text-sm text-foreground hover:text-accent transition-colors"
+                  >
+                    <Mail className="w-4 h-4 text-accent" />
+                    <span className="font-body link-underline break-all">{p.email}</span>
+                  </a>
+                  <a
+                    href={p.linkedin}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="flex items-center gap-3 text-sm text-foreground hover:text-accent transition-colors"
+                  >
+                    <Linkedin className="w-4 h-4 text-accent" />
+                    <span className="font-body link-underline">{p.linkedinPath}</span>
+                  </a>
+                </div>
               </div>
-            );
-
-            return (
-              <motion.article
-                id={member.id}
-                key={member.name}
-                initial={{ opacity: 0, y: 30 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, margin: "-100px" }}
-                transition={{ duration: 0.8 }}
-              >
-                {/* Small screens: name/role -> image -> contacts -> bio */}
-                <div className="sm:hidden flex flex-col gap-8">
-                  <div>{nameBlock}</div>
-                  <div>{imageBlock}</div>
-                  {contactsBlock}
-                  {bioBlock}
-                </div>
-
-                {/* sm+ alternating two-column layout */}
-                <div className="hidden sm:grid sm:grid-cols-12 sm:gap-8 lg:gap-16 sm:items-center">
-                  {isEven ? (
-                    <>
-                      <div className="sm:col-span-5 flex flex-col gap-8">
-                        {imageBlock}
-                        {contactsBlock}
-                      </div>
-                      <div className="sm:col-span-7">
-                        {nameBlock}
-                        <div className="mt-8">{bioBlock}</div>
-                      </div>
-                    </>
-                  ) : (
-                    <>
-                      <div className="sm:col-span-7">
-                        {nameBlock}
-                        <div className="mt-8">{bioBlock}</div>
-                      </div>
-                      <div className="sm:col-span-5 flex flex-col gap-8">
-                        {imageBlock}
-                        {contactsBlock}
-                      </div>
-                    </>
-                  )}
-                </div>
-              </motion.article>
-            );
-          })}
+            </motion.article>
+          ))}
         </div>
       </section>
 
-      {/* Onde os sócios já conduziram transações */}
+      {/* 2. Percurso: linha do tempo e selos de formação */}
+      <section aria-labelledby="team-path-title" className="py-20 md:py-28 bg-secondary/40">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <motion.div {...reveal()} className="mb-14 md:mb-16">
+            <span className="eyebrow">{profile.pathEyebrow}</span>
+            <h2 id="team-path-title" className="section-title mt-4 max-w-3xl">
+              <AccentTitle text={profile.pathTitle} accent="tail" />
+            </h2>
+          </motion.div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-16 md:gap-10 lg:gap-16">
+            {partners.map((p, index) => (
+              <motion.div key={p.id} {...reveal(index * 0.12)} className="flex flex-col">
+                <h3 className="font-heading text-xl text-primary">{p.name}</h3>
+
+                <ol className="mt-8 relative border-l border-accent/40 ml-1.5 space-y-8">
+                  {p.profile.timeline.map((step, i) => {
+                    const isLast = i === p.profile.timeline.length - 1;
+                    return (
+                      <li key={step.org} className="relative pl-8">
+                        <span
+                          aria-hidden="true"
+                          className={`absolute -left-[7px] top-1.5 h-3 w-3 rounded-full ring-4 ring-secondary ${
+                            isLast ? "bg-accent" : "bg-background border border-accent"
+                          }`}
+                        />
+                        <p className="text-xs tracking-[0.2em] uppercase text-accent font-heading">
+                          <PendingText text={step.period} />
+                        </p>
+                        <p className="mt-1.5 font-heading text-lg text-primary">{step.org}</p>
+                        <p className="mt-1 text-sm font-body font-light text-muted-foreground leading-relaxed">{step.role}</p>
+                      </li>
+                    );
+                  })}
+                </ol>
+
+                <div className="mt-auto pt-10">
+                  <p className="text-xs tracking-[0.2em] uppercase text-muted-foreground font-heading">
+                    {profile.educationLabel}
+                  </p>
+                  <ul className="mt-4 grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    {p.profile.education.map((e) => (
+                      <li key={e.degree} className="flex gap-3 rounded-xl border border-border bg-background/70 p-4">
+                        <GraduationCap aria-hidden="true" className="w-5 h-5 shrink-0 text-accent mt-0.5" />
+                        <span>
+                          <span className="block font-heading text-sm text-primary">
+                            <PendingText text={e.degree} />
+                          </span>
+                          <span className="block mt-1 text-xs font-body font-light text-muted-foreground leading-snug">
+                            <PendingText text={e.school} />
+                          </span>
+                        </span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              </motion.div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* 3. Transação marcante (sem setor nem nomes) */}
+      <section aria-labelledby="team-deal-title" className="py-20 md:py-28">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <motion.div {...reveal()} className="mb-14 md:mb-16">
+            <span className="eyebrow">{profile.dealEyebrow}</span>
+            <h2 id="team-deal-title" className="section-title mt-4 max-w-3xl">
+              <AccentTitle text={profile.dealTitle} accent="tail" />
+            </h2>
+          </motion.div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-10">
+            {partners.map((p, index) => (
+              <motion.article key={p.id} {...reveal(index * 0.12)} className="gradient-border flex flex-col p-7 md:p-9">
+                <p className="font-heading text-primary text-lg">{p.name}</p>
+                <p className="mt-2 text-sm font-heading text-accent tracking-wide">
+                  <PendingText text={p.profile.deal.meta} />
+                </p>
+                <div className="mt-6 pt-6 border-t border-border space-y-5">
+                  <div>
+                    <p className="text-xs tracking-[0.2em] uppercase text-muted-foreground font-heading">{profile.dealChallenge}</p>
+                    <p className="mt-2 font-body font-light text-foreground leading-relaxed">
+                      <PendingText text={p.profile.deal.challenge} />
+                    </p>
+                  </div>
+                  <div>
+                    <p className="text-xs tracking-[0.2em] uppercase text-muted-foreground font-heading">{profile.dealOutcome}</p>
+                    <p className="mt-2 font-body font-light text-foreground leading-relaxed">
+                      <PendingText text={p.profile.deal.outcome} />
+                    </p>
+                  </div>
+                </div>
+              </motion.article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* 4. Onde os sócios já conduziram transações */}
       <section aria-labelledby="track-record-title" className="relative pb-20 md:pb-28">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <motion.div
-            initial={{ opacity: 0, y: 24 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: "-80px" }}
-            transition={{ duration: 0.8 }}
+            {...reveal()}
             className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-16 items-start pt-16 md:pt-20 border-t border-border/60"
           >
             <div className="lg:col-span-6">
@@ -175,20 +226,12 @@ const Team = () => {
             </div>
             <p className="lg:col-span-6 lg:pt-14 text-lg text-muted-foreground font-body font-light leading-relaxed">{mapCopy.body}</p>
           </motion.div>
-          {/* Mapa a toda a largura do contentor */}
-          <motion.div
-            initial={{ opacity: 0, y: 24 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: "-80px" }}
-            transition={{ duration: 0.8 }}
-            className="mt-12 md:mt-16"
-          >
+          <motion.div {...reveal()} className="mt-12 md:mt-16">
             <TrackRecordMap copy={mapCopy} />
           </motion.div>
         </div>
       </section>
 
-      {/* CTA */}
       <ContactCTA
         title={t("teampage.cta")}
         desc={t("teampage.cta.desc")}

@@ -220,19 +220,34 @@ export const es = {
   "about.title": "Sobre Lealia",
   "about.intro":
     "Lealia Advisory Partners es una firma independiente de asesoramiento financiero especializada en pymes y empresas del lower mid-market en la Península Ibérica. Estamos especializados en M&A y en servicios complementarios de corporate finance en múltiples sectores. Con un profundo conocimiento del mercado y un enfoque centrado en el cliente, generamos resultados que crean valor sostenible a largo plazo.",
-  "about.whyus.title": "¿Por Qué Elegirnos?",
-  "about.whyus.expertise": "Soluciones a Medida",
-  "about.whyus.expertise.desc":
-    "Nuestro equipo ofrece soluciones de asesoramiento financiero adaptadas a cada cliente y a cada transacción, combinando análisis riguroso, conocimiento sectorial, experiencia práctica en M&A y una comunicación clara y transparente.",
-  "about.whyus.tailored": "Conocimiento Sectorial",
-  "about.whyus.tailored.desc":
-    "En Lealia combinamos un análisis de mercado exhaustivo con un profundo conocimiento sectorial, lo que nos permite identificar de forma ágil los principales generadores de valor, riesgos y oportunidades en cada operación. Cuando es necesario, colaboramos con socios especializados.",
-  "about.whyus.track": "Red",
-  "about.whyus.track.desc":
-    "Aprovechamos una red consolidada de relaciones con fondos de inversión, private equity, asesores locales y corporates en Iberia y Europa, apoyada por mapeos sectoriales detallados que facilitan el contacto con los interlocutores más relevantes tanto en procesos buy-side como sell-side.",
-  "about.whyus.client": "Equipo Dedicado",
-  "about.whyus.client.desc":
-    "Nos posicionamos como socios a largo plazo del éxito de nuestros clientes. Nuestras relaciones se basan en la confianza, la transparencia y la alineación total con los objetivos estratégicos, actuando de forma proactiva y con una clara orientación a resultados.",
+  "about.stats.1.value": "+[X]%",
+  "about.stats.1.label": "entre la primera oferta y el precio final, de media",
+  "about.stats.2.value": "[X]",
+  "about.stats.2.label": "inversores contactados por proceso, de media",
+  "about.stats.3.value": "[X] meses",
+  "about.stats.3.label": "del mandato a la firma, de media",
+  "about.whyus.title": "¿Por qué Lealia?",
+  "about.whyus.rigor": "Rigor en la ejecución",
+  "about.whyus.rigor.desc": "Del teaser al modelo financiero, cada documento lo preparan y revisan los socios. Probamos los números antes de que lleguen a un inversor, para que la due diligence no traiga sorpresas.",
+  "about.whyus.rigor.proof": "Revisión de los socios en cada documento",
+  "about.whyus.partners": "Socios de principio a fin",
+  "about.whyus.partners.desc": "Quien le recibe en la primera reunión es quien se sienta a la mesa en el cierre. El proceso no pasa a un equipo júnior a mitad de camino.",
+  "about.whyus.partners.proof": "Más de 50 transacciones y más de 300 M€ en la trayectoria de los socios",
+  "about.whyus.confidential": "Confidencialidad",
+  "about.whyus.confidential.desc": "Ningún inversor recibe información sin firmar antes un acuerdo de confidencialidad. Todos los contactos pasan por Lealia y ningún material sale sin su aprobación.",
+  "about.whyus.confidential.proof": "NDA · contactos solo vía Lealia · materiales aprobados por usted",
+  "about.whyus.network": "Red de inversores",
+  "about.whyus.network.desc": "Antes de salir al mercado, mapeamos el sector y los compradores más relevantes: fondos de inversión, private equity y empresas, en Portugal, España y el resto de Europa.",
+  "about.whyus.network.proof": "Trayectoria de los socios en 11 países",
+  "about.moments.title": "Cuándo nos buscan",
+  "about.moments.intro": "Trabajamos con empresas de todos los sectores. La conversación suele empezar por una de estas situaciones:",
+  "about.moments.sell": "Quiero vender mi empresa o preparar la sucesión",
+  "about.moments.buy": "Quiero crecer comprando otra empresa",
+  "about.moments.invest": "Soy inversor y busco empresas en la Península Ibérica",
+  "about.moments.value": "Quiero saber cuánto vale mi empresa",
+  "about.moments.finance": "Necesito un plan de negocio, financiación o mejorar la rentabilidad",
+  "about.cta": "Hablemos de su empresa",
+  "about.cta.desc": "Una primera conversación con los socios, confidencial y sin compromiso.",
   "about.story.title": "Historia",
   "about.story.p1":
     "Lealia Advisory Partners nace con el objetivo de ofrecer asesoramiento estratégico de alta calidad y ejecución liderada directamente por los socios, con un fuerte foco en transacciones de M&A y corporate finance en el segmento de pymes y lower mid-market ibérico.",
@@ -240,7 +255,6 @@ export const es = {
     "Nuestros fundadores y Managing Partners cuentan con una amplia experiencia trabajando con empresas participadas por private equity y grupos familiares con una clara vocación de crecimiento vía M&A. A lo largo de sus trayectorias han participado en más de 50 transacciones, por más de 300 M€, desde la originación hasta el cierre.",
   "about.story.p3":
     "Nuestra ambición es convertirnos en el socio de referencia para empresarios, familias e inversores en la toma de decisiones estratégicas en el mercado ibérico, bajo principios de independencia, ausencia de conflictos, rigor analítico y una colaboración genuina a largo plazo.",
-  "about.servicesLink": "Ver Servicios",
 
   // Team Page
   "teampage.title": "Nuestro Equipo",
@@ -249,20 +263,8 @@ export const es = {
   "teampage.role": "Managing Partner",
   "teampage.bio1.p1":
     "Con cerca de 10 años de experiencia en M&A, ha liderado transacciones transfronterizas en distintos mercados europeos.",
-  "teampage.bio1.p2":
-    "Antes de la fundación de Lealia, fue responsable del crecimiento inorgánico de plataformas sanitarias participadas por private equity, incluyendo Veonet y Affidea, gestionando el ciclo completo de M&A desde la originación y valoración hasta la negociación, firma, cierre y seguimiento post-cierre.",
-  "teampage.bio1.p3":
-    "Inició su carrera en Financial Advisory en Deloitte Portugal y posteriormente formó parte del equipo de Transaction Services de PwC España, donde lideró proyectos de due diligence financiera en múltiples sectores y geografías.",
-  "teampage.bio1.p4":
-    "Es Máster en Finanzas por Católica Lisbon School of Business & Economics y Licenciado en Gestión por ISEG – Lisbon School of Economics and Management.",
   "teampage.bio2.p1":
     "Profesional de finanzas y M&A con experiencia en el apoyo a inversiones y transacciones transfronterizas en el sector de energías renovables en Europa y Latinoamérica.",
-  "teampage.bio2.p2":
-    "Lideró la modelización financiera y valoración de proyectos solares y BESS en Infraventus Group, apoyando decisiones de asignación de capital y procesos de financiación, así como la gestión integral del ciclo transaccional de carteras multi-asset.",
-  "teampage.bio2.p3":
-    "Asimismo, desarrolló actividad como consultor independiente, elaborando modelos de valoración y materiales de inversión para proyectos inmobiliarios en Portugal.",
-  "teampage.bio2.p4":
-    "Inició su carrera en FP&A en Philip Morris International y es Licenciado en Economía por ISEG – Lisbon School of Economics and Management.",
   "teampage.cta": "¿Trabajamos Juntos?",
   "teampage.cta.desc":
     "Póngase en contacto con nuestro equipo para resolver cualquier duda y analizar cómo podemos apoyar a su empresa en la consecución de sus objetivos estratégicos.",

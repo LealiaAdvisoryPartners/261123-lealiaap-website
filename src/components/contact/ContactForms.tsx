@@ -48,8 +48,8 @@ export function ContactDetails({ className = "" }: { className?: string }) {
       <span aria-hidden className="hidden text-border sm:inline">
         ·
       </span>
-      <a href="tel:+351935882323" className="link-underline transition-colors hover:text-accent">
-        +351 935 882 323
+      <a href="tel:+351929326311" className="link-underline transition-colors hover:text-accent">
+        +351 929 326 311
       </a>
     </div>
   );

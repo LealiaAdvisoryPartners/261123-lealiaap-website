@@ -216,19 +216,34 @@ export const en = {
   "about.title": "About Lealia",
   "about.intro":
     "Lealia Advisory Partners is an independent financial advisory firm focused on SMEs and lower mid-market firms in Iberia. We specialize in M&A and complementary corporate finance services across industries. With deep industry expertise and a client-centric approach, we deliver exceptional results that create lasting value for our clients.",
-  "about.whyus.title": "Why Choose Us?",
-  "about.whyus.expertise": "Tailored Solutions",
-  "about.whyus.expertise.desc":
-    "Our team provides financial advisory solutions tailored to each client and each transaction, combining rigorous analysis, sector insight, hands-on M&A experience and open, transparent communication to support our clients’ strategic objectives..",
-  "about.whyus.tailored": "Industry Knowledge",
-  "about.whyus.tailored.desc":
-    "At Lealia, we combine critical market analysis with deep sector knowledge across multiple industries, allowing us to quickly identify value drivers, risks and opportunities in each transaction. Where appropriate, we work with specialized partners to bring additional, targeted expertise to our clients.",
-  "about.whyus.track": "Network",
-  "about.whyus.track.desc":
-    "We leverage longstanding relationships with investment funds, private equity, local advisors and corporates across Iberia and Europe, complemented by detailed sector maps of key industries that enable us to pinpoint and engage the most relevant counterparts for each transaction, on both the buy and sell side.",
-  "about.whyus.client": "Dedicated Team",
-  "about.whyus.client.desc":
-    "We view ourselves as long-term partners in your success. Our relationships are built on trust, transparency, and open communication. As experienced professionals with a proven track record of transactions, we understand the importance of being proactive in anticipating client needs and fully aligned with our clients’ strategic objectives.",
+  "about.stats.1.value": "+[X]%",
+  "about.stats.1.label": "from first offer to final price, on average",
+  "about.stats.2.value": "[X]",
+  "about.stats.2.label": "investors contacted per process, on average",
+  "about.stats.3.value": "[X] months",
+  "about.stats.3.label": "from mandate to signing, on average",
+  "about.whyus.title": "Why Lealia?",
+  "about.whyus.rigor": "Rigour in execution",
+  "about.whyus.rigor.desc": "From the teaser to the financial model, every document is prepared and reviewed by the partners. We test the numbers before they reach an investor, so due diligence brings no surprises.",
+  "about.whyus.rigor.proof": "Partner review on every document",
+  "about.whyus.partners": "Partners from start to finish",
+  "about.whyus.partners.desc": "The people you meet in the first meeting are the ones at the table at closing. Your deal is never handed to a junior team halfway through.",
+  "about.whyus.partners.proof": "50+ transactions and €300M+ in the partners' track record",
+  "about.whyus.confidential": "Confidentiality",
+  "about.whyus.confidential.desc": "No investor sees any information before signing a confidentiality agreement. Every contact goes through Lealia, and nothing is sent out without your approval.",
+  "about.whyus.confidential.proof": "NDA · contacts only via Lealia · materials approved by you",
+  "about.whyus.network": "Investor network",
+  "about.whyus.network.desc": "Before going to market, we map the sector and the most relevant buyers: investment funds, private equity and corporates in Portugal, Spain and across Europe.",
+  "about.whyus.network.proof": "Partners' track record across 11 countries",
+  "about.moments.title": "When clients come to us",
+  "about.moments.intro": "We work with companies in every sector. The conversation usually starts with one of these:",
+  "about.moments.sell": "I want to sell my company or plan succession",
+  "about.moments.buy": "I want to grow by acquiring another company",
+  "about.moments.invest": "I'm an investor looking for companies in Iberia",
+  "about.moments.value": "I want to know what my company is worth",
+  "about.moments.finance": "I need a business plan, financing or better profitability",
+  "about.cta": "Let's talk about your company",
+  "about.cta.desc": "A first conversation with the partners, confidential and with no commitment.",
   "about.story.title": "History",
   "about.story.p1":
     "Lealia Advisory Partners was created to provide high-quality strategic advice and partner-led execution, with a strong focus on M&A and corporate finance transactions in the Iberian SME and lower mid-market segment across all industries. We offer end-to-end support, always aligned with our clients’ short and long-term objectives.",
@@ -236,7 +251,6 @@ export const en = {
     "Our founders and Managing Partners bring extensive experience, having worked directly with private equity–backed and family-owned businesses with a strong appetite for M&A. Over their careers, they have been involved in more than 50 transactions, worth over €300m, from origination through to closing, working closely with multiple stakeholders at each stage of the process.",
   "about.story.p3":
     "Looking ahead, our ambition is to become the trusted long-term partner for entrepreneurs, families and investors navigating strategic decisions in the Iberian market. We are building Lealia on a simple principle: independent, conflict-free advice, rigorous analysis and a genuinely collaborative approach, so that every mandate is treated as a long-term relationship rather than a one-off transaction.",
-  "about.servicesLink": "See Our Services",
 
   // Team Page
   "teampage.title": "Meet Our Team",
@@ -245,20 +259,8 @@ export const en = {
   "teampage.role": "Managing Partner",
   "teampage.bio1.p1":
     "Ricardo is an M&A professional with around 10 years of experience leading cross-border transactions across Europe.",
-  "teampage.bio1.p2":
-    "Before founding Lealia, he drove inorganic growth for PE-backed healthcare platforms Veonet and Affidea, managing the full M&A lifecycle from sourcing and valuation through to negotiation, signing and closing, as well as post-closing performance follow-up.",
-  "teampage.bio1.p3":
-    "He began his career in Financial Advisory at Deloitte Portugal and later joined PwC España’s Transaction Services team, where he led financial due diligence projects across multiple sectors and geographies.",
-  "teampage.bio1.p4":
-    "Ricardo holds a Master’s degree in Finance from Católica Lisbon School of Business & Economics and a Bachelor’s degree in Management from ISEG – Lisbon School of Economics and Management.",
   "teampage.bio2.p1":
     "Duarte Rocha Pereira is a finance and M&A professional with experience supporting cross-border investments and transactions within the renewable energy sector across Europe and Latin America.",
-  "teampage.bio2.p2":
-    " He led financial modeling & valuation for Solar and BESS projects for Infraventus Group, while supporting capital allocation decisions and fundraising. Duarte managed the full transaction cycle, including due diligence coordination, negotiation support, transaction documentation, and post-closing activities for multi-asset portfolios.",
-  "teampage.bio2.p3":
-    "Prior to founding Lealia, Duarte expanded his experience as a freelance consultant, developing valuation models and investment pitches for real estate projects in Portugal.",
-  "teampage.bio2.p4":
-    "He began his career in FP&A at Philip Morris International and holds a Bachelor’s degree in Economics from ISEG – Lisbon School of Economics and Management.",
   "teampage.cta": "Ready to Work Together?",
   "teampage.cta.desc":
     "Reach out to our team so we can answer any question and understando how we can help your business achieve its strategic goals.",
