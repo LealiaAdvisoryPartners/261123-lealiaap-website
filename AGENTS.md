@@ -1,5 +1,7 @@
 # Architecture rules
 
+- Keep the pinned React Email npm dependencies installed in package.json and type email preview text as string, because Deno checks reuse node_modules and Preview only accepts text.
+
 - Serve sample-report PDFs as static files from public/sample-report/ so Netlify hosts them natively without proxying external CDNs.
 - Public pages are prerendered at build time (vite client build, SSR build of src/entry-server.tsx, scripts/prerender.mjs) so crawlers get full HTML; code rendered by pages flagged `prerender` in src/pages/index.ts must not touch window/document/localStorage outside effects or handlers.
 - The router is supplied by the mount point (BrowserRouter in main.tsx, StaticRouter in entry-server.tsx) so the same App renders on both sides.

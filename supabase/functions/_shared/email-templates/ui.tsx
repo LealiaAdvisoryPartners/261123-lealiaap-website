@@ -540,7 +540,7 @@ export const EmailShell = ({
   children,
 }: {
   lang: string;
-  preview: React.ReactNode;
+  preview: string;
   footer: React.ReactNode;
   children: React.ReactNode;
 }) => (
