@@ -6,6 +6,8 @@ import type { Language } from "@/contexts/language-context";
  * Tudo o que está entre [ ] é placeholder e aparece tracejado na página até ser preenchido.
  */
 export type PartnerProfile = {
+  /** Texto na primeira pessoa, escrito pelo próprio sócio (2–4 frases). Assinado com a rubrica. */
+  statement: string;
   /** Dois números lado a lado, no mesmo formato para os dois sócios. */
   stats: { value: string; label: string }[];
   /** Quatro marcos, do mais antigo para o mais recente. */
@@ -17,7 +19,8 @@ export type PartnerProfile = {
 };
 
 export type TeamProfileCopy = {
-  pathTitle: string;
+  /** Etiqueta acima do texto na primeira pessoa. */
+  statementLabel: string;
   pathEyebrow: string;
   educationLabel: string;
   dealTitle: string;
@@ -28,8 +31,8 @@ export type TeamProfileCopy = {
 };
 
 const pt: TeamProfileCopy = {
+  statementLabel: "Nas minhas palavras",
   pathEyebrow: "Percurso",
-  pathTitle: "De onde vêm os sócios",
   educationLabel: "Formação",
   dealEyebrow: "Transação marcante",
   dealTitle: "Uma operação que define cada sócio",
@@ -37,6 +40,7 @@ const pt: TeamProfileCopy = {
   dealOutcome: "O que fizemos",
   partners: {
     "ricardo-nascimento-ferreira": {
+      statement: "[Texto na primeira pessoa, 2 a 4 frases: porque faz este trabalho, como acompanha um cliente e o que mais valoriza num mandato]",
       stats: [
         { value: "[X]", label: "transações lideradas" },
         { value: "[X]", label: "países" },
@@ -58,6 +62,7 @@ const pt: TeamProfileCopy = {
       },
     },
     "duarte-rocha-pereira": {
+      statement: "[Texto na primeira pessoa, 2 a 4 frases: porque faz este trabalho, como acompanha um cliente e o que mais valoriza num mandato]",
       stats: [
         { value: "[X]", label: "transações lideradas" },
         { value: "[X]", label: "países" },
@@ -82,8 +87,8 @@ const pt: TeamProfileCopy = {
 };
 
 const en: TeamProfileCopy = {
+  statementLabel: "In my own words",
   pathEyebrow: "Background",
-  pathTitle: "Where the partners come from",
   educationLabel: "Education",
   dealEyebrow: "Landmark deal",
   dealTitle: "One deal that defines each partner",
@@ -91,6 +96,7 @@ const en: TeamProfileCopy = {
   dealOutcome: "What we did",
   partners: {
     "ricardo-nascimento-ferreira": {
+      statement: "[First-person text, 2 to 4 sentences: why you do this work, how you work with a client and what you value most in a mandate]",
       stats: [
         { value: "[X]", label: "transactions led" },
         { value: "[X]", label: "countries" },
@@ -112,6 +118,7 @@ const en: TeamProfileCopy = {
       },
     },
     "duarte-rocha-pereira": {
+      statement: "[First-person text, 2 to 4 sentences: why you do this work, how you work with a client and what you value most in a mandate]",
       stats: [
         { value: "[X]", label: "transactions led" },
         { value: "[X]", label: "countries" },
@@ -136,8 +143,8 @@ const en: TeamProfileCopy = {
 };
 
 const es: TeamProfileCopy = {
+  statementLabel: "En mis palabras",
   pathEyebrow: "Trayectoria",
-  pathTitle: "De dónde vienen los socios",
   educationLabel: "Formación",
   dealEyebrow: "Transacción destacada",
   dealTitle: "Una operación que define a cada socio",
@@ -145,6 +152,7 @@ const es: TeamProfileCopy = {
   dealOutcome: "Lo que hicimos",
   partners: {
     "ricardo-nascimento-ferreira": {
+      statement: "[Texto en primera persona, 2 a 4 frases: por qué hace este trabajo, cómo acompaña a un cliente y qué valora más en un mandato]",
       stats: [
         { value: "[X]", label: "transacciones lideradas" },
         { value: "[X]", label: "países" },
@@ -166,6 +174,7 @@ const es: TeamProfileCopy = {
       },
     },
     "duarte-rocha-pereira": {
+      statement: "[Texto en primera persona, 2 a 4 frases: por qué hace este trabajo, cómo acompaña a un cliente y qué valora más en un mandato]",
       stats: [
         { value: "[X]", label: "transacciones lideradas" },
         { value: "[X]", label: "países" },

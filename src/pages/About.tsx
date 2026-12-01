@@ -3,7 +3,6 @@ import { Link } from "react-router-dom";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { buildPath } from "@/lib/routing";
 import SEOHead from "@/components/SEOHead";
-import aboutStory from "@/assets/about-story.jpg";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { PageHero, FloatingOrb } from "@/components/PageHero";
 import { AccentTitle } from "@/components/AccentTitle";
@@ -63,43 +62,26 @@ const About = () => {
 
       {/* A nossa história */}
       <section aria-labelledby="about-story-title" className="relative py-20 md:py-28 bg-secondary/40">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16">
-          <motion.div {...reveal()} className="lg:col-span-5">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-16">
+          <motion.div {...reveal()} className="lg:col-span-4">
             <h2 id="about-story-title" className="section-title">
               <AccentTitle text={t("about.story.title")} />
             </h2>
-            <blockquote className="mt-8 border-l-2 border-accent pl-6 font-heading font-light italic text-2xl md:text-[1.7rem] leading-snug text-primary">
-              {copy.story.quote}
-            </blockquote>
             {showFounded && (
               <p className="mt-6 text-xs tracking-[0.2em] uppercase font-heading text-accent">
                 <PendingText text={copy.story.founded} />
               </p>
             )}
-            <div className="relative mt-10 hidden lg:block">
-              <div className="absolute -inset-4 rounded-2xl bg-gradient-to-br from-accent/20 to-transparent blur-2xl" />
-              <img
-                src={aboutStory}
-                alt="Lealia Advisory Partners"
-                width={1200}
-                height={800}
-                loading="lazy"
-                decoding="async"
-                className="relative rounded-2xl shadow-[var(--shadow-elegant)] w-full"
-              />
-            </div>
           </motion.div>
 
-          <motion.div
-            {...reveal(0.1)}
-            className="lg:col-span-7 lg:pt-28 space-y-6 font-body font-light text-muted-foreground leading-relaxed text-lg"
-          >
-            <p className="first-letter:float-left first-letter:mr-3 first-letter:font-heading first-letter:text-6xl first-letter:leading-[0.85] first-letter:text-accent">
-              {t("about.story.p1")}
-            </p>
-            <p>{t("about.story.p2")}</p>
-            <p>{t("about.story.p3")}</p>
-            <div className="pt-4">
+          {/* Três parágrafos curtos: o primeiro maior, como abertura */}
+          <motion.div {...reveal(0.1)} className="lg:col-span-8 lg:pt-3 space-y-6 font-body font-light leading-relaxed">
+            {copy.story.paragraphs.map((p, i) => (
+              <p key={i} className={i === 0 ? "text-xl md:text-2xl text-primary leading-snug" : "text-lg text-muted-foreground"}>
+                {p}
+              </p>
+            ))}
+            <div className="pt-2">
               <Link
                 to={buildPath(language, "/team")}
                 className="group inline-flex items-center gap-3 text-primary font-heading font-semibold text-base tracking-wide link-underline"

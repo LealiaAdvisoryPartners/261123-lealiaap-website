@@ -241,12 +241,6 @@ export const es = {
   "about.cta": "Hablemos de su empresa",
   "about.cta.desc": "Una primera conversación con los socios, confidencial y sin compromiso.",
   "about.story.title": "Historia",
-  "about.story.p1":
-    "Lealia Advisory Partners nace con el objetivo de ofrecer asesoramiento estratégico de alta calidad y ejecución liderada directamente por los socios, con un fuerte foco en transacciones de M&A y corporate finance en el segmento de pymes y lower mid-market ibérico.",
-  "about.story.p2":
-    "Nuestros fundadores y Managing Partners cuentan con una amplia experiencia trabajando con empresas participadas por private equity y grupos familiares con una clara vocación de crecimiento vía M&A. A lo largo de sus trayectorias han participado en más de 50 transacciones, por más de 400 M€, desde la originación hasta el cierre.",
-  "about.story.p3":
-    "Nuestra ambición es convertirnos en el socio de referencia para empresarios, familias e inversores en la toma de decisiones estratégicas en el mercado ibérico, bajo principios de independencia, ausencia de conflictos, rigor analítico y una colaboración genuina a largo plazo.",
 
   // Team Page
   "teampage.title": "Nuestro Equipo",
