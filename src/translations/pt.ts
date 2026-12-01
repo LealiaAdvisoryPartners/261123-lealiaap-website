@@ -215,8 +215,6 @@ export const pt = {
 
   // Página Sobre
   "about.title": "Sobre a Lealia",
-  "about.intro":
-    "A Lealia Advisory Partners é uma sociedade independente de assessoria financeira, especializada no apoio a PMEs e empresas do lower mid-market na Península Ibérica. Atuamos em operações de M&A e em serviços financeiros complementares, abrangendo diversos setores de atividade. Com profundo conhecimento do mercado e uma abordagem centrada no cliente, entregamos soluções que geram valor sustentável e resultados duradouros.",
   "about.whyus.title": "Porquê a Lealia?",
   "about.whyus.rigor": "Rigor na execução",
   "about.whyus.rigor.desc": "Do teaser ao modelo financeiro, cada documento é preparado e revisto pelos sócios. Testamos os números antes de chegarem a um investidor, para que a due diligence não traga surpresas.",
@@ -254,20 +252,8 @@ export const pt = {
   "teampage.role": "Managing Partner",
   "teampage.bio1.p1":
     "Profissional de M&A com cerca de 10 anos de experiência a liderar transações transfronteiriças na Europa.",
-  "teampage.bio1.p2":
-    "Antes de fundar a Lealia, foi responsável pelo crescimento inorgânico de plataformas de saúde apoiadas por private equity (Veonet e a Affidea), gerindo todo o ciclo de vida das operações de M&A, desde a originação e avaliação até à negociação, assinatura e fecho das transações, bem como o acompanhamento de performance pós-closing.",
-  "teampage.bio1.p3":
-    "Iniciou a sua carreira profissional em Financial Advisory na Deloitte Portugal e integrou posteriormente a equipa de Transaction Services da PwC España, onde liderou projetos de due diligence financeira em múltiplos setores e geografias.",
-  "teampage.bio1.p4":
-    "Mestre em Finanças pela Católica Lisbon School of Business & Economics e Licenciado em Gestão pelo ISEG – Lisbon School of Economics and Management.",
   "teampage.bio2.p1":
     "Profissional de finanças e M&A com experiência em investimentos e transações transfronteiriças no setor das energias renováveis na Europa e América Latina.",
-  "teampage.bio2.p2":
-    "Liderou a modelização financeira e avaliação de projetos solares e de armazenamento de energia (BESS) no Grupo Infraventus, apoiando decisões de alocação de capital e processos de captação de financiamento. Geriu todo o ciclo transacional, incluindo a coordenação de due diligence, apoio à negociação, documentação contratual e atividades pós-fecho para portefólios multiativos.",
-  "teampage.bio2.p3":
-    "Antes de fundar a Lealia, acumulou experiência como consultor independente, desenvolvendo modelos de avaliação e materiais de investimento para projetos imobiliários em Portugal.",
-  "teampage.bio2.p4":
-    "Iniciou a sua carreira em Financial Planning & Analysis (FP&A) na Philip Morris International e é Licenciado em Economia pelo ISEG – Lisbon School of Economics and Management.",
   "teampage.cta": "Pronto para Trabalharmos Juntos?",
   "teampage.cta.desc":
     "Contacte a nossa equipa para esclarecer qualquer questão e perceber de que forma podemos apoiar a sua empresa.",

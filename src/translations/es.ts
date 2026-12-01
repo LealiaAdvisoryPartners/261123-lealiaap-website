@@ -218,8 +218,6 @@ export const es = {
 
   // About Page
   "about.title": "Sobre Lealia",
-  "about.intro":
-    "Lealia Advisory Partners es una firma independiente de asesoramiento financiero especializada en pymes y empresas del lower mid-market en la Península Ibérica. Estamos especializados en M&A y en servicios complementarios de corporate finance en múltiples sectores. Con un profundo conocimiento del mercado y un enfoque centrado en el cliente, generamos resultados que crean valor sostenible a largo plazo.",
   "about.whyus.title": "¿Por qué Lealia?",
   "about.whyus.rigor": "Rigor en la ejecución",
   "about.whyus.rigor.desc": "Del teaser al modelo financiero, cada documento lo preparan y revisan los socios. Probamos los números antes de que lleguen a un inversor, para que la due diligence no traiga sorpresas.",
@@ -257,20 +255,8 @@ export const es = {
   "teampage.role": "Managing Partner",
   "teampage.bio1.p1":
     "Con cerca de 10 años de experiencia en M&A, ha liderado transacciones transfronterizas en distintos mercados europeos.",
-  "teampage.bio1.p2":
-    "Antes de la fundación de Lealia, fue responsable del crecimiento inorgánico de plataformas sanitarias participadas por private equity, incluyendo Veonet y Affidea, gestionando el ciclo completo de M&A desde la originación y valoración hasta la negociación, firma, cierre y seguimiento post-cierre.",
-  "teampage.bio1.p3":
-    "Inició su carrera en Financial Advisory en Deloitte Portugal y posteriormente formó parte del equipo de Transaction Services de PwC España, donde lideró proyectos de due diligence financiera en múltiples sectores y geografías.",
-  "teampage.bio1.p4":
-    "Es Máster en Finanzas por Católica Lisbon School of Business & Economics y Licenciado en Gestión por ISEG – Lisbon School of Economics and Management.",
   "teampage.bio2.p1":
     "Profesional de finanzas y M&A con experiencia en el apoyo a inversiones y transacciones transfronterizas en el sector de energías renovables en Europa y Latinoamérica.",
-  "teampage.bio2.p2":
-    "Lideró la modelización financiera y valoración de proyectos solares y BESS en Infraventus Group, apoyando decisiones de asignación de capital y procesos de financiación, así como la gestión integral del ciclo transaccional de carteras multi-asset.",
-  "teampage.bio2.p3":
-    "Asimismo, desarrolló actividad como consultor independiente, elaborando modelos de valoración y materiales de inversión para proyectos inmobiliarios en Portugal.",
-  "teampage.bio2.p4":
-    "Inició su carrera en FP&A en Philip Morris International y es Licenciado en Economía por ISEG – Lisbon School of Economics and Management.",
   "teampage.cta": "¿Trabajamos Juntos?",
   "teampage.cta.desc":
     "Póngase en contacto con nuestro equipo para resolver cualquier duda y analizar cómo podemos apoyar a su empresa en la consecución de sus objetivos estratégicos.",

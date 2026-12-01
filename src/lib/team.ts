@@ -15,7 +15,7 @@ export interface TeamMember {
   phone: string;
   phoneDisplay: string;
   image: string;
-  /** Prefixo das chaves de tradução da biografia (`${bioKey}.p1`…`.p4`). */
+  /** Prefixo da chave da apresentação curta (`${bioKey}.p1`); o percurso está em translations/team-profile.ts. */
   bioKey: string;
 }
 

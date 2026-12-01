@@ -8,6 +8,8 @@ import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { PageHero, FloatingOrb } from "@/components/PageHero";
 import { AccentTitle } from "@/components/AccentTitle";
 import { ContactCTA } from "@/components/ContactCTA";
+import { PendingText, showContent } from "@/components/PendingText";
+import { aboutPageCopy } from "@/translations/about-page";
 
 /** Diferenciadores, por ordem: o rigor na execução vem primeiro. */
 const DIFFERENTIATORS = ["rigor", "partners", "confidential", "network"] as const;
@@ -21,14 +23,29 @@ const MOMENTS = [
   { key: "finance", path: "/corporate-finance" },
 ] as const;
 
+const reveal = (delay = 0) => ({
+  initial: { opacity: 0, y: 20 },
+  whileInView: { opacity: 1, y: 0 },
+  viewport: { once: true },
+  transition: { duration: 0.7, delay },
+});
+
+/**
+ * Página Sobre. Ordem: topo curto → história (logo a abrir, como pedido) → números da Lealia →
+ * porquê a Lealia → em que momento nos procuram → contacto.
+ * A faixa de números e o ano de fundação têm placeholders: só aparecem em produção quando preenchidos.
+ */
 const About = () => {
   const { t, language } = useLanguage();
+  const copy = aboutPageCopy[language];
+  const showStats = showContent(...copy.stats.map((s) => s.value));
+  const showFounded = showContent(copy.story.founded);
 
   return (
     <>
       <SEOHead slug="about" />
 
-      {/* Editorial Hero */}
+      {/* Topo: título e subtítulo curto; a apresentação longa passou a ser a história */}
       <PageHero
         eyebrow={t("nav.about")}
         title={t("about.title")}
@@ -41,44 +58,97 @@ const About = () => {
           </>
         }
       >
-        <p className="text-lg md:text-xl text-muted-foreground font-body leading-relaxed font-light max-w-3xl">
-          {t("about.intro")}
-        </p>
+        <p className="text-lg md:text-xl text-muted-foreground font-body leading-relaxed font-light max-w-2xl">{copy.lead}</p>
       </PageHero>
+
+      {/* A nossa história */}
+      <section aria-labelledby="about-story-title" className="relative py-20 md:py-28 bg-secondary/40">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16">
+          <motion.div {...reveal()} className="lg:col-span-5">
+            <h2 id="about-story-title" className="section-title">
+              <AccentTitle text={t("about.story.title")} />
+            </h2>
+            <blockquote className="mt-8 border-l-2 border-accent pl-6 font-heading font-light italic text-2xl md:text-[1.7rem] leading-snug text-primary">
+              {copy.story.quote}
+            </blockquote>
+            {showFounded && (
+              <p className="mt-6 text-xs tracking-[0.2em] uppercase font-heading text-accent">
+                <PendingText text={copy.story.founded} />
+              </p>
+            )}
+            <div className="relative mt-10 hidden lg:block">
+              <div className="absolute -inset-4 rounded-2xl bg-gradient-to-br from-accent/20 to-transparent blur-2xl" />
+              <img
+                src={aboutStory}
+                alt="Lealia Advisory Partners"
+                width={1200}
+                height={800}
+                loading="lazy"
+                decoding="async"
+                className="relative rounded-2xl shadow-[var(--shadow-elegant)] w-full"
+              />
+            </div>
+          </motion.div>
+
+          <motion.div
+            {...reveal(0.1)}
+            className="lg:col-span-7 lg:pt-28 space-y-6 font-body font-light text-muted-foreground leading-relaxed text-lg"
+          >
+            <p className="first-letter:float-left first-letter:mr-3 first-letter:font-heading first-letter:text-6xl first-letter:leading-[0.85] first-letter:text-accent">
+              {t("about.story.p1")}
+            </p>
+            <p>{t("about.story.p2")}</p>
+            <p>{t("about.story.p3")}</p>
+            <div className="pt-4">
+              <Link
+                to={buildPath(language, "/team")}
+                className="group inline-flex items-center gap-3 text-primary font-heading font-semibold text-base tracking-wide link-underline"
+              >
+                {t("nav.team")}
+                <ArrowRight aria-hidden className="w-4 h-4 transition-transform group-hover:translate-x-1" />
+              </Link>
+            </div>
+          </motion.div>
+        </div>
+      </section>
+
+      {/* Números da Lealia (só em produção quando preenchidos) */}
+      {showStats && (
+        <section aria-label={t("about.title")} className="relative border-b border-border/60">
+          <dl className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 md:grid-cols-3 md:divide-x divide-border/60">
+            {copy.stats.map((s, index) => (
+              <motion.div
+                key={s.label}
+                {...reveal(index * 0.1)}
+                className="flex flex-col-reverse gap-3 py-10 md:py-14 md:px-10 first:md:pl-0 last:md:pr-0 border-b md:border-b-0 border-border/60 last:border-b-0"
+              >
+                <dt className="text-sm font-body font-light text-muted-foreground leading-relaxed max-w-xs">{s.label}</dt>
+                <dd className="font-heading font-light text-primary text-5xl md:text-[3.25rem] leading-none tracking-tight whitespace-nowrap">
+                  <PendingText text={s.value} />
+                </dd>
+              </motion.div>
+            ))}
+          </dl>
+        </section>
+      )}
 
       {/* Porquê a Lealia: diferenciadores sempre visíveis, cada um com a sua prova */}
       <section className="relative py-24 md:py-32">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.7 }}
-            className="mb-14 md:mb-16"
-          >
-            <span className="eyebrow mb-6">01 — Approach</span>
-            <h2 className="section-title mt-4 max-w-3xl">
+          <motion.div {...reveal()} className="mb-14 md:mb-16">
+            <h2 className="section-title max-w-3xl">
               <AccentTitle text={t("about.whyus.title")} accent="tail" />
             </h2>
           </motion.div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-5 md:gap-6">
             {DIFFERENTIATORS.map((key, index) => (
-              <motion.article
-                key={key}
-                initial={{ opacity: 0, y: 16 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.55, delay: index * 0.08 }}
-                className="gradient-border flex flex-col p-7 md:p-9"
-              >
+              <motion.article key={key} {...reveal(index * 0.08)} className="gradient-border flex flex-col p-7 md:p-9">
                 <span className="text-xs text-accent tracking-[0.2em] font-heading">0{index + 1}</span>
                 <h3 className="mt-4 text-2xl md:text-[1.7rem] font-heading font-light text-primary leading-snug">
                   {t(`about.whyus.${key}`)}
                 </h3>
-                <p className="mt-4 text-muted-foreground font-body font-light leading-relaxed">
-                  {t(`about.whyus.${key}.desc`)}
-                </p>
+                <p className="mt-4 text-muted-foreground font-body font-light leading-relaxed">{t(`about.whyus.${key}.desc`)}</p>
                 <p className="mt-auto pt-6">
                   <span className="block border-t border-border pt-4 text-sm font-heading text-accent tracking-wide">
                     {t(`about.whyus.${key}.proof`)}
@@ -93,15 +163,8 @@ const About = () => {
       {/* Em que momento nos procuram: a pessoa reconhece-se na situação e segue para o serviço certo */}
       <section className="relative py-24 md:py-32 bg-secondary/40">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.7 }}
-            className="lg:col-span-5"
-          >
-            <span className="eyebrow mb-6">02 — Clients</span>
-            <h2 className="section-title mt-4">
+          <motion.div {...reveal()} className="lg:col-span-5">
+            <h2 className="section-title">
               <AccentTitle text={t("about.moments.title")} accent="tail" />
             </h2>
             <p className="mt-6 text-lg text-muted-foreground font-body font-light leading-relaxed max-w-md">
@@ -119,10 +182,7 @@ const About = () => {
                 transition={{ duration: 0.5, delay: index * 0.06 }}
                 className="border-b border-border"
               >
-                <Link
-                  to={buildPath(language, path)}
-                  className="group flex items-center justify-between gap-6 py-6 md:py-7"
-                >
+                <Link to={buildPath(language, path)} className="group flex items-center justify-between gap-6 py-6 md:py-7">
                   <span className="text-lg md:text-xl font-heading font-light text-primary transition-colors group-hover:text-accent">
                     {t(`about.moments.${key}`)}
                   </span>
@@ -134,67 +194,6 @@ const About = () => {
               </motion.li>
             ))}
           </ul>
-        </div>
-      </section>
-
-      {/* Story */}
-      <section className="relative py-24 md:py-32">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.7 }}
-            className="mb-16"
-          >
-            <span className="eyebrow mb-6">03 — Origin</span>
-            <h2 className="section-title mt-4 max-w-3xl">
-              <AccentTitle text={t("about.story.title")} />
-            </h2>
-          </motion.div>
-
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
-            <motion.div
-              initial={{ opacity: 0, x: -30 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.8 }}
-              className="lg:col-span-5 relative"
-            >
-              <div className="absolute -inset-4 rounded-2xl bg-gradient-to-br from-accent/20 to-transparent blur-2xl" />
-              <img
-                src={aboutStory}
-                alt="Lealia Advisory Partners Team"
-                width={1200}
-                height={800}
-                loading="lazy"
-                decoding="async"
-                className="relative rounded-2xl shadow-[var(--shadow-elegant)] w-full"
-              />
-            </motion.div>
-
-            <div className="lg:col-span-7 space-y-6 font-body font-light text-muted-foreground leading-relaxed text-lg">
-              <p>{t("about.story.p1")}</p>
-              <p>{t("about.story.p2")}</p>
-              <p>{t("about.story.p3")}</p>
-
-              <motion.div
-                initial={{ opacity: 0 }}
-                whileInView={{ opacity: 1 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.6, delay: 0.3 }}
-                className="pt-6"
-              >
-                <Link
-                  to={buildPath(language, "/team")}
-                  className="group inline-flex items-center gap-3 text-primary font-heading font-semibold text-base tracking-wide link-underline"
-                >
-                  {t("nav.team")}
-                  <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
-                </Link>
-              </motion.div>
-            </div>
-          </div>
         </div>
       </section>
 
