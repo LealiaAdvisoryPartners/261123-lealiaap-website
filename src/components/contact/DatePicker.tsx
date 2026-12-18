@@ -230,7 +230,7 @@ export const DatePicker = forwardRef<HTMLButtonElement, Props>(function DatePick
                     key={w.long}
                     scope="col"
                     abbr={w.long}
-                    className="pb-1 text-center text-[0.6875rem] font-medium uppercase tracking-wide text-muted-foreground"
+                    className="pb-1 text-center text-xs font-medium text-muted-foreground"
                   >
                     {w.short}
                   </th>

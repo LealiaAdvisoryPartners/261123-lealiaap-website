@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 
-export const LABEL_CLASS = "block text-xs font-medium uppercase tracking-[0.2em]";
+export const LABEL_CLASS = "block text-[13px] font-medium text-foreground";
 
 /** Rótulo, controlo, ajuda e erro ligados por id/aria-describedby. */
 export function Field({

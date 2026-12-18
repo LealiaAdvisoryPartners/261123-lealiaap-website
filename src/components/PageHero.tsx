@@ -12,16 +12,11 @@ interface FloatingOrbProps {
   animationDelay?: string;
 }
 
-/** Círculo desfocado decorativo com animação float-slow. */
-export const FloatingOrb = ({ className, color = "accent", alpha, animationDelay }: FloatingOrbProps) => {
-  const background = `radial-gradient(circle, hsl(var(--${color}) / ${alpha}), transparent 70%)`;
-  return (
-    <div
-      className={`absolute ${className} rounded-full float-slow pointer-events-none`}
-      style={animationDelay ? { background, animationDelay } : { background }}
-    />
-  );
-};
+/**
+ * Antigo círculo desfocado decorativo, retirado no design "sharp" (sem brilhos nem gradientes).
+ * Mantém a assinatura para não partir quem o usa; não desenha nada.
+ */
+export const FloatingOrb = (_props: FloatingOrbProps) => null;
 
 interface PageHeroProps {
   eyebrow: string;
@@ -46,7 +41,7 @@ export const PageHero = ({ eyebrow, title, orbs, parallax = 100, fade = false, t
   const opacity = useTransform(scrollYProgress, [0, 1], [1, 0.2]);
 
   return (
-    <section ref={heroRef} className="relative overflow-hidden grain" style={{ background: "var(--gradient-hero)" }}>
+    <section ref={heroRef} className="relative overflow-hidden border-b border-border" style={{ background: "var(--gradient-hero)" }}>
       {orbs}
       <motion.div
         style={fade ? { y, opacity } : { y }}

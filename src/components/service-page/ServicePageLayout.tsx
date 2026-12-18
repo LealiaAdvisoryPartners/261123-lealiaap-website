@@ -118,7 +118,7 @@ export const ServicePageLayout = ({
                 <AccentTitle text={steps.title} />
               </h2>
               {steps.duration && (
-                <p className="mt-6 inline-flex items-center gap-2 text-xs uppercase tracking-[0.25em] text-accent font-medium">
+                <p className="mt-6 inline-flex items-center gap-2 text-xs text-accent font-medium">
                   <Clock className="w-3.5 h-3.5" aria-hidden />
                   {steps.duration}
                 </p>

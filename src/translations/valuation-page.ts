@@ -102,7 +102,7 @@ export const pageCopy: Record<Language, PageCopy> = {
         },
         {
           numero: "06",
-          titulo: "Equity Bridge e contexto da transação",
+          titulo: "Equity bridge e contexto da transação",
           texto:
             "Passagem de Enterprise Value a Equity Value - dívida, caixa e imóvel no perímetro - e leitura e enquadramento da estrutura de transação pretendida.",
         },
@@ -120,7 +120,7 @@ export const pageCopy: Record<Language, PageCopy> = {
         },
         {
           numero: "09",
-          titulo: "Drivers de valor, Riscos, e preparação para mercado",
+          titulo: "Drivers de valor, riscos, e preparação para mercado",
           texto:
             "Fatores que expandem ou comprimem o valor, riscos identificados com mitigantes e plano de ação imediato para maximizar o negócio antes de ir a mercado.",
         },

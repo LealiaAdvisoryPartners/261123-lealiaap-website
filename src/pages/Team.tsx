@@ -29,7 +29,7 @@ const reveal = (delay = 0) => ({
   transition: { duration: 0.7, delay },
 });
 
-const label = "text-[11px] tracking-[0.2em] uppercase font-heading";
+const label = "text-[13px] font-heading";
 
 /**
  * Página Equipa: um perfil por sócio, lado a lado e com a mesma estrutura, onde cada um fala de si

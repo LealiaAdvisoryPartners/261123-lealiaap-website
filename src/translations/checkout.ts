@@ -43,7 +43,7 @@ export type CheckoutCopy = {
 
 export const checkoutCopy: Record<Language, CheckoutCopy> = {
   pt: {
-    eyebrow: "RELATÓRIO COMPLETO",
+    eyebrow: "Relatório completo",
     heading: "Desbloqueie o relatório completo",
     lead: "O relatório completo entrega a análise sem secções bloqueadas, com avaliação por múltiplos e por fluxos de caixa descontados, análises de sensibilidade e um plano concreto de preparação para o mercado.",
     priceNote: "Pagamento único · IVA incluído",
@@ -67,7 +67,7 @@ export const checkoutCopy: Record<Language, CheckoutCopy> = {
     paidPendingInvoice: "A fatura será enviada para o seu e-mail no prazo máximo de 3 dias úteis.",
     openReport: "Abrir o relatório completo",
     summary: {
-      brand: "LEALIA ADVISORY · AVALIAÇÃO DE EMPRESAS",
+      brand: "Lealia Advisory · avaliação de empresas",
       product: "Relatório completo de avaliação",
       reference: "Avaliação associada",
       secure: "Pagamento encriptado e processado pela Stripe",
@@ -88,7 +88,7 @@ export const checkoutCopy: Record<Language, CheckoutCopy> = {
     },
   },
   en: {
-    eyebrow: "FULL REPORT",
+    eyebrow: "Full report",
     heading: "Unlock the complete report",
     lead: "The full report delivers the analysis with no locked sections: market multiples and discounted cash flow valuation, sensitivity analyses and a concrete market-readiness plan.",
     priceNote: "One-off payment · VAT included",
@@ -112,7 +112,7 @@ export const checkoutCopy: Record<Language, CheckoutCopy> = {
     paidPendingInvoice: "The invoice will be sent to your email within 3 business days.",
     openReport: "Open the full report",
     summary: {
-      brand: "LEALIA ADVISORY · BUSINESS VALUATION",
+      brand: "Lealia Advisory · business valuation",
       product: "Full valuation report",
       reference: "Linked valuation",
       secure: "Encrypted payment processed by Stripe",
@@ -133,7 +133,7 @@ export const checkoutCopy: Record<Language, CheckoutCopy> = {
     },
   },
   es: {
-    eyebrow: "INFORME COMPLETO",
+    eyebrow: "Informe completo",
     heading: "Desbloquee el informe completo",
     lead: "El informe completo entrega el análisis sin secciones bloqueadas, con valoración por múltiplos y por flujos de caja descontados, análisis de sensibilidad y un plan concreto de preparación para el mercado.",
     priceNote: "Pago único · IVA incluido",
@@ -157,7 +157,7 @@ export const checkoutCopy: Record<Language, CheckoutCopy> = {
     paidPendingInvoice: "La factura se enviará a su correo electrónico en un plazo máximo de 3 días hábiles.",
     openReport: "Abrir el informe completo",
     summary: {
-      brand: "LEALIA ADVISORY · VALORACIÓN DE EMPRESAS",
+      brand: "Lealia Advisory · valoración de empresas",
       product: "Informe completo de valoración",
       reference: "Valoración asociada",
       secure: "Pago cifrado y procesado por Stripe",

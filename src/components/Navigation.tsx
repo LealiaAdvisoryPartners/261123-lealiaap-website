@@ -16,9 +16,9 @@ const SERVICES_SECTION = new Set<string>(["services", ...NAV_SERVICE_SLUGS]);
 /** Atraso ao fechar o submenu ao sair com o rato (permite chegar ao painel). */
 const HOVER_CLOSE_DELAY = 160;
 
-const PLAIN_LINK = "text-sm tracking-wide font-body link-underline transition-colors hover:text-accent";
+const PLAIN_LINK = "text-sm font-body link-underline transition-colors hover:text-primary";
 const PILL_LINK =
-  "text-sm tracking-wide font-body transition-colors hover:text-accent border border-accent rounded-full px-3 py-1 bg-transparent whitespace-nowrap";
+  "text-sm font-body transition-colors hover:text-primary border border-border hover:border-primary/40 rounded-sm px-3 py-1.5 bg-transparent whitespace-nowrap";
 
 const Navigation = () => {
   const [isOpen, setIsOpen] = useState(false);
