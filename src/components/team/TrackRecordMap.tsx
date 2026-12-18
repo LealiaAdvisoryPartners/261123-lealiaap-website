@@ -139,7 +139,7 @@ export const TrackRecordMap = ({ copy }: { copy: TeamMapCopy }) => {
           <span className="absolute h-0 w-0" style={pct(P.panama)}>
             <span className="absolute bottom-0 left-0 -translate-x-2/3 flex flex-col-reverse items-center gap-1 pb-1">
               <span className="block w-px h-3 sm:h-5 shrink-0 bg-primary/35" />
-              <span className={`${labelText} font-heading font-semibold uppercase tracking-[0.16em] text-primary/80`}>
+              <span className={`${labelText} font-heading font-semibold text-primary/80`}>
                 {copy.countries.find((c) => c.key === "panama")?.name}
               </span>
             </span>

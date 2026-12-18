@@ -4,7 +4,8 @@ interface SplitTextProps {
   children: string;
   className?: string;
   as?: "h1" | "h2" | "h3" | "p" | "span" | "div";
-  highlightLast?: number; // highlight last N words with serif-accent text-accent
+  /** Mantido por compatibilidade: já não há palavras em destaque. */
+  highlightLast?: number;
 }
 
 const wordVariants: Variants = {
@@ -24,13 +25,10 @@ export const SplitText = ({
   children,
   className = "",
   as = "h1",
-  highlightLast,
 }: SplitTextProps) => {
   const words = children.split(" ");
   const Tag = motion[as] as typeof motion.h1;
 
-  const isHighlighted = (idx: number) =>
-    !!highlightLast && idx >= words.length - highlightLast;
 
   return (
     <Tag
@@ -49,9 +47,7 @@ export const SplitText = ({
           <motion.span
             custom={i}
             variants={wordVariants}
-            className={`inline-block ${
-              isHighlighted(i) ?"serif-accent text-accent" : ""
-            }`}
+            className="inline-block"
           >
             {word}
             {i < words.length - 1 ? "\u00A0" : ""}

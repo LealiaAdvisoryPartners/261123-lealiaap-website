@@ -205,7 +205,7 @@ const pt: ServicePagesCopy = {
         items: [
           { label: "Avaliação de empresas", path: "/valuation", text: "Relatório preliminar gratuito, relatório completo e avaliações à medida." },
           { label: "M&A Buy-side", path: "/buy-side", text: "Estratégia de aquisições, análise de alvos, due diligence e negociação." },
-          { label: "Melhoria de Performance", path: "/performance", text: "Diagnóstico, plano e implementação para aumentar rentabilidade e caixa." },
+          { label: "Melhoria de performance", path: "/performance", text: "Diagnóstico, plano e implementação para aumentar rentabilidade e caixa." },
         ],
       },
       final: {
@@ -218,7 +218,7 @@ const pt: ServicePagesCopy = {
 
     performance: {
       hero: {
-        eyebrow: "Melhoria de Performance",
+        eyebrow: "Melhoria de performance",
         title: "Mais rentabilidade e mais caixa, com impacto mensurável",
         highlightLast: 2,
         intro: [
@@ -301,7 +301,7 @@ const pt: ServicePagesCopy = {
   },
   valuation: {
     nav: "Avaliação",
-    title: "Avaliação de Empresas",
+    title: "Avaliação de empresas",
     desc: "Avaliações independentes de empresas, unidades de negócio e ativos individuais. A metodologia é escolhida caso a caso (por exemplo, fluxos de caixa descontados, múltiplos de mercado e transações comparáveis), com análise dos drivers de valor e análise de cenários e de sensibilidade. Servem processos de M&A, reorganizações societárias, entradas e saídas de acionistas ou planos de incentivos.",
     items: [
       { tag: "Online", title: "Relatório preliminar gratuito", text: "Um intervalo de valor indicativo, enviado em menos de 3 dias úteis." },
@@ -463,7 +463,7 @@ const en: ServicePagesCopy = {
         items: [
           { label: "Company valuation", path: "/valuation", text: "Free preliminary report, full report and bespoke valuations." },
           { label: "M&A Buy-side", path: "/buy-side", text: "Acquisition strategy, target analysis, due diligence and negotiation." },
-          { label: "Performance Improvement", path: "/performance", text: "Diagnosis, plan and implementation to improve profitability and cash." },
+          { label: "Performance improvement", path: "/performance", text: "Diagnosis, plan and implementation to improve profitability and cash." },
         ],
       },
       final: {
@@ -476,7 +476,7 @@ const en: ServicePagesCopy = {
 
     performance: {
       hero: {
-        eyebrow: "Performance Improvement",
+        eyebrow: "Performance improvement",
         title: "Higher profitability and cash generation, with measurable impact",
         highlightLast: 2,
         intro: [
@@ -559,7 +559,7 @@ const en: ServicePagesCopy = {
   },
   valuation: {
     nav: "Valuation",
-    title: "Company Valuation",
+    title: "Company valuation",
     desc: "Independent valuations of companies, business units and individual assets. The methodology is chosen case by case (for example, discounted cash flow, market multiples and comparable transactions), with value-driver analysis and scenario and sensitivity analysis. They support M&A processes, corporate reorganisations, shareholder entries and exits or incentive schemes.",
     items: [
       { tag: "Online", title: "Free preliminary report", text: "An indicative value range, sent in under 3 business days." },
@@ -721,7 +721,7 @@ const es: ServicePagesCopy = {
         items: [
           { label: "Valoración de empresas", path: "/valuation", text: "Informe preliminar gratuito, informe completo y valoraciones a medida." },
           { label: "M&A Buy-side", path: "/buy-side", text: "Estrategia de adquisiciones, análisis de objetivos, due diligence y negociación." },
-          { label: "Mejora del Desempeño", path: "/performance", text: "Diagnóstico, plan e implementación para mejorar rentabilidad y caja." },
+          { label: "Mejora del desempeño", path: "/performance", text: "Diagnóstico, plan e implementación para mejorar rentabilidad y caja." },
         ],
       },
       final: {
@@ -734,7 +734,7 @@ const es: ServicePagesCopy = {
 
     performance: {
       hero: {
-        eyebrow: "Mejora del Desempeño",
+        eyebrow: "Mejora del desempeño",
         title: "Más rentabilidad y más caja, con impacto medible",
         highlightLast: 2,
         intro: [
@@ -817,7 +817,7 @@ const es: ServicePagesCopy = {
   },
   valuation: {
     nav: "Valoración",
-    title: "Valoración de Empresas",
+    title: "Valoración de empresas",
     desc: "Valoraciones independientes de empresas, unidades de negocio y activos individuales. La metodología se elige caso a caso (por ejemplo, descuento de flujos de caja, múltiplos de mercado y transacciones comparables), con análisis de los drivers de valor y análisis de escenarios y de sensibilidad. Sirven para procesos de M&A, reorganizaciones societarias, entradas y salidas de accionistas o planes de incentivos.",
     items: [
       { tag: "Online", title: "Informe preliminar gratuito", text: "Un rango de valor indicativo, enviado en menos de 3 días hábiles." },

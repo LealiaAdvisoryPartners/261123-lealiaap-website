@@ -8,7 +8,8 @@ export default {
       fontFamily: {
         heading: ['Raleway', 'system-ui', 'sans-serif'],
         body: ['Raleway', 'system-ui', 'sans-serif'],
-        serif: ['Playfair Display', 'serif'],
+        // Sem serif: tudo em Raleway (o nome fica para não partir quem usa font-serif)
+        serif: ['Raleway', 'system-ui', 'sans-serif'],
       },
       // text-accent usa um dourado com contraste suficiente para o fundo (ver --accent-text);
       // bg-accent, border-accent, etc. mantêm o dourado da marca.
@@ -50,10 +51,18 @@ export default {
           foreground: "hsl(var(--card-foreground))",
         },
       },
+      // Cantos retos: os arredondamentos grandes passam a 4–6px
       borderRadius: {
         lg: "var(--radius)",
-        md: "calc(var(--radius) - 2px)",
-        sm: "calc(var(--radius) - 4px)",
+        md: "calc(var(--radius) - 1px)",
+        sm: "2px",
+        xl: "4px",
+        "2xl": "6px",
+        "3xl": "8px",
+      },
+      // font-light (usado em ~135 sítios) passa a 400: texto mais firme e legível com Raleway
+      fontWeight: {
+        light: "400",
       },
       keyframes: {
         "accordion-down": {

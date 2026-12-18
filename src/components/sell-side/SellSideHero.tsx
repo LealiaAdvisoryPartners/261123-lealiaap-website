@@ -71,7 +71,7 @@ export const SellSideHero = ({ copy, valuationPath, meetingPath, journey, goTo }
               className="hidden lg:block lg:col-span-5"
             >
               <div className="glass rounded-3xl p-8 shadow-[var(--shadow-elegant)]">
-                <p className="flex items-center gap-2 text-xs uppercase tracking-[0.25em] text-muted-foreground mb-6">
+                <p className="flex items-center gap-2 text-xs text-muted-foreground mb-6">
                   <Clock className="w-3.5 h-3.5 text-accent" aria-hidden />
                   {j.duration}
                 </p>
@@ -131,7 +131,7 @@ export const SellSideHero = ({ copy, valuationPath, meetingPath, journey, goTo }
                         className="font-heading font-light text-primary text-5xl md:text-[2.75rem] lg:text-[3.25rem] leading-none tracking-tight"
                       />
                       {f.caption && (
-                        <span className="mt-2 text-[11px] uppercase tracking-[0.2em] text-accent font-medium">{f.caption}</span>
+                        <span className="mt-2 text-[13px] text-accent font-medium">{f.caption}</span>
                       )}
                     </span>
                   ))}

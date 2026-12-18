@@ -68,7 +68,7 @@ const About = () => {
               <AccentTitle text={t("about.story.title")} />
             </h2>
             {showFounded && (
-              <p className="mt-6 text-xs tracking-[0.2em] uppercase font-heading text-accent">
+              <p className="mt-6 text-xs font-heading text-accent">
                 <PendingText text={copy.story.founded} />
               </p>
             )}
@@ -126,7 +126,7 @@ const About = () => {
           <div className="grid grid-cols-1 md:grid-cols-2 gap-5 md:gap-6">
             {DIFFERENTIATORS.map((key, index) => (
               <motion.article key={key} {...reveal(index * 0.08)} className="gradient-border flex flex-col p-7 md:p-9">
-                <span className="text-xs text-accent tracking-[0.2em] font-heading">0{index + 1}</span>
+                <span className="text-xs text-accent font-heading">0{index + 1}</span>
                 <h3 className="mt-4 text-2xl md:text-[1.7rem] font-heading font-light text-primary leading-snug">
                   {t(`about.whyus.${key}`)}
                 </h3>

@@ -148,13 +148,13 @@ export function UpgradeCheckout({
     </div>
   ) : (
     <div className="lg:sticky lg:top-28">
-      <p className="text-[10px] tracking-[0.28em] text-accent">{s.brand}</p>
+      <p className="text-[13px] text-accent">{s.brand}</p>
       <h1 className="section-title mt-5 text-3xl md:text-4xl">{c.heading}</h1>
       <p className="mt-5 text-sm leading-relaxed font-light text-muted-foreground">{c.lead}</p>
 
       <div className="mt-8 border border-border bg-background/60 p-6">
         {produto}
-        <p className="mt-3 text-[11px] tracking-wide uppercase text-muted-foreground">{c.priceNote}</p>
+        <p className="mt-3 text-[13px] text-muted-foreground">{c.priceNote}</p>
       </div>
 
       <ul className="mt-8 space-y-3 text-xs font-light text-muted-foreground">
@@ -179,7 +179,7 @@ export function UpgradeCheckout({
       {compacto && (
         <div className="mb-6 border-b border-border pb-6">{produto}</div>
       )}
-      <p className="text-xs tracking-[0.2em] uppercase text-muted-foreground">{s.paymentTitle}</p>
+      <p className="text-xs text-muted-foreground">{s.paymentTitle}</p>
 
       {fase === "encaminhar" ? (
         <div className="mt-8 flex items-center gap-3 text-sm font-light text-muted-foreground">
@@ -242,7 +242,7 @@ export function UpgradeCheckout({
                 { label: c.addressLabel, value: morada, set: setMorada },
               ].map((campo) => (
                 <label key={campo.label} className="block">
-                  <span className="text-[11px] tracking-wide uppercase text-muted-foreground">{campo.label}</span>
+                  <span className="text-[13px] text-muted-foreground">{campo.label}</span>
                   <input
                     value={campo.value}
                     onChange={(e) => campo.set(e.target.value)}
