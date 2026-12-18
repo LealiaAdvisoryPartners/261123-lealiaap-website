@@ -214,8 +214,6 @@ export const en = {
 
   // About Page
   "about.title": "About Lealia",
-  "about.intro":
-    "Lealia Advisory Partners is an independent financial advisory firm focused on SMEs and lower mid-market firms in Iberia. We specialize in M&A and complementary corporate finance services across industries. With in-depth market knowledge and a client-centric approach, we deliver solutions that create lasting value for our clients.",
   "about.whyus.title": "Why Lealia?",
   "about.whyus.rigor": "Rigour in execution",
   "about.whyus.rigor.desc": "From the teaser to the financial model, every document is prepared and reviewed by the partners. We test the numbers before they reach an investor, so due diligence brings no surprises.",
@@ -239,12 +237,6 @@ export const en = {
   "about.cta": "Let's talk about your company",
   "about.cta.desc": "A first conversation with the partners, confidential and with no commitment.",
   "about.story.title": "History",
-  "about.story.p1":
-    "Lealia Advisory Partners was created to provide high-quality strategic advice and partner-led execution, with a strong focus on M&A and corporate finance transactions in the Iberian SME and lower mid-market segment across all industries. We offer end-to-end support, always aligned with our clients’ short and long-term objectives.",
-  "about.story.p2":
-    "Our founders and Managing Partners bring extensive experience, having worked directly with private equity–backed and family-owned businesses with a strong appetite for M&A. Over their careers, they have been involved in more than 50 transactions, worth over €400m, from origination through to closing, working closely with multiple stakeholders at each stage of the process.",
-  "about.story.p3":
-    "Looking ahead, our ambition is to become the trusted long-term partner for entrepreneurs, families and investors navigating strategic decisions in the Iberian market. We are building Lealia on a simple principle: independent, conflict-free advice, rigorous analysis and a genuinely collaborative approach, so that every mandate is treated as a long-term relationship rather than a one-off transaction.",
 
   // Team Page
   "teampage.title": "Meet Our Team",
@@ -252,21 +244,9 @@ export const en = {
     "Our team combines market knowledge, analytical rigor, and a genuine commitment to client success. Our founders and managing partners have a hands-on approach to consulting and take their experience in M&A advisory, strategy consulting, and operational improvement to every engagement.",
   "teampage.role": "Managing Partner",
   "teampage.bio1.p1":
-    "Ricardo is an M&A professional with around 10 years of experience leading cross-border transactions across Europe.",
-  "teampage.bio1.p2":
-    "Before founding Lealia, he drove inorganic growth for PE-backed healthcare platforms Veonet and Affidea, managing the full M&A lifecycle from sourcing and valuation through to negotiation, signing and closing, as well as post-closing performance follow-up.",
-  "teampage.bio1.p3":
-    "He began his career in Financial Advisory at Deloitte Portugal and later joined PwC España’s Transaction Services team, where he led financial due diligence projects across multiple sectors and geographies.",
-  "teampage.bio1.p4":
-    "Ricardo holds a Master’s degree in Finance from Católica Lisbon School of Business & Economics and a Bachelor’s degree in Management from ISEG – Lisbon School of Economics and Management.",
+    "M&A professional with more than 10 years of hands-on transaction experience. Led the inorganic expansion of two market-leading groups in Europe and Iberia.",
   "teampage.bio2.p1":
     "Duarte Rocha Pereira is a finance and M&A professional with experience supporting cross-border investments and transactions within the renewable energy sector across Europe and Latin America.",
-  "teampage.bio2.p2":
-    " He led financial modeling & valuation for Solar and BESS projects for Infraventus Group, while supporting capital allocation decisions and fundraising. Duarte managed the full transaction cycle, including due diligence coordination, negotiation support, transaction documentation, and post-closing activities for multi-asset portfolios.",
-  "teampage.bio2.p3":
-    "Prior to founding Lealia, Duarte expanded his experience as a freelance consultant, developing valuation models and investment pitches for real estate projects in Portugal.",
-  "teampage.bio2.p4":
-    "He began his career in FP&A at Philip Morris International and holds a Bachelor’s degree in Economics from ISEG – Lisbon School of Economics and Management.",
   "teampage.cta": "Ready to Work Together?",
   "teampage.cta.desc":
     "Reach out to our team so we can answer any question and understando how we can help your business achieve its strategic goals.",

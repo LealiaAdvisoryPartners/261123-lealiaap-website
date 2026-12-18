@@ -218,8 +218,6 @@ export const es = {
 
   // About Page
   "about.title": "Sobre Lealia",
-  "about.intro":
-    "Lealia Advisory Partners es una firma independiente de asesoramiento financiero especializada en pymes y empresas del lower mid-market en la Península Ibérica. Estamos especializados en M&A y en servicios complementarios de corporate finance en múltiples sectores. Con un profundo conocimiento del mercado y un enfoque centrado en el cliente, generamos resultados que crean valor sostenible a largo plazo.",
   "about.whyus.title": "¿Por qué Lealia?",
   "about.whyus.rigor": "Rigor en la ejecución",
   "about.whyus.rigor.desc": "Del teaser al modelo financiero, cada documento lo preparan y revisan los socios. Probamos los números antes de que lleguen a un inversor, para que la due diligence no traiga sorpresas.",
@@ -243,12 +241,6 @@ export const es = {
   "about.cta": "Hablemos de su empresa",
   "about.cta.desc": "Una primera conversación con los socios, confidencial y sin compromiso.",
   "about.story.title": "Historia",
-  "about.story.p1":
-    "Lealia Advisory Partners nace con el objetivo de ofrecer asesoramiento estratégico de alta calidad y ejecución liderada directamente por los socios, con un fuerte foco en transacciones de M&A y corporate finance en el segmento de pymes y lower mid-market ibérico.",
-  "about.story.p2":
-    "Nuestros fundadores y Managing Partners cuentan con una amplia experiencia trabajando con empresas participadas por private equity y grupos familiares con una clara vocación de crecimiento vía M&A. A lo largo de sus trayectorias han participado en más de 50 transacciones, por más de 400 M€, desde la originación hasta el cierre.",
-  "about.story.p3":
-    "Nuestra ambición es convertirnos en el socio de referencia para empresarios, familias e inversores en la toma de decisiones estratégicas en el mercado ibérico, bajo principios de independencia, ausencia de conflictos, rigor analítico y una colaboración genuina a largo plazo.",
 
   // Team Page
   "teampage.title": "Nuestro Equipo",
@@ -256,21 +248,9 @@ export const es = {
     "Nuestro equipo combina conocimiento del mercado, rigor analítico y un firme compromiso con el éxito de nuestros clientes. Los fundadores y Managing Partners mantienen una implicación directa en cada mandato, aportando su experiencia en M&A, consultoría estratégica y mejora operativa.",
   "teampage.role": "Managing Partner",
   "teampage.bio1.p1":
-    "Con cerca de 10 años de experiencia en M&A, ha liderado transacciones transfronterizas en distintos mercados europeos.",
-  "teampage.bio1.p2":
-    "Antes de la fundación de Lealia, fue responsable del crecimiento inorgánico de plataformas sanitarias participadas por private equity, incluyendo Veonet y Affidea, gestionando el ciclo completo de M&A desde la originación y valoración hasta la negociación, firma, cierre y seguimiento post-cierre.",
-  "teampage.bio1.p3":
-    "Inició su carrera en Financial Advisory en Deloitte Portugal y posteriormente formó parte del equipo de Transaction Services de PwC España, donde lideró proyectos de due diligence financiera en múltiples sectores y geografías.",
-  "teampage.bio1.p4":
-    "Es Máster en Finanzas por Católica Lisbon School of Business & Economics y Licenciado en Gestión por ISEG – Lisbon School of Economics and Management.",
+    "Profesional de M&A con más de 10 años de experiencia directa en transacciones. Lideró la expansión inorgánica de dos grupos líderes de mercado en Europa y la Península Ibérica.",
   "teampage.bio2.p1":
     "Profesional de finanzas y M&A con experiencia en el apoyo a inversiones y transacciones transfronterizas en el sector de energías renovables en Europa y Latinoamérica.",
-  "teampage.bio2.p2":
-    "Lideró la modelización financiera y valoración de proyectos solares y BESS en Infraventus Group, apoyando decisiones de asignación de capital y procesos de financiación, así como la gestión integral del ciclo transaccional de carteras multi-asset.",
-  "teampage.bio2.p3":
-    "Asimismo, desarrolló actividad como consultor independiente, elaborando modelos de valoración y materiales de inversión para proyectos inmobiliarios en Portugal.",
-  "teampage.bio2.p4":
-    "Inició su carrera en FP&A en Philip Morris International y es Licenciado en Economía por ISEG – Lisbon School of Economics and Management.",
   "teampage.cta": "¿Trabajamos Juntos?",
   "teampage.cta.desc":
     "Póngase en contacto con nuestro equipo para resolver cualquier duda y analizar cómo podemos apoyar a su empresa en la consecución de sus objetivos estratégicos.",

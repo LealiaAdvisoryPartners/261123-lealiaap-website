@@ -1,22 +1,6 @@
 import type { Language } from "@/contexts/language-context";
 
 export type PageCopy = {
-  hero: {
-    titlePrefix: string;
-    titleAccent: string;
-    lead: string;
-    ctaPrimary: string;
-    ctaSecondary: string;
-  };
-  howItWorks: {
-    eyebrow: string;
-    heading: string;
-    steps: { n: string; t: string; d: string }[];
-  };
-  formSection: {
-    eyebrow: string;
-    heading: string;
-  };
   loading: string;
   sampleSection: {
     eyebrow: string;
@@ -54,38 +38,6 @@ export type PageCopy = {
 
 export const pageCopy: Record<Language, PageCopy> = {
   pt: {
-    hero: {
-      titlePrefix: "Quanto vale a sua empresa? ",
-      titleAccent: "Receba o relatório preliminar gratuito.",
-      lead: "Submeta os dados da sua PME em 5 minutos. A nossa equipa analisa os indicadores e envia-lhe um relatório preliminar gratuito e confidencial em menos de 3 dias úteis.",
-      ctaPrimary: "Avaliar a minha empresa agora",
-      ctaSecondary: "Falar com a equipa",
-    },
-    howItWorks: {
-      eyebrow: "Como funciona",
-      heading: "Três passos, uma análise de valor",
-      steps: [
-        {
-          n: "01",
-          t: "Preencha o questionário de sete passos",
-          d: "Sete passos curtos sobre setor, histórico financeiro e contexto. Realizado em menos de 5 minutos.",
-        },
-        {
-          n: "02",
-          t: "Receba o relatório preliminar gratuito",
-          d: "A nossa equipa valida e analisa os dados, monta o relatório da sua empresa\ne envia para o seu e-mail uma antevisão do mesmo em menos de 3 dias úteis.",
-        },
-        {
-          n: "03",
-          t: "Adquira o relatório completo e discuta a estratégia connosco",
-          d: "Receba a análise detalhada completa, e agende uma reunião de 20 minutos com a nossa equipa para discutir os resultados.",
-        },
-      ],
-    },
-    formSection: {
-      eyebrow: "Avaliação indicativa",
-      heading: "Inicie a análise da sua empresa",
-    },
     loading: "A registar a sua submissão…",
     sampleSection: {
       eyebrow: "Relatório completo",
@@ -182,38 +134,6 @@ export const pageCopy: Record<Language, PageCopy> = {
     },
   },
   en: {
-    hero: {
-      titlePrefix: "How much is your company worth? ",
-      titleAccent: "Receive your free preliminary report.",
-      lead: "Submit your SME's data in 5 minutes. Our team analyses the key indicators and sends you a free, confidential preliminary report in under 3 business days.",
-      ctaPrimary: "Value my company now",
-      ctaSecondary: "Speak with our team",
-    },
-    howItWorks: {
-      eyebrow: "How it works",
-      heading: "Three steps to a valuation",
-      steps: [
-        {
-          n: "01",
-          t: "Complete the seven-step questionnaire",
-          d: "Seven brief steps covering sector, financial history and context. Completed in under 5 minutes.",
-        },
-        {
-          n: "02",
-          t: "Receive the free preliminary report",
-          d: "Our team validates and analyses the data, builds your company's report\nand sends you a preview by email in under 3 business days..",
-        },
-        {
-          n: "03",
-          t: "Get the full report and discuss strategy with us",
-          d: "Receive the complete, detailed analysis, and schedule a 20-minute meeting with our team to discuss the results.",
-        },
-      ],
-    },
-    formSection: {
-      eyebrow: "Indicative valuation",
-      heading: "Start your company analysis",
-    },
     loading: "Registering your submission…",
     sampleSection: {
       eyebrow: "Full report",
@@ -310,38 +230,6 @@ export const pageCopy: Record<Language, PageCopy> = {
     },
   },
   es: {
-    hero: {
-      titlePrefix: "¿Cuánto vale su empresa? ",
-      titleAccent: "Reciba el informe preliminar gratuito.",
-      lead: "Envíe los datos de su pyme en 5 minutos. Nuestro equipo analiza los indicadores clave y le envía un informe preliminar gratuito y confidencial en menos de 3 días hábiles.",
-      ctaPrimary: "Valorar mi empresa ahora",
-      ctaSecondary: "Hablar con el equipo",
-    },
-    howItWorks: {
-      eyebrow: "Cómo funciona",
-      heading: "Tres pasos, un análisis de valor",
-      steps: [
-        {
-          n: "01",
-          t: "Complete el cuestionario de siete pasos",
-          d: "Siete pasos breves sobre sector, historial financiero y contexto. Se completa en menos de 5 minutos.",
-        },
-        {
-          n: "02",
-          t: "Reciba el informe preliminar gratuito",
-          d: "Nuestro equipo valida y analiza los datos, elabora el informe de su empresa\ny le envía un adelanto del mismo por correo electrónico en menos de 3 días hábiles.",
-        },
-        {
-          n: "03",
-          t: "Adquiera el informe completo y comente la estrategia con nosotros",
-          d: "Reciba el análisis detallado completo y programe una reunión de 20 minutos con nuestro equipo para comentar los resultados.",
-        },
-      ],
-    },
-    formSection: {
-      eyebrow: "Valoración indicativa",
-      heading: "Inicie el análisis de su empresa",
-    },
     loading: "Registrando su envío…",
     sampleSection: {
       eyebrow: "Informe completo",
