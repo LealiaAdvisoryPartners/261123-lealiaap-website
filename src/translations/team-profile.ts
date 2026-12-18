@@ -45,7 +45,7 @@ const pt: TeamProfileCopy = {
         { period: "[ano]", org: "Deloitte Portugal", role: "Financial Advisory: due diligence financeira, com especialização nos setores da saúde e da indústria" },
         { period: "[ano]", org: "PwC España", role: "Transaction Services: due diligence financeira em vários setores e geografias" },
         { period: "[ano]", org: "Veonet e Affidea", role: "Crescimento inorgânico de plataformas apoiadas por private equity, da originação ao pós-closing" },
-        { period: "[ano]", org: "Lealia Advisory Partners", role: "Fundador e Managing Partner. Conduz pessoalmente cada mandato, da primeira conversa ao fecho, ao lado de empresários que querem vender, comprar ou crescer" },
+        { period: "[ano]", org: "Lealia Advisory Partners", role: "Fundador e Managing Partner. Responsável pela execução de transações de M&A e pela relação com investidores, com participação na avaliação e na estruturação de cada operação" },
       ],
       deal: {
         meta: "[País] · [dimensão, ex.: 50–100 M€] · [ano]",
@@ -63,7 +63,7 @@ const pt: TeamProfileCopy = {
         { period: "[ano]", org: "Philip Morris International", role: "Financial Planning & Analysis em 5 mercados europeus, a acompanhar o crescimento do IQOS" },
         { period: "[ano]", org: "Grupo Infraventus", role: "Modelização, avaliação e transações de projetos solares e de armazenamento (BESS)" },
         { period: "[ano]", org: "Consultor independente", role: "Modelos de avaliação e materiais de investimento para projetos imobiliários e de negócio" },
-        { period: "[ano]", org: "Lealia Advisory Partners", role: "Fundador e Managing Partner. Conduz pessoalmente cada mandato, da primeira conversa ao fecho, ao lado de empresários que querem vender, comprar ou crescer" },
+        { period: "[ano]", org: "Lealia Advisory Partners", role: "Fundador e Managing Partner. Responsável pela avaliação de empresas, modelização financeira e corporate finance, com participação na execução e na negociação das transações" },
       ],
       deal: {
         meta: "[País] · [dimensão, ex.: 50–100 M€] · [ano]",
@@ -92,7 +92,7 @@ const en: TeamProfileCopy = {
         { period: "[year]", org: "Deloitte Portugal", role: "Financial Advisory: financial due diligence, specialising in healthcare and industrials" },
         { period: "[year]", org: "PwC España", role: "Transaction Services: financial due diligence across sectors and geographies" },
         { period: "[year]", org: "Veonet and Affidea", role: "Inorganic growth for PE-backed platforms, from sourcing to post-closing" },
-        { period: "[year]", org: "Lealia Advisory Partners", role: "Founder and Managing Partner. Personally leads every mandate, from the first conversation to closing, alongside business owners looking to sell, buy or grow" },
+        { period: "[year]", org: "Lealia Advisory Partners", role: "Founder and Managing Partner. Responsible for M&A transaction execution and investor relations, and involved in the valuation and structuring of each deal" },
       ],
       deal: {
         meta: "[Country] · [size, e.g. €50–100M] · [year]",
@@ -110,7 +110,7 @@ const en: TeamProfileCopy = {
         { period: "[year]", org: "Philip Morris International", role: "Financial Planning & Analysis across 5 European markets, supporting the growth of IQOS" },
         { period: "[year]", org: "Infraventus Group", role: "Modelling, valuation and transactions for solar and storage (BESS) projects" },
         { period: "[year]", org: "Independent consultant", role: "Valuation models and investment materials for real estate and business projects" },
-        { period: "[year]", org: "Lealia Advisory Partners", role: "Founder and Managing Partner. Personally leads every mandate, from the first conversation to closing, alongside business owners looking to sell, buy or grow" },
+        { period: "[year]", org: "Lealia Advisory Partners", role: "Founder and Managing Partner. Responsible for company valuation, financial modelling and corporate finance, and involved in executing and negotiating each transaction" },
       ],
       deal: {
         meta: "[Country] · [size, e.g. €50–100M] · [year]",
@@ -139,7 +139,7 @@ const es: TeamProfileCopy = {
         { period: "[año]", org: "Deloitte Portugal", role: "Financial Advisory: due diligence financiera, especializado en los sectores de salud e industria" },
         { period: "[año]", org: "PwC España", role: "Transaction Services: due diligence financiera en varios sectores y geografías" },
         { period: "[año]", org: "Veonet y Affidea", role: "Crecimiento inorgánico de plataformas participadas por private equity, de la originación al post-cierre" },
-        { period: "[año]", org: "Lealia Advisory Partners", role: "Fundador y Managing Partner. Dirige personalmente cada mandato, de la primera conversación al cierre, junto a empresarios que quieren vender, comprar o crecer" },
+        { period: "[año]", org: "Lealia Advisory Partners", role: "Fundador y Managing Partner. Responsable de la ejecución de transacciones de M&A y de la relación con inversores, con participación en la valoración y la estructuración de cada operación" },
       ],
       deal: {
         meta: "[País] · [tamaño, ej.: 50–100 M€] · [año]",
@@ -157,7 +157,7 @@ const es: TeamProfileCopy = {
         { period: "[año]", org: "Philip Morris International", role: "Financial Planning & Analysis en 5 mercados europeos, acompañando el crecimiento de IQOS" },
         { period: "[año]", org: "Grupo Infraventus", role: "Modelización, valoración y transacciones de proyectos solares y de almacenamiento (BESS)" },
         { period: "[año]", org: "Consultor independiente", role: "Modelos de valoración y materiales de inversión para proyectos inmobiliarios y de negocio" },
-        { period: "[año]", org: "Lealia Advisory Partners", role: "Fundador y Managing Partner. Dirige personalmente cada mandato, de la primera conversación al cierre, junto a empresarios que quieren vender, comprar o crecer" },
+        { period: "[año]", org: "Lealia Advisory Partners", role: "Fundador y Managing Partner. Responsable de la valoración de empresas, la modelización financiera y el corporate finance, con participación en la ejecución y la negociación de las transacciones" },
       ],
       deal: {
         meta: "[País] · [tamaño, ej.: 50–100 M€] · [año]",
