@@ -25,7 +25,7 @@ export const JourneyRail = ({ items, active, goTo, duration, listLabel }: Journe
 
   return (
     <aside className="hidden lg:block sticky top-28 self-start">
-      <p className="flex items-center gap-2 text-[13px] text-accent font-medium mb-8">
+      <p className="flex items-center gap-2 text-[11px] uppercase tracking-[0.25em] text-accent font-medium mb-8">
         <Clock className="w-3.5 h-3.5" aria-hidden />
         {duration}
       </p>

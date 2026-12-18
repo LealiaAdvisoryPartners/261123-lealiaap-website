@@ -20,13 +20,13 @@ function ContactCard({
 }) {
   const Heading = headingLevel;
   return (
-    <div className="relative flex min-w-0 flex-col rounded-sm border border-border bg-card p-6 sm:p-8 md:p-10">
+    <div className="gradient-border relative flex min-w-0 flex-col rounded-2xl p-6 sm:p-8 md:p-10" style={{ boxShadow: "var(--shadow-elegant)" }}>
       <div className="mb-8 flex items-start gap-4">
-        <span aria-hidden className="mt-1 shrink-0 text-accent">
+        <span aria-hidden className="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-accent/15 text-accent">
           {icon}
         </span>
         <div className="min-w-0">
-          <Heading className="font-heading text-xl text-primary md:text-2xl">{title}</Heading>
+          <Heading className="font-heading text-xl font-medium text-primary md:text-2xl">{title}</Heading>
           <p className="mt-1.5 text-sm font-light leading-relaxed text-muted-foreground">{text}</p>
         </div>
       </div>
@@ -38,10 +38,13 @@ function ContactCard({
 /** Email e telefone gerais da Lealia. */
 export function ContactDetails({ className = "" }: { className?: string }) {
   return (
-    <div className={`flex flex-col gap-3 text-base font-medium text-primary sm:flex-row sm:gap-8 ${className}`}>
+    <div
+      className={`flex flex-col gap-3 text-base font-semibold text-primary sm:flex-row sm:gap-8 ${className}`}
+      style={{ letterSpacing: "0.08em" }}
+    >
       <a href="mailto:geral@lealiaap.com" className="inline-flex items-center gap-2.5 link-underline transition-colors hover:text-accent">
         <Mail aria-hidden className="h-4 w-4 text-accent" />
-        geral@lealiaap.com
+        GERAL@LEALIAAP.COM
       </a>
       <a href="tel:+351929326311" className="inline-flex items-center gap-2.5 link-underline transition-colors hover:text-accent">
         <Phone aria-hidden className="h-4 w-4 text-accent" />

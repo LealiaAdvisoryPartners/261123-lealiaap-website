@@ -35,7 +35,7 @@ export const ServicesValuation = () => {
               transition={{ duration: 0.5, delay: index * 0.08 }}
               className="gradient-border p-7"
             >
-              <span className="text-[13px] text-accent font-medium">{item.tag}</span>
+              <span className="text-[10px] uppercase tracking-[0.3em] text-accent font-medium">{item.tag}</span>
               <h3 className="mt-3 font-heading font-light text-lg text-primary mb-2">{item.title}</h3>
               <p className="text-muted-foreground font-body font-light text-sm leading-relaxed">{item.text}</p>
             </motion.div>

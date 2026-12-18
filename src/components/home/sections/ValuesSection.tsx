@@ -1,14 +1,45 @@
 import { motion } from "framer-motion";
 import { Link } from "react-router-dom";
-import { ArrowRight } from "lucide-react";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { buildPath } from "@/lib/routing";
+import { Magnetic } from "@/components/motion/MagneticButton";
 import { InlineText } from "@/components/home/InlineText";
 
-/** Princípios: a única faixa azul-marinho da página inicial, em grelha de quatro. */
+interface Value {
+  title: string;
+  desc: string;
+}
+
+const ValueRow = ({ value, index }: { value: Value; index: number }) => (
+  <motion.div
+    initial={{ opacity: 0, y: 40 }}
+    whileInView={{ opacity: 1, y: 0 }}
+    viewport={{ once: true, margin: "-60px" }}
+    transition={{ duration: 0.9, delay: index * 0.08, ease: [0.16, 1, 0.3, 1] }}
+    className="group grid grid-cols-12 gap-4 items-baseline py-6 md:py-8 border-b border-primary-foreground/10 cursor-default"
+  >
+    <span className="col-span-2 md:col-span-1 text-[10px] tracking-[0.3em] text-accent">
+      0{index + 1}
+    </span>
+    <h4
+      className="col-span-10 md:col-span-4 font-heading text-primary-foreground transition-transform duration-700 group-hover:translate-x-2"
+      style={{ fontSize: "clamp(1.125rem, 1.8vw, 1.625rem)", fontWeight: 300, letterSpacing: "-0.01em" }}
+    >
+      {value.title}
+    </h4>
+    <p
+      className="col-start-3 md:col-start-6 col-span-10 md:col-span-7 text-primary-foreground/65 leading-relaxed text-sm md:text-base"
+      style={{ fontWeight: 300 }}
+    >
+      {value.desc}
+    </p>
+  </motion.div>
+);
+
+/* ---------- Act V: Values as scrolling list ---------- */
 const ValuesSection = () => {
   const { t, language } = useLanguage();
-  const values = [
+  const values: Value[] = [
     { title: t("values.integrity"), desc: t("values.integrity.desc") },
     { title: t("values.excellence"), desc: t("values.excellence.desc") },
     { title: t("values.partnership"), desc: t("values.partnership.desc") },
@@ -16,39 +47,37 @@ const ValuesSection = () => {
   ];
 
   return (
-    <section className="on-dark bg-primary text-primary-foreground">
-      <div className="mx-auto max-w-7xl px-4 py-20 sm:px-6 md:py-28 lg:px-8">
-        <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
-          <p className="eyebrow lg:col-span-3 lg:pt-3">{t("values.title")}</p>
-          <h2 className="font-heading text-3xl leading-[1.15] tracking-[-0.02em] text-primary-foreground md:text-4xl lg:col-span-9">
+    <section className="on-dark relative py-14 md:py-20 px-6">
+      <div className="max-w-5xl mx-auto">
+        <motion.div
+          initial={{ opacity: 0, y: 30 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: "-100px" }}
+          transition={{ duration: 1 }}
+          className="mb-10"
+        >
+          <span className="eyebrow mb-4">{t("values.title")}</span>
+          <h3
+            className="font-heading text-primary-foreground mt-4 max-w-3xl"
+            style={{ fontSize: "clamp(1.5rem, 3.5vw, 2.75rem)", fontWeight: 300, letterSpacing: "-0.02em" }}
+          >
             <InlineText text={t("home.values.heading")} />
-          </h2>
+          </h3>
+        </motion.div>
+
+        <div className="border-t border-primary-foreground/10">
+          {values.map((v, i) => (
+            <ValueRow key={v.title} value={v} index={i} />
+          ))}
         </div>
 
-        <ol className="mt-14 grid grid-cols-1 border-t border-primary-foreground/15 sm:grid-cols-2 lg:grid-cols-4">
-          {values.map((v, i) => (
-            <motion.li
-              key={v.title}
-              initial={{ opacity: 0, y: 12 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: "-60px" }}
-              transition={{ duration: 0.6, delay: i * 0.06, ease: [0.16, 1, 0.3, 1] }}
-              className="border-b border-primary-foreground/15 py-8 sm:pr-8 lg:border-b-0 lg:border-r lg:px-8 lg:first:pl-0 lg:last:border-r-0"
-            >
-              <span className="num-index">{String(i + 1).padStart(2, "0")}</span>
-              <h3 className="mt-4 font-heading text-xl text-primary-foreground">{v.title}</h3>
-              <p className="mt-3 text-sm leading-relaxed text-primary-foreground/70">{v.desc}</p>
-            </motion.li>
-          ))}
-        </ol>
-
-        <Link
-          to={buildPath(language, "/about")}
-          className="group mt-12 inline-flex items-center gap-2 text-sm font-medium text-primary-foreground"
-        >
-          <span className="link-underline">{t("values.cta")}</span>
-          <ArrowRight aria-hidden className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
-        </Link>
+        <div className="mt-12 flex justify-center">
+          <Magnetic>
+            <Link to={buildPath(language, "/about")} className="btn-gold">
+              {t("values.cta")}
+            </Link>
+          </Magnetic>
+        </div>
       </div>
     </section>
   );

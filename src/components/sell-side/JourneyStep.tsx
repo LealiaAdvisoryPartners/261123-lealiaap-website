@@ -41,7 +41,7 @@ export const JourneyStep = ({ id, index, eyebrow, title, children, receivesLabel
           viewport={{ once: true, margin: "-80px" }}
           transition={{ duration: 0.9, delay: 0.05, ease: EASE }}
         >
-          <span className="block text-[13px] text-accent font-medium mb-3 md:pt-2">{eyebrow}</span>
+          <span className="block text-[11px] uppercase tracking-[0.25em] text-accent font-medium mb-3 md:pt-2">{eyebrow}</span>
           <h3 id={`${id}-title`} className="text-2xl md:text-4xl font-heading font-light text-primary tracking-tight leading-tight max-w-3xl">
             {title}
           </h3>
@@ -58,12 +58,12 @@ export const JourneyStep = ({ id, index, eyebrow, title, children, receivesLabel
             transition={{ duration: 0.7, delay: 0.1, ease: EASE }}
             className="mt-10 rounded-2xl border border-primary/10 bg-card/70 p-5 md:p-6"
           >
-            <p className="text-[13px] text-muted-foreground mb-4">{receivesLabel}</p>
+            <p className="text-[11px] uppercase tracking-[0.25em] text-muted-foreground mb-4">{receivesLabel}</p>
             <ul className="flex flex-wrap gap-2">
               {receives.map((r) => (
                 <li
                   key={r}
-                  className="inline-flex items-center gap-2 rounded-sm border border-accent/30 bg-background px-3.5 py-1.5 text-sm font-body text-foreground"
+                  className="inline-flex items-center gap-2 rounded-full border border-accent/30 bg-background px-3.5 py-1.5 text-sm font-body text-foreground"
                 >
                   <Check className="w-3.5 h-3.5 text-accent flex-none" aria-hidden strokeWidth={2.5} />
                   {r}
@@ -78,7 +78,7 @@ export const JourneyStep = ({ id, index, eyebrow, title, children, receivesLabel
         <button
           type="button"
           onClick={() => goTo(next.id)}
-          className="group mt-10 inline-flex items-center gap-3 rounded-sm border border-accent/50 bg-accent/5 hover:bg-accent/10 hover:border-accent pl-5 pr-1.5 py-1.5 text-sm font-body text-left transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2"
+          className="group mt-10 inline-flex items-center gap-3 rounded-full border border-accent/50 bg-accent/5 hover:bg-accent/10 hover:border-accent pl-5 pr-1.5 py-1.5 text-sm font-body text-left transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2"
         >
           <span>
             <span className="text-muted-foreground">{next.word}: </span>

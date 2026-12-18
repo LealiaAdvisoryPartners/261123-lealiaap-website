@@ -47,20 +47,14 @@ export const pt = {
   "nav.contact": "Contacte-nos",
 
   // Hero
-  "hero.services": "Assessoria M&A e consultoria estratégica",
+  "hero.services": "ASSESSORIA M&A E CONSULTORIA ESTRATÉGICA",
   "hero.seo": "Venda de empresas e avaliação para PMEs em Portugal e Espanha",
 
   // Home - FluidHome
   "home.manifesto.eyebrow": "Uma boutique de M&A",
   "home.manifesto.words": "Apoiamos {i:fundadores,} famílias e {i:investidores} ao longo de toda a {a:transação}.",
-  "home.services.heading": "Assessoria à medida de cada operação.",
-  "home.services.subheading": "Venda e compra de empresas, avaliação e corporate finance, para PMEs e empresas do lower mid-market.",
-  "home.facts.deals.value": "50+",
-  "home.facts.deals.label": "transações no percurso dos sócios",
-  "home.facts.amount.value": "400 M€+",
-  "home.facts.amount.label": "em valor transacionado",
-  "home.facts.countries.value": "11",
-  "home.facts.countries.label": "países",
+  "home.services.heading": "Assessoria, {a:feita à medida}.",
+  "home.services.subheading": "Quatro modalidades. Uma convicção: o aconselhamento certo altera o resultado.",
   "home.hero.tagline": "Assessoria na venda, compra e avaliação de empresas em Portugal e Espanha.",
   "home.hero.ctaSell": "Vender a sua empresa",
   "home.hero.ctaValuation": "Avaliar a minha empresa",
@@ -76,35 +70,35 @@ export const pt = {
   "home.svc.cf": "Corporate Finance",
   "home.svc.cf.tag": "Planeamento financeiro",
   "home.svc.cf.desc": "Planos de negócio, estudos de viabilidade e modelos financeiros.",
-  "home.team.heading": "Os sócios conduzem cada mandato.",
-  "home.values.heading": "Como trabalhamos.",
+  "home.team.heading": "As {a:pessoas} por detrás da parceria.",
+  "home.values.heading": "Os princípios que {a:movem} cada interação.",
 
   // Valores Fundamentais
-  "values.title": "Princípios",
-  "values.integrity": "Soluções personalizadas",
+  "values.title": "A Nossa Base",
+  "values.integrity": "Soluções Personalizadas",
   "values.integrity.desc": "Prestamos assessoria financeira personalizada para cada cliente e transação.",
-  "values.excellence": "Análise setorial",
+  "values.excellence": "Análise Setorial",
   "values.excellence.desc":
     "Assessoria focada no mercado, com uma análise do setor em cada mandato para identificar valor, riscos e oportunidades.",
   "values.partnership": "Rede",
   "values.partnership.desc": "Rede ibérica-europeia ligando-o aos parceiros certos.",
-  "values.innovation": "Equipa dedicada",
+  "values.innovation": "Equipa Dedicada",
   "values.innovation.desc":
     "Profissionais experientes, proativos e totalmente alinhados com os objetivos dos clientes.",
-  "values.cta": "Saiba mais sobre a Lealia",
+  "values.cta": "Saiba Mais Sobre Nós",
 
   // Pré-visualização da Equipa
-  "team.title": "Equipa",
+  "team.title": "A Equipa",
   "team.subtitle":
     "Os nossos fundadores e managing partners são profissionais experientes com profundo conhecimento em M&A e finanças, tendo liderado mais de 50 transações, com mais de 400 M€ transacionados, em todas as fases do ciclo de M&A.",
-  "team.cta": "Conhecer a equipa",
+  "team.cta": "Conheça a Equipa",
 
   // Visão Geral dos Serviços
-  "services.title": "Serviços",
-  "services.cta": "Ver todos os serviços",
+  "services.title": "Os Serviços",
+  "services.cta": "Saiba Mais Sobre os Nossos Serviços",
 
   // Formulário de Contacto
-  "contact.title": "Contacto",
+  "contact.title": "Entre em Contacto",
   "contact.name": "Nome",
   "contact.email": "Email",
   "contact.company": "Empresa",
@@ -113,8 +107,8 @@ export const pt = {
   "contact.email.placeholder": "seu.email@empresa.com",
   "contact.company.placeholder": "Nome da sua empresa",
   "contact.message.placeholder": "Descreva as suas necessidades...",
-  "contact.submit": "Enviar mensagem",
-  "contact.success.title": "Mensagem enviada!",
+  "contact.submit": "Enviar Mensagem",
+  "contact.success.title": "Mensagem Enviada!",
   "contact.success.desc": "Obrigado pelo seu contacto. Responderemos brevemente.",
   "contact.heading.lead": "Vamos ",
   "contact.heading.accent": "conversar",
@@ -243,7 +237,7 @@ export const pt = {
   "about.moments.finance": "Preciso de um plano de negócio, de financiamento ou de melhorar a rentabilidade",
   "about.cta": "Vamos falar sobre a sua empresa",
   "about.cta.desc": "Uma primeira conversa com os sócios, confidencial e sem compromisso.",
-  "about.story.title": "A nossa história",
+  "about.story.title": "A Nossa História",
 
   // Página da Equipa
   "teampage.title": "Equipa",
@@ -254,7 +248,7 @@ export const pt = {
     "Profissional de M&A com mais de 10 anos de experiência direta em transações. Liderou a expansão inorgânica de dois grupos líderes de mercado na Europa e na Península Ibérica.",
   "teampage.bio2.p1":
     "Profissional de finanças e M&A com experiência em investimentos e transações transfronteiriças no setor das energias renováveis na Europa e América Latina.",
-  "teampage.cta": "Pronto para trabalharmos juntos?",
+  "teampage.cta": "Pronto para Trabalharmos Juntos?",
   "teampage.cta.desc":
     "Contacte a nossa equipa para esclarecer qualquer questão e perceber de que forma podemos apoiar a sua empresa.",
 
@@ -262,56 +256,56 @@ export const pt = {
   "servicespage.nav": "Serviços",
   "servicespage.buyside": "M&A Buy-Side",
   "servicespage.sellside": "M&A Sell-Side",
-  "servicespage.performance": "Melhoria de performance",
+  "servicespage.performance": "Melhoria de Performance",
   "servicespage.modeling": "Corporate Finance",
-  "servicespage.overview.title": "Os nossos serviços",
+  "servicespage.overview.title": "Os Nossos Serviços",
   "servicespage.overview.p1":
     "Na Lealia Advisory Partners prestamos serviços de assessoria abrangentes, apoiando empresas na navegação de processos complexos, otimização de desempenho e concretização de objetivos estratégicos de crescimento.",
   "servicespage.overview.p2":
     "A nossa atuação cobre todo o espectro de M&A e corporate finance, desde operações de compra e venda até iniciativas de melhoria de performance, modelização financeira e estudos de viabilidade. Combinamos a análise de cada setor com rigor analítico para maximizar o valor criado para os nossos clientes.",
   "servicespage.overview.p3":
     "Cada projeto é adaptado às suas necessidades, garantindo que a nossa estratégia está alinhada com os objetivos do negócio e contribuindo para valor duradouro.",
-  "servicespage.buyside.title": "Assessoria em aquisições (Buy-Side)",
+  "servicespage.buyside.title": "Assessoria em Aquisições (Buy-Side)",
   "servicespage.buyside.desc":
     "A nossa assessoria de buy-side apoia os clientes na definição de prioridades estratégicas, na identificação de oportunidades de aquisição e na execução bem-sucedida de transações. Prestamos apoio integral ao longo de todo o processo financeiro e transacional, incluindo avaliações, elaboração de planos de negócio, análise financeira detalhada, estruturação da operação e coordenação de processos de due diligence. Todas as etapas são conduzidas em estreita articulação com as equipas internas do cliente.",
-  "servicespage.buyside.step1": "Apoio na definição da estratégia",
-  "servicespage.buyside.step2": "Identificação de alvos",
-  "servicespage.buyside.step3": "Avaliação & estruturação",
-  "servicespage.buyside.step4": "Coordenação de due diligence",
-  "servicespage.buyside.step5": "Negociação & fecho",
-  "servicespage.sellside.title": "Assessoria em vendas (Sell-Side)",
+  "servicespage.buyside.step1": "Apoio na Definição da Estratégia",
+  "servicespage.buyside.step2": "Identificação de Alvos",
+  "servicespage.buyside.step3": "Avaliação & Estruturação",
+  "servicespage.buyside.step4": "Coordenação de Due Diligence",
+  "servicespage.buyside.step5": "Negociação & Fecho",
+  "servicespage.sellside.title": "Assessoria em Vendas (Sell-Side)",
   "servicespage.sellside.desc":
     "A nossa assessoria de sell-side acompanha empresários e acionistas ao longo de todo o processo de venda, desde a preparação da empresa e identificação dos principais fatores de criação de valor até ao posicionamento junto de investidores e parceiros estratégicos. Prestamos apoio em análise financeira, avaliação, preparação de materiais de marketing, identificação e abordagem de potenciais compradores, bem como suporte na negociação e no fecho da transação, garantindo um processo estruturado e alinhado com os objetivos do cliente.",
-  "servicespage.sellside.step1": "Análise inicial e avaliação",
-  "servicespage.sellside.step2": "Preparação de materiais para o processo de venda",
-  "servicespage.sellside.step3": "Seleção de compradores",
-  "servicespage.sellside.step4": "Coordenação de due diligence",
-  "servicespage.sellside.step5": "Negociação & closing",
+  "servicespage.sellside.step1": "Análise Inicial e Avaliação",
+  "servicespage.sellside.step2": "Preparação de Materiais para o Processo de Venda",
+  "servicespage.sellside.step3": "Seleção de Compradores",
+  "servicespage.sellside.step4": "Coordenação de Due Diligence",
+  "servicespage.sellside.step5": "Negociação & Closing",
   "servicespage.sellside.more": "Ver o processo completo",
-  "servicespage.performance.title": "Melhoria de performance",
+  "servicespage.performance.title": "Melhoria de Performance",
   "servicespage.performance.desc":
     "Os nossos serviços de melhoria de performance ajudam as empresas a identificar e captar eficiências operacionais, aumentar a rentabilidade e impulsionar o crescimento sustentável. Colaboramos com a sua equipa no desenvolvimento e implementação de estratégias que produzem resultados duradouros.",
   "servicespage.performance.step1": "Diagnóstico",
   "servicespage.performance.step1.desc": "Análise detalhada da situação atual da empresa",
-  "servicespage.performance.step2": "Desenvolvimento da estratégia",
+  "servicespage.performance.step2": "Desenvolvimento da Estratégia",
   "servicespage.performance.step2.desc": "Definição de um plano de melhoria adaptado às necessidades do negócio",
   "servicespage.performance.step3": "Implementação",
   "servicespage.performance.step3.desc": "Execução das iniciativas em conjunto com a sua equipa",
-  "servicespage.performance.step4": "Monitorização & otimização",
+  "servicespage.performance.step4": "Monitorização & Otimização",
   "servicespage.performance.step4.desc": "Acompanhamento contínuo dos resultados e ajuste da abordagem",
   "servicespage.modeling.title": "Corporate Finance",
   "servicespage.modeling.desc":
     "A nossa experiência em corporate finance permite-nos apoiar os clientes em decisões estratégicas e financeiras complexas. Prestamos assessoria em planeamento financeiro, avaliação de empresas, estruturação de operações e análise estratégica, recorrendo a ferramentas analíticas rigorosas que suportam a criação de valor sustentável.",
-  "servicespage.modeling.item1": "Plano de negócios",
+  "servicespage.modeling.item1": "Plano de Negócios",
   "servicespage.modeling.item1.desc":
     "Elaboração de planos de negócio completos, incluindo modelização financeira, projeções, análise de cenários e outputs detalhados.",
-  "servicespage.modeling.item3": "Estudos de viabilidade",
+  "servicespage.modeling.item3": "Estudos de Viabilidade",
   "servicespage.modeling.item3.desc":
     "Análises detalhadas sobre a viabilidade de projetos, potencial de mercado e retorno do investimento.",
-  "servicespage.modeling.item4": "Serviços financeiros ad hoc",
+  "servicespage.modeling.item4": "Serviços Financeiros Ad Hoc",
   "servicespage.modeling.item4.desc":
     "Contacte-nos para discutir como podemos apoiar as necessidades específicas da sua empresa.",
-  "servicespage.cta": "Pronto para alcançar os seus objetivos estratégicos?",
+  "servicespage.cta": "Pronto para Alcançar os Seus Objetivos Estratégicos?",
   "servicespage.cta.desc":
     "Fale connosco para explorar como podemos apoiar a sua empresa na concretização de objetivos estratégicos e na criação de valor sustentável.",
   "footer.faq": "FAQ",

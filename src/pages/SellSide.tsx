@@ -128,7 +128,7 @@ const SellSide = () => {
                 stepText={stepText}
                 showSteps={journey.showSteps}
               />
-              <p className="lg:hidden mt-6 text-[13px] text-accent font-medium">{journey.duration}</p>
+              <p className="lg:hidden mt-6 text-[11px] uppercase tracking-[0.25em] text-accent font-medium">{journey.duration}</p>
 
               {/* Etapa 0 — Antes de decidir */}
               <JourneyStep id={STEP_IDS[0]} index={0} eyebrow={before.short} title={before.title} next={nextOf(0)} goTo={goTo}>
@@ -291,7 +291,7 @@ const SellSide = () => {
               >
                 <summary className="flex cursor-pointer list-none items-center justify-between gap-6 py-5 text-left [&::-webkit-details-marker]:hidden focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded-md">
                   <span className="flex items-baseline gap-4">
-                    <span className="text-xs text-accent tabular-nums" aria-hidden>
+                    <span className="text-xs text-accent tracking-[0.2em] tabular-nums" aria-hidden>
                       {String(i + 1).padStart(2, "0")}
                     </span>
                     <h3 className="text-base md:text-lg font-heading font-light text-primary group-hover:text-accent transition-colors">{item.q}</h3>

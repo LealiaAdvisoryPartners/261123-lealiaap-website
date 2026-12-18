@@ -1,11 +1,10 @@
-@import url("https://fonts.googleapis.com/css2?family=Raleway:wght@400;500;600&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Raleway:wght@200;300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&family=Cinzel:wght@400;500;600&display=swap");
 
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
-/* Lealia Advisory Partners — design system "sharp": uma família (Raleway), azul-marinho,
-   dourado só como acento pontual, linhas finas em vez de sombras, cantos retos, sem gradientes. */
+/* Lealia Advisory Partners — Modern Fluid Design System */
 
 @layer base {
   :root {
@@ -46,25 +45,26 @@
     --input: 220 15% 90%;
     --ring: 36 55% 52%;
 
-    --radius: 0.25rem;
+    --radius: 0.875rem;
 
     /* Gradients */
-    --gradient-hero: hsl(var(--background));
-    --gradient-dark: hsl(var(--primary));
-    --gradient-gold: hsl(var(--primary));
-    --gradient-border: hsl(var(--border));
+    --gradient-hero:
+      radial-gradient(1200px 600px at 80% -10%, hsl(36 55% 52% / 0.1), transparent 60%),
+      radial-gradient(900px 500px at -10% 20%, hsl(220 50% 11% / 0.06), transparent 60%),
+      linear-gradient(180deg, hsl(30 20% 99%), hsl(30 20% 96%));
+    --gradient-dark: linear-gradient(135deg, hsl(220 55% 10%) 0%, hsl(220 45% 16%) 100%);
+    --gradient-gold: linear-gradient(135deg, hsl(36 55% 52%) 0%, hsl(40 70% 65%) 100%);
+    --gradient-border: linear-gradient(135deg, hsl(36 55% 52% / 0.45), hsl(220 50% 11% / 0.05));
 
     /* Shadows */
-    /* Sem sombras decorativas: a hierarquia faz-se com linhas finas e espaço. */
-    --shadow-soft: none;
-    --shadow-elegant: none;
-    --shadow-hover: none;
-    --shadow-gold: none;
+    --shadow-soft: 0 1px 2px hsl(220 30% 12% / 0.04), 0 8px 30px hsl(220 30% 12% / 0.06);
+    --shadow-elegant: 0 4px 14px hsl(220 30% 12% / 0.06), 0 24px 60px -20px hsl(220 30% 12% / 0.18);
+    --shadow-hover: 0 10px 30px hsl(220 30% 12% / 0.1), 0 30px 80px -20px hsl(220 30% 12% / 0.25);
+    --shadow-gold: 0 10px 40px -10px hsl(36 55% 52% / 0.45);
 
     /* Motion */
     --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
-    --transition-smooth: color 0.25s var(--ease-out-expo), background-color 0.25s var(--ease-out-expo),
-      border-color 0.25s var(--ease-out-expo), opacity 0.25s var(--ease-out-expo);
+    --transition-smooth: all 0.5s var(--ease-out-expo);
   }
 }
 
@@ -79,10 +79,10 @@
 
   body {
     @apply bg-background text-foreground font-body antialiased;
-    font-feature-settings: "lnum", "pnum";
+    font-feature-settings: "ss01", "cv11";
   }
 
-  /* Títulos firmes: Raleway 400, tracking apertado, números alinhados */
+  /* Modern type scale — Raleway driven */
   h1,
   h2,
   h3,
@@ -90,19 +90,7 @@
   h5,
   h6 {
     @apply font-heading tracking-tight;
-    font-weight: 400;
-    font-feature-settings: "lnum";
-  }
-
-  /* Foco visível em todos os elementos interativos (teclado) */
-  a:focus-visible,
-  button:focus-visible,
-  input:focus-visible,
-  select:focus-visible,
-  textarea:focus-visible,
-  [tabindex]:focus-visible {
-    outline: 2px solid hsl(var(--accent));
-    outline-offset: 3px;
+    font-weight: 300;
   }
 
   ::selection {
@@ -124,7 +112,9 @@
     transition: var(--transition-smooth);
   }
   .card-elegant:hover {
-    border-color: hsl(var(--primary) / 0.3);
+    box-shadow: var(--shadow-hover);
+    transform: translateY(-4px);
+    border-color: hsl(var(--accent) / 0.35);
   }
 
   .glass {
@@ -134,40 +124,39 @@
     border: 1px solid hsl(0 0% 100% / 0.55);
   }
 
-  /* Antigo cartão com borda em gradiente: agora uma linha fina neutra */
   .gradient-border {
     position: relative;
     border-radius: var(--radius);
     background: hsl(var(--card));
-    border: 1px solid hsl(var(--border));
+  }
+  .gradient-border::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    padding: 1px;
+    border-radius: inherit;
+    background: var(--gradient-border);
+    -webkit-mask:
+      linear-gradient(#000 0 0) content-box,
+      linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    pointer-events: none;
   }
 
   /* Buttons (.btn-primary = .btn-gold + gap e estado disabled, definidos mais abaixo) */
   .btn-gold,
   .btn-primary {
-    @apply inline-flex items-center justify-center font-medium px-6 py-3 text-sm;
-    border-radius: 2px;
-    background: hsl(var(--primary));
-    color: hsl(var(--primary-foreground));
-    border: 1px solid hsl(var(--primary));
+    @apply inline-flex items-center justify-center font-medium px-7 py-3 rounded-full text-sm tracking-wide;
+    background: var(--gradient-gold);
+    color: hsl(var(--gold-foreground));
     transition: var(--transition-smooth);
+    box-shadow: var(--shadow-gold);
   }
   .btn-gold:hover,
   .btn-primary:hover {
-    background: hsl(220 45% 20%);
-    border-color: hsl(220 45% 20%);
-  }
-  /* Em fundo escuro o botão principal inverte para claro */
-  .on-dark .btn-gold,
-  .on-dark .btn-primary {
-    background: hsl(var(--primary-foreground));
-    color: hsl(var(--primary));
-    border-color: hsl(var(--primary-foreground));
-  }
-  .on-dark .btn-gold:hover,
-  .on-dark .btn-primary:hover {
-    background: hsl(var(--accent));
-    border-color: hsl(var(--accent));
+    transform: translateY(-2px);
+    box-shadow: 0 16px 50px -10px hsl(36 55% 52% / 0.55);
   }
 
   /* Layout */
@@ -176,37 +165,29 @@
   }
 
   .section-title {
-    @apply text-3xl md:text-4xl lg:text-5xl font-heading text-primary mb-5;
-    font-weight: 400;
-    letter-spacing: -0.025em;
-    line-height: 1.1;
+    @apply text-4xl md:text-5xl lg:text-6xl font-heading text-primary mb-5 tracking-tight;
+    font-weight: 300;
+    letter-spacing: -0.02em;
   }
 
   .eyebrow {
-    @apply inline-flex items-center gap-3 text-[13px] font-medium text-muted-foreground;
-    letter-spacing: 0.01em;
-    /* Em grelhas, fica no topo da célula (alinhada ao título), em vez de esticar e centrar */
-    align-self: start;
+    @apply inline-flex items-center gap-2 text-xs uppercase tracking-[0.25em] text-accent font-medium;
   }
   .eyebrow::before {
     content: "";
-    width: 20px;
+    width: 28px;
     height: 1px;
     background: hsl(var(--accent));
     display: inline-block;
   }
-  .on-dark .eyebrow {
-    color: hsl(var(--primary-foreground) / 0.65);
-  }
 
-  /* Antigo destaque em itálico serif: agora texto normal (mantido por compatibilidade) */
   .serif-accent {
-    font-style: normal;
+    @apply font-heading italic;
+    font-family: "Playfair Display", serif;
   }
 
   /* Animated grain overlay */
   .grain::after {
-    display: none;
     content: "";
     position: absolute;
     inset: 0;
@@ -227,7 +208,7 @@
     }
   }
   .float-slow {
-    animation: none;
+    animation: float-slow 11s ease-in-out infinite;
   }
 
   /* Subtle reveal underline */
@@ -244,7 +225,7 @@
     background: currentColor;
     transform: scaleX(0);
     transform-origin: right;
-    transition: transform 0.35s var(--ease-out-expo);
+    transition: transform 0.5s var(--ease-out-expo);
   }
   .link-underline:hover::after {
     transform: scaleX(1);
@@ -287,12 +268,11 @@
  * --------------------------------------------------------------- */
 @layer components {
   .field-input {
-    @apply w-full bg-card border border-input px-4 py-3 text-[0.9375rem] text-foreground outline-none transition-colors;
-    border-radius: 2px;
+    @apply w-full bg-card border border-input rounded-md px-4 py-3 text-[0.9375rem] text-foreground outline-none transition-colors;
   }
   .field-input:focus {
-    border-color: hsl(var(--primary));
-    box-shadow: 0 0 0 1px hsl(var(--primary));
+    @apply border-accent;
+    box-shadow: 0 0 0 3px hsl(var(--accent) / 0.15);
   }
 
   .btn-primary {
@@ -305,25 +285,17 @@
   }
 
   .btn-outline {
-    @apply inline-flex items-center justify-center gap-2 px-6 py-3 text-sm font-medium bg-transparent text-primary;
-    border: 1px solid hsl(var(--primary) / 0.3);
-    border-radius: 2px;
+    @apply inline-flex items-center justify-center gap-2 px-7 py-3 rounded-full text-sm font-medium tracking-wide border border-accent text-accent bg-transparent;
     transition: var(--transition-smooth);
   }
   .btn-outline:hover {
-    border-color: hsl(var(--primary));
-    background: hsl(var(--primary) / 0.04);
-  }
-  .on-dark .btn-outline {
-    color: hsl(var(--primary-foreground));
-    border-color: hsl(var(--primary-foreground) / 0.4);
+    @apply bg-accent text-accent-foreground;
   }
 
   .num-index {
+    font-family: "Cinzel", serif;
     font-size: 0.8125rem;
-    font-weight: 500;
-    font-variant-numeric: tabular-nums;
-    letter-spacing: 0.02em;
+    letter-spacing: 0.18em;
     @apply text-accent;
   }
 }
