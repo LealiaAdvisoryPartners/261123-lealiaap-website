@@ -7,7 +7,7 @@ import { ThankYouCard } from "@/components/lealia/ThankYouCard";
 import { UpgradeCheckout } from "@/components/lealia/checkout/UpgradeCheckout";
 import { SampleReport } from "@/components/lealia/SampleReport";
 import { ContactCTA } from "@/components/ContactCTA";
-import { FloatingOrb } from "@/components/PageHero";
+import { FloatingOrb, PageHero } from "@/components/PageHero";
 import { AccentTitle } from "@/components/AccentTitle";
 import { buildPath } from "@/lib/routing";
 import { calcularValuation, type ValuationResult } from "@core/valuation";
@@ -81,28 +81,34 @@ export function AvaliacaoTool() {
   return (
     <div>
       {/* Topo */}
-      <section className="relative overflow-hidden" style={{ background: "var(--gradient-hero)" }}>
-        <FloatingOrb className="-top-32 -right-24 w-[460px] h-[460px]" alpha="0.16" />
-        <div className="relative mx-auto max-w-7xl px-4 py-20 sm:px-6 md:py-28 lg:px-8">
-          <span className="eyebrow">{landing.hero.eyebrow}</span>
-          <h1 className="section-title mt-6 max-w-4xl text-4xl leading-[1.08] md:text-6xl lg:text-7xl">
-            {landing.hero.title}
-            <span className="serif-accent text-accent">{landing.hero.titleAccent}</span>
-          </h1>
-          <p className="mt-8 max-w-2xl text-base leading-relaxed font-light text-muted-foreground md:text-lg">
-            {landing.hero.lead}
-          </p>
-          <div className="mt-10 flex flex-wrap gap-4">
-            <Link className="btn-primary inline-flex items-center" to={contactPath}>
-              {landing.hero.ctaPrimary}
-              <ArrowRight aria-hidden className="ml-2 h-4 w-4" />
-            </Link>
-            <button className="btn-outline" onClick={() => scrollTo(formRef)}>
-              {landing.hero.ctaSecondary}
-            </button>
-          </div>
+      {/* Topo: o mesmo hero animado das outras páginas institucionais */}
+      <PageHero
+        eyebrow={landing.hero.eyebrow}
+        title={landing.hero.title.trim()}
+        parallax={120}
+        fade
+        titleMargin="mb-5"
+        orbs={
+          <>
+            <FloatingOrb className="-top-32 -right-32 w-[480px] h-[480px]" alpha="0.18" />
+            <FloatingOrb className="-bottom-40 -left-32 w-[420px] h-[420px]" color="primary" alpha="0.10" animationDelay="3s" />
+          </>
+        }
+      >
+        <p className="font-heading italic font-light text-2xl md:text-3xl text-accent leading-snug max-w-3xl">
+          {landing.hero.titleAccent}
+        </p>
+        <p className="mt-6 max-w-2xl text-lg md:text-xl leading-relaxed font-light text-muted-foreground">{landing.hero.lead}</p>
+        <div className="mt-10 flex flex-wrap gap-4">
+          <Link className="btn-primary inline-flex items-center" to={contactPath}>
+            {landing.hero.ctaPrimary}
+            <ArrowRight aria-hidden className="ml-2 h-4 w-4" />
+          </Link>
+          <button className="btn-outline" onClick={() => scrollTo(formRef)}>
+            {landing.hero.ctaSecondary}
+          </button>
         </div>
-      </section>
+      </PageHero>
 
       {/* Duas formas de começar */}
       <section aria-labelledby="valuation-paths" className="mx-auto max-w-7xl px-4 py-20 sm:px-6 md:py-28 lg:px-8">
@@ -217,23 +223,17 @@ export function AvaliacaoTool() {
         </motion.div>
       </section>
 
-      {/* Relatório preliminar online: passos e formulário */}
+      {/* Relatório preliminar online: uma coluna, título curto e o questionário num cartão */}
       <section ref={formRef} className="scroll-mt-24 border-y border-border bg-secondary/50">
-        <div className="mx-auto max-w-7xl px-4 py-20 sm:px-6 md:py-28 lg:px-8">
-          <div className="mx-auto max-w-3xl text-center">
+        <div className="mx-auto max-w-3xl px-4 py-20 sm:px-6 md:py-28 lg:px-8">
+          <div className="text-center">
             <p className="eyebrow justify-center">{landing.online.eyebrow}</p>
             <h2 className="section-title mt-5 text-3xl md:text-5xl">{landing.online.heading}</h2>
-            <p className="mt-6 text-base font-light leading-relaxed text-muted-foreground md:text-lg">{landing.online.lead}</p>
+            <p className="mx-auto mt-6 max-w-xl text-base font-light leading-relaxed text-muted-foreground md:text-lg">
+              {landing.online.lead}
+            </p>
           </div>
-          <ol className="mx-auto mt-12 grid max-w-5xl gap-4 md:grid-cols-3">
-            {copy.howItWorks.steps.map((s) => (
-              <li key={s.n} className="rounded-xl border border-border bg-background/70 p-5">
-                <span className="num-index">{s.n}</span>
-                <p className="mt-2 font-heading text-lg text-primary">{s.t}</p>
-              </li>
-            ))}
-          </ol>
-          <div className="mt-16">
+          <div className="mt-12 rounded-2xl border border-border bg-background p-6 shadow-[var(--shadow-elegant)] sm:p-8 md:p-10">
             <ValuationForm onSubmit={handleSubmit} />
           </div>
         </div>

@@ -2,7 +2,7 @@ import type { Language } from "@/contexts/language-context";
 
 /**
  * Perfil de cada sócio na página Equipa. Os dois têm exatamente a mesma estrutura
- * (2 números, 4 marcos, 2 selos, 1 transação marcante) para a página ficar equilibrada.
+ * (texto na primeira pessoa, 2 números, 4 marcos, 1 transação marcante) para a página ficar equilibrada.
  * Tudo o que está entre [ ] é placeholder e aparece tracejado na página até ser preenchido.
  */
 export type PartnerProfile = {
@@ -12,8 +12,6 @@ export type PartnerProfile = {
   stats: { value: string; label: string }[];
   /** Quatro marcos, do mais antigo para o mais recente. */
   timeline: { period: string; org: string; role: string }[];
-  /** Dois selos de formação. */
-  education: { degree: string; school: string }[];
   /** Transação marcante: sem setor nem nomes de empresas. */
   deal: { meta: string; challenge: string; outcome: string };
 };
@@ -22,7 +20,6 @@ export type TeamProfileCopy = {
   /** Etiqueta acima do texto na primeira pessoa. */
   statementLabel: string;
   pathEyebrow: string;
-  educationLabel: string;
   dealTitle: string;
   dealEyebrow: string;
   dealChallenge: string;
@@ -33,7 +30,6 @@ export type TeamProfileCopy = {
 const pt: TeamProfileCopy = {
   statementLabel: "Nas minhas palavras",
   pathEyebrow: "Percurso",
-  educationLabel: "Formação",
   dealEyebrow: "Transação marcante",
   dealTitle: "Uma operação que define cada sócio",
   dealChallenge: "O desafio",
@@ -46,14 +42,10 @@ const pt: TeamProfileCopy = {
         { value: "[X]", label: "países" },
       ],
       timeline: [
-        { period: "[ano]", org: "Deloitte Portugal", role: "Financial Advisory" },
+        { period: "[ano]", org: "Deloitte Portugal", role: "Financial Advisory: due diligence financeira, com especialização nos setores da saúde e da indústria" },
         { period: "[ano]", org: "PwC España", role: "Transaction Services: due diligence financeira em vários setores e geografias" },
         { period: "[ano]", org: "Veonet e Affidea", role: "Crescimento inorgânico de plataformas apoiadas por private equity, da originação ao pós-closing" },
-        { period: "[ano]", org: "Lealia Advisory Partners", role: "Fundador e Managing Partner" },
-      ],
-      education: [
-        { degree: "Mestrado em Finanças", school: "Católica Lisbon School of Business & Economics" },
-        { degree: "Licenciatura em Gestão", school: "ISEG – Lisbon School of Economics and Management" },
+        { period: "[ano]", org: "Lealia Advisory Partners", role: "Fundador e Managing Partner. Conduz pessoalmente cada mandato, da primeira conversa ao fecho, ao lado de empresários que querem vender, comprar ou crescer" },
       ],
       deal: {
         meta: "[País] · [dimensão, ex.: 50–100 M€] · [ano]",
@@ -68,14 +60,10 @@ const pt: TeamProfileCopy = {
         { value: "[X]", label: "países" },
       ],
       timeline: [
-        { period: "[ano]", org: "Philip Morris International", role: "Financial Planning & Analysis" },
+        { period: "[ano]", org: "Philip Morris International", role: "Financial Planning & Analysis em 5 mercados europeus, a acompanhar o crescimento do IQOS" },
         { period: "[ano]", org: "Grupo Infraventus", role: "Modelização, avaliação e transações de projetos solares e de armazenamento (BESS)" },
-        { period: "[ano]", org: "Consultor independente", role: "Modelos de avaliação e materiais de investimento para projetos imobiliários" },
-        { period: "[ano]", org: "Lealia Advisory Partners", role: "Fundador e Managing Partner" },
-      ],
-      education: [
-        { degree: "Licenciatura em Economia", school: "ISEG – Lisbon School of Economics and Management" },
-        { degree: "[Formação ou certificação]", school: "[Instituição]" },
+        { period: "[ano]", org: "Consultor independente", role: "Modelos de avaliação e materiais de investimento para projetos imobiliários e de negócio" },
+        { period: "[ano]", org: "Lealia Advisory Partners", role: "Fundador e Managing Partner. Conduz pessoalmente cada mandato, da primeira conversa ao fecho, ao lado de empresários que querem vender, comprar ou crescer" },
       ],
       deal: {
         meta: "[País] · [dimensão, ex.: 50–100 M€] · [ano]",
@@ -89,7 +77,6 @@ const pt: TeamProfileCopy = {
 const en: TeamProfileCopy = {
   statementLabel: "In my own words",
   pathEyebrow: "Background",
-  educationLabel: "Education",
   dealEyebrow: "Landmark deal",
   dealTitle: "One deal that defines each partner",
   dealChallenge: "The challenge",
@@ -102,14 +89,10 @@ const en: TeamProfileCopy = {
         { value: "[X]", label: "countries" },
       ],
       timeline: [
-        { period: "[year]", org: "Deloitte Portugal", role: "Financial Advisory" },
+        { period: "[year]", org: "Deloitte Portugal", role: "Financial Advisory: financial due diligence, specialising in healthcare and industrials" },
         { period: "[year]", org: "PwC España", role: "Transaction Services: financial due diligence across sectors and geographies" },
         { period: "[year]", org: "Veonet and Affidea", role: "Inorganic growth for PE-backed platforms, from sourcing to post-closing" },
-        { period: "[year]", org: "Lealia Advisory Partners", role: "Founder and Managing Partner" },
-      ],
-      education: [
-        { degree: "Master's in Finance", school: "Católica Lisbon School of Business & Economics" },
-        { degree: "Bachelor's in Management", school: "ISEG – Lisbon School of Economics and Management" },
+        { period: "[year]", org: "Lealia Advisory Partners", role: "Founder and Managing Partner. Personally leads every mandate, from the first conversation to closing, alongside business owners looking to sell, buy or grow" },
       ],
       deal: {
         meta: "[Country] · [size, e.g. €50–100M] · [year]",
@@ -124,14 +107,10 @@ const en: TeamProfileCopy = {
         { value: "[X]", label: "countries" },
       ],
       timeline: [
-        { period: "[year]", org: "Philip Morris International", role: "Financial Planning & Analysis" },
+        { period: "[year]", org: "Philip Morris International", role: "Financial Planning & Analysis across 5 European markets, supporting the growth of IQOS" },
         { period: "[year]", org: "Infraventus Group", role: "Modelling, valuation and transactions for solar and storage (BESS) projects" },
-        { period: "[year]", org: "Independent consultant", role: "Valuation models and investment materials for real estate projects" },
-        { period: "[year]", org: "Lealia Advisory Partners", role: "Founder and Managing Partner" },
-      ],
-      education: [
-        { degree: "Bachelor's in Economics", school: "ISEG – Lisbon School of Economics and Management" },
-        { degree: "[Degree or certification]", school: "[Institution]" },
+        { period: "[year]", org: "Independent consultant", role: "Valuation models and investment materials for real estate and business projects" },
+        { period: "[year]", org: "Lealia Advisory Partners", role: "Founder and Managing Partner. Personally leads every mandate, from the first conversation to closing, alongside business owners looking to sell, buy or grow" },
       ],
       deal: {
         meta: "[Country] · [size, e.g. €50–100M] · [year]",
@@ -145,7 +124,6 @@ const en: TeamProfileCopy = {
 const es: TeamProfileCopy = {
   statementLabel: "En mis palabras",
   pathEyebrow: "Trayectoria",
-  educationLabel: "Formación",
   dealEyebrow: "Transacción destacada",
   dealTitle: "Una operación que define a cada socio",
   dealChallenge: "El reto",
@@ -158,14 +136,10 @@ const es: TeamProfileCopy = {
         { value: "[X]", label: "países" },
       ],
       timeline: [
-        { period: "[año]", org: "Deloitte Portugal", role: "Financial Advisory" },
+        { period: "[año]", org: "Deloitte Portugal", role: "Financial Advisory: due diligence financiera, especializado en los sectores de salud e industria" },
         { period: "[año]", org: "PwC España", role: "Transaction Services: due diligence financiera en varios sectores y geografías" },
         { period: "[año]", org: "Veonet y Affidea", role: "Crecimiento inorgánico de plataformas participadas por private equity, de la originación al post-cierre" },
-        { period: "[año]", org: "Lealia Advisory Partners", role: "Fundador y Managing Partner" },
-      ],
-      education: [
-        { degree: "Máster en Finanzas", school: "Católica Lisbon School of Business & Economics" },
-        { degree: "Licenciatura en Gestión", school: "ISEG – Lisbon School of Economics and Management" },
+        { period: "[año]", org: "Lealia Advisory Partners", role: "Fundador y Managing Partner. Dirige personalmente cada mandato, de la primera conversación al cierre, junto a empresarios que quieren vender, comprar o crecer" },
       ],
       deal: {
         meta: "[País] · [tamaño, ej.: 50–100 M€] · [año]",
@@ -180,14 +154,10 @@ const es: TeamProfileCopy = {
         { value: "[X]", label: "países" },
       ],
       timeline: [
-        { period: "[año]", org: "Philip Morris International", role: "Financial Planning & Analysis" },
+        { period: "[año]", org: "Philip Morris International", role: "Financial Planning & Analysis en 5 mercados europeos, acompañando el crecimiento de IQOS" },
         { period: "[año]", org: "Grupo Infraventus", role: "Modelización, valoración y transacciones de proyectos solares y de almacenamiento (BESS)" },
-        { period: "[año]", org: "Consultor independiente", role: "Modelos de valoración y materiales de inversión para proyectos inmobiliarios" },
-        { period: "[año]", org: "Lealia Advisory Partners", role: "Fundador y Managing Partner" },
-      ],
-      education: [
-        { degree: "Licenciatura en Economía", school: "ISEG – Lisbon School of Economics and Management" },
-        { degree: "[Formación o certificación]", school: "[Institución]" },
+        { period: "[año]", org: "Consultor independiente", role: "Modelos de valoración y materiales de inversión para proyectos inmobiliarios y de negocio" },
+        { period: "[año]", org: "Lealia Advisory Partners", role: "Fundador y Managing Partner. Dirige personalmente cada mandato, de la primera conversación al cierre, junto a empresarios que quieren vender, comprar o crecer" },
       ],
       deal: {
         meta: "[País] · [tamaño, ej.: 50–100 M€] · [año]",

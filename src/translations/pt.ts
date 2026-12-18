@@ -245,7 +245,7 @@ export const pt = {
     "A nossa equipa combina conhecimento de mercado, rigor analítico e um compromisso genuíno com o sucesso dos nossos clientes. Os nossos fundadores e Managing Partners adotam uma abordagem prática e próxima em todos os mandatos, colocando ao serviço de cada projeto a sua experiência em assessoria de M&A, consultoria estratégica e eficiência operacional.",
   "teampage.role": "Managing Partner",
   "teampage.bio1.p1":
-    "Profissional de M&A com cerca de 10 anos de experiência a liderar transações transfronteiriças na Europa.",
+    "Profissional de M&A com mais de 10 anos de experiência direta em transações. Liderou a expansão inorgânica de dois grupos líderes de mercado na Europa e na Península Ibérica.",
   "teampage.bio2.p1":
     "Profissional de finanças e M&A com experiência em investimentos e transações transfronteiriças no setor das energias renováveis na Europa e América Latina.",
   "teampage.cta": "Pronto para Trabalharmos Juntos?",

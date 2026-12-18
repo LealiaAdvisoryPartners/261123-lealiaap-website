@@ -1,5 +1,5 @@
 import { motion } from "framer-motion";
-import { Mail, Linkedin, GraduationCap } from "lucide-react";
+import { Mail, Linkedin } from "lucide-react";
 import { useLanguage } from "@/contexts/LanguageContext";
 import SEOHead from "@/components/SEOHead";
 import { PageHero, FloatingOrb } from "@/components/PageHero";
@@ -58,7 +58,6 @@ const Team = () => {
   const showStats = showContent(...all.flatMap((p) => p.stats.map((s) => s.value)));
   const showYears = showContent(...all.flatMap((p) => p.timeline.map((s) => s.period)));
   const showDeals = showContent(...all.flatMap((p) => [p.deal.meta, p.deal.challenge, p.deal.outcome]));
-  const education = (p: (typeof all)[number]) => p.education.filter((e) => showContent(e.degree, e.school));
 
   // Os dois perfis partilham as mesmas linhas (CSS subgrid): cada bloco começa à mesma altura nos dois,
   // mesmo que um nome ou uma apresentação ocupe mais linhas. 4 blocos fixos + os opcionais.
@@ -140,11 +139,11 @@ const Team = () => {
                 </dl>
               )}
 
-              {/* Percurso e formação, compactos */}
-              <div className="mt-10 grid grid-cols-1 gap-8 border-t border-border/60 pt-8 lg:grid-cols-5">
-                <div className="lg:col-span-3">
+              {/* Percurso, compacto */}
+              <div className="mt-10 border-t border-border/60 pt-8">
+                <div>
                   <p className={`${label} text-muted-foreground`}>{profile.pathEyebrow}</p>
-                  <ol className="mt-4 space-y-3">
+                  <ol className="mt-4 space-y-4">
                     {p.profile.timeline.map((step, i) => (
                       <li key={step.org} className="flex gap-3">
                         <span
@@ -163,24 +162,6 @@ const Team = () => {
                       </li>
                     ))}
                   </ol>
-                </div>
-                <div className="lg:col-span-2">
-                  <p className={`${label} text-muted-foreground`}>{profile.educationLabel}</p>
-                  <ul className="mt-4 space-y-3">
-                    {education(p.profile).map((e) => (
-                      <li key={e.degree} className="flex gap-3 text-sm leading-snug">
-                        <GraduationCap aria-hidden="true" className="mt-0.5 h-4 w-4 shrink-0 text-accent" />
-                        <span>
-                          <span className="block font-heading text-primary">
-                            <PendingText text={e.degree} />
-                          </span>
-                          <span className="block font-light text-muted-foreground">
-                            <PendingText text={e.school} />
-                          </span>
-                        </span>
-                      </li>
-                    ))}
-                  </ul>
                 </div>
               </div>
 

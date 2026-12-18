@@ -1,10 +1,6 @@
 import type { Language } from "@/contexts/language-context";
 
 export type PageCopy = {
-  /** Passos do relatório preliminar online (só o número e o título aparecem na página). */
-  howItWorks: {
-    steps: { n: string; t: string }[];
-  };
   loading: string;
   sampleSection: {
     eyebrow: string;
@@ -42,13 +38,6 @@ export type PageCopy = {
 
 export const pageCopy: Record<Language, PageCopy> = {
   pt: {
-    howItWorks: {
-      steps: [
-        { n: "01", t: "Responda ao questionário: sete passos, 5 minutos" },
-        { n: "02", t: "Receba o relatório preliminar por email" },
-        { n: "03", t: "Se quiser, peça o relatório completo" },
-      ],
-    },
     loading: "A registar a sua submissão…",
     sampleSection: {
       eyebrow: "Relatório completo",
@@ -145,13 +134,6 @@ export const pageCopy: Record<Language, PageCopy> = {
     },
   },
   en: {
-    howItWorks: {
-      steps: [
-        { n: "01", t: "Answer the questionnaire: seven steps, 5 minutes" },
-        { n: "02", t: "Receive the preliminary report by email" },
-        { n: "03", t: "If you wish, request the full report" },
-      ],
-    },
     loading: "Registering your submission…",
     sampleSection: {
       eyebrow: "Full report",
@@ -248,13 +230,6 @@ export const pageCopy: Record<Language, PageCopy> = {
     },
   },
   es: {
-    howItWorks: {
-      steps: [
-        { n: "01", t: "Responda al cuestionario: siete pasos, 5 minutos" },
-        { n: "02", t: "Reciba el informe preliminar por correo" },
-        { n: "03", t: "Si lo desea, pida el informe completo" },
-      ],
-    },
     loading: "Registrando su envío…",
     sampleSection: {
       eyebrow: "Informe completo",

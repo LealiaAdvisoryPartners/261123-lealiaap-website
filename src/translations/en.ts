@@ -244,7 +244,7 @@ export const en = {
     "Our team combines market knowledge, analytical rigor, and a genuine commitment to client success. Our founders and managing partners have a hands-on approach to consulting and take their experience in M&A advisory, strategy consulting, and operational improvement to every engagement.",
   "teampage.role": "Managing Partner",
   "teampage.bio1.p1":
-    "Ricardo is an M&A professional with around 10 years of experience leading cross-border transactions across Europe.",
+    "M&A professional with more than 10 years of hands-on transaction experience. Led the inorganic expansion of two market-leading groups in Europe and Iberia.",
   "teampage.bio2.p1":
     "Duarte Rocha Pereira is a finance and M&A professional with experience supporting cross-border investments and transactions within the renewable energy sector across Europe and Latin America.",
   "teampage.cta": "Ready to Work Together?",
