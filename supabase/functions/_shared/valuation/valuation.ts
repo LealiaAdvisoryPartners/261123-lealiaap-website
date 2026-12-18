@@ -345,16 +345,9 @@ export type ValuationResult =
 // no perímetro da transação.
 export const TAXA_RENDA_IMPLICITA = 0.055;
 
-// Limiares mínimos abaixo dos quais o método de múltiplo de EBITDA não é fiável.
-export const FATURACAO_MINIMA = 50_000;
-export const EBITDA_MINIMO = 10_000;
-
-export const EBITDA_NEGATIVO_MSG =
-  "Com um EBITDA normalizado muito reduzido, negativo ou nulo, o método de múltiplo de EBITDA não permite uma estimativa fiável. Isto não significa que a sua empresa não tenha valor, mas sim que pode ser mais adequado avaliar por múltiplo de faturação ou potencial de recuperação. Agende uma reunião gratuita para analisarmos o seu caso em detalhe.";
-
-export const FATURACAO_MINIMA_MSG =
-  "Com uma faturação anual abaixo de 50.000 €, o método de múltiplo de EBITDA não permite uma estimativa fiável. Isto não significa que a sua empresa não tenha valor: fale connosco para analisarmos a situação específica e ajudarmos com um processo de avaliação personalizado.";
-
+// Regra única para haver relatório preliminar (decisão de 2026-12-18): o Equity Value do
+// cenário Base tem de ser positivo. Saíram os mínimos de faturação (50.000 €) e de EBITDA
+// (10.000 €), e um EBITDA nulo ou negativo já não bloqueia se a caixa tornar o equity positivo.
 export const EQUITY_NEGATIVO_MSG =
   "Com o nível atual de endividamento face ao valor estimado da operação, não é possível apresentar uma avaliação indicativa fiável. Isto não significa que a sua empresa não tenha valor: fale connosco para analisarmos a situação específica e ajudarmos com um processo de avaliação personalizado.";
 
@@ -428,14 +421,6 @@ export function calcularValuation(input: ValuationInput): ValuationResult {
   // O ajuste do imóvel entra ANTES do múltiplo: todo o cálculo a seguir usa este EBITDA.
   const ebitda_normalizado_final = ebitda_base + ajuste_ebitda_imovel;
 
-  if (input.faturacao_ano1 < FATURACAO_MINIMA) {
-    return { ok: false, motivo: FATURACAO_MINIMA_MSG };
-  }
-
-  if (ebitda_normalizado_final < EBITDA_MINIMO) {
-    return { ok: false, motivo: EBITDA_NEGATIVO_MSG };
-  }
-
   const anos = [
     { fat: input.faturacao_ano1, ebi: input.ebitda_ano1 },
     { fat: input.faturacao_ano2, ebi: input.ebitda_ano2 },
@@ -484,7 +469,8 @@ export function calcularValuation(input: ValuationInput): ValuationResult {
   const capex = input.capex_anual_recorrente ?? null;
   let ajuste_capex = 1.0;
   let capex_intensidade: number | null = null;
-  if (capex !== null && capex >= 0) {
+  // Sem faturação não há intensidade de capex (evita 0/0 = NaN agora que não há mínimo de faturação).
+  if (capex !== null && capex >= 0 && f > 0) {
     capex_intensidade = capex / f;
     // Até 4%: capex reduzido (prémio); 4%–10%: moderado (neutro); acima de 10%: elevado (desconto).
     ajuste_capex = capex_intensidade <= 0.04 ? 1.025 : capex_intensidade <= 0.1 ? 1.0 : 0.95;
@@ -509,8 +495,13 @@ export function calcularValuation(input: ValuationInput): ValuationResult {
 
   // O EV é a estimativa indicativa: arredondado ao milhar. Há um só EV base (o do
   // cenário Base), usado no bridge, nos cenários e no resumo.
-  const ev_min = roundToThousand(ebitda_normalizado_final * multiplo_ajustado_min);
-  const ev_max = roundToThousand(ebitda_normalizado_final * multiplo_ajustado_max);
+  // Com EBITDA negativo, o múltiplo mais alto dá o EV mais baixo: o intervalo e os cenários
+  // usam o múltiplo que produz o valor mais baixo (conservador) e o mais alto (otimista).
+  const ebitda_negativo = ebitda_normalizado_final < 0;
+  const multiplo_conservador = ebitda_negativo ? multiplo_ajustado_max : multiplo_ajustado_min;
+  const multiplo_otimista = ebitda_negativo ? multiplo_ajustado_min : multiplo_ajustado_max;
+  const ev_min = roundToThousand(ebitda_normalizado_final * multiplo_conservador);
+  const ev_max = roundToThousand(ebitda_normalizado_final * multiplo_otimista);
   const ev_medio = roundToThousand(ebitda_normalizado_final * multiplo_ajustado_medio);
 
   const divida_financeira = input.divida_financeira ?? 0;
@@ -525,16 +516,16 @@ export function calcularValuation(input: ValuationInput): ValuationResult {
   const equity_max = equityDe(ev_max);
   const equity_medio = equityDe(ev_medio);
 
-  // Equity value mínimo negativo: a estrutura de capital não permite uma
-  // estimativa fiável por múltiplo de EBITDA.
-  if (equity_min < 0) {
+  // Só não há relatório se o Equity Value do cenário Base não for positivo. O cenário
+  // conservador pode ficar negativo: o relatório mostra-o tal como é.
+  if (!(equity_medio > 0)) {
     return { ok: false, motivo: EQUITY_NEGATIVO_MSG };
   }
 
   const cenarios: Cenario[] = [
     {
       nome: "Conservador",
-      multiplo: multiplo_ajustado_min,
+      multiplo: multiplo_conservador,
       ev: ev_min,
       equity: equityDe(ev_min),
       pressuposto:
@@ -549,7 +540,7 @@ export function calcularValuation(input: ValuationInput): ValuationResult {
     },
     {
       nome: "Otimista",
-      multiplo: multiplo_ajustado_max,
+      multiplo: multiplo_otimista,
       ev: ev_max,
       equity: equityDe(ev_max),
       pressuposto:
