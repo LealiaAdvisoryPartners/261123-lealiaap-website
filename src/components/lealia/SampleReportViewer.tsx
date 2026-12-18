@@ -46,12 +46,12 @@ export function SampleReportViewer({ open, onClose }: Props) {
           <p className="mt-1 text-xs font-light text-muted-foreground">{c.note}</p>
         </div>
         <div className="flex items-center gap-4">
-          <div className="flex items-center gap-1 rounded-full border border-border p-1">
+          <div className="flex items-center gap-1 rounded-sm border border-border p-1">
             {(Object.keys(PDFS) as Language[]).map((l) => (
               <button
                 key={l}
                 onClick={() => setDocLang(l)}
-                className={`rounded-full px-4 py-1.5 text-xs tracking-widest transition-colors ${
+                className={`rounded-sm px-4 py-1.5 text-xs tracking-widest transition-colors ${
                   l === docLang
                     ? "bg-accent text-accent-foreground"
                     : "text-muted-foreground hover:text-foreground"

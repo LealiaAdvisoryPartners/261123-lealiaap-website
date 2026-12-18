@@ -50,10 +50,14 @@ export default {
           foreground: "hsl(var(--card-foreground))",
         },
       },
+      // Cantos discretos em todo o site: os arredondamentos grandes passam a 4–8px
       borderRadius: {
         lg: "var(--radius)",
-        md: "calc(var(--radius) - 2px)",
-        sm: "calc(var(--radius) - 4px)",
+        md: "calc(var(--radius) - 1px)",
+        sm: "2px",
+        xl: "4px",
+        "2xl": "6px",
+        "3xl": "8px",
       },
       keyframes: {
         "accordion-down": {
