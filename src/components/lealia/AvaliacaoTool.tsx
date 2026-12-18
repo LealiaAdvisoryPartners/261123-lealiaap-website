@@ -122,7 +122,7 @@ export function AvaliacaoTool() {
             className="on-dark relative flex flex-col overflow-hidden rounded-2xl p-8 md:p-10 lg:col-span-7"
             style={{ background: "var(--gradient-dark)" }}
           >
-            <span className="w-fit rounded-full border border-accent/60 px-3 py-1 text-[11px] uppercase tracking-[0.2em] text-accent">
+            <span className="w-fit rounded-sm border border-accent/60 px-3 py-1 text-[11px] uppercase tracking-[0.2em] text-accent">
               {landing.paths.bespoke.tag}
             </span>
             <h3 className="mt-6 font-heading text-3xl font-light text-primary-foreground md:text-4xl">
@@ -147,7 +147,7 @@ export function AvaliacaoTool() {
 
           {/* Online gratuito */}
           <motion.article {...reveal(0.12)} className="gradient-border flex flex-col p-8 md:p-10 lg:col-span-5">
-            <span className="w-fit rounded-full border border-border px-3 py-1 text-[11px] uppercase tracking-[0.2em] text-accent">
+            <span className="w-fit rounded-sm border border-border px-3 py-1 text-[11px] uppercase tracking-[0.2em] text-accent">
               {landing.paths.online.tag}
             </span>
             <h3 className="mt-6 font-heading text-3xl font-light text-primary md:text-4xl">{landing.paths.online.title}</h3>

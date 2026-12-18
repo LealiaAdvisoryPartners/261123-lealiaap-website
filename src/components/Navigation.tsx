@@ -18,7 +18,7 @@ const HOVER_CLOSE_DELAY = 160;
 
 const PLAIN_LINK = "text-sm tracking-wide font-body link-underline transition-colors hover:text-accent";
 const PILL_LINK =
-  "text-sm tracking-wide font-body transition-colors hover:text-accent border border-accent rounded-full px-3 py-1 bg-transparent whitespace-nowrap";
+  "text-sm tracking-wide font-body transition-colors hover:text-accent border border-accent rounded-sm px-3 py-1 bg-transparent whitespace-nowrap";
 
 const Navigation = () => {
   const [isOpen, setIsOpen] = useState(false);
