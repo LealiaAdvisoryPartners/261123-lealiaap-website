@@ -7,7 +7,6 @@ import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { PageHero, FloatingOrb } from "@/components/PageHero";
 import { AccentTitle } from "@/components/AccentTitle";
 import { ContactCTA } from "@/components/ContactCTA";
-import { PendingText, showContent } from "@/components/PendingText";
 import { aboutPageCopy } from "@/translations/about-page";
 
 /** Diferenciadores, por ordem: o rigor na execução vem primeiro. */
@@ -30,15 +29,12 @@ const reveal = (delay = 0) => ({
 });
 
 /**
- * Página Sobre. Ordem: topo curto → história (logo a abrir, como pedido) → números da Lealia →
- * porquê a Lealia → em que momento nos procuram → contacto.
- * A faixa de números e o ano de fundação têm placeholders: só aparecem em produção quando preenchidos.
+ * Página Sobre. Ordem: topo curto → história (logo a abrir) → porquê a Lealia →
+ * em que momento nos procuram → contacto.
  */
 const About = () => {
   const { t, language } = useLanguage();
   const copy = aboutPageCopy[language];
-  const showStats = showContent(...copy.stats.map((s) => s.value));
-  const showFounded = showContent(copy.story.founded);
 
   return (
     <>
@@ -67,11 +63,6 @@ const About = () => {
             <h2 id="about-story-title" className="section-title">
               <AccentTitle text={t("about.story.title")} />
             </h2>
-            {showFounded && (
-              <p className="mt-6 text-xs tracking-[0.2em] uppercase font-heading text-accent">
-                <PendingText text={copy.story.founded} />
-              </p>
-            )}
           </motion.div>
 
           {/* Três parágrafos curtos: o primeiro maior, como abertura */}
@@ -93,26 +84,6 @@ const About = () => {
           </motion.div>
         </div>
       </section>
-
-      {/* Números da Lealia (só em produção quando preenchidos) */}
-      {showStats && (
-        <section aria-label={t("about.title")} className="relative border-b border-border/60">
-          <dl className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 md:grid-cols-3 md:divide-x divide-border/60">
-            {copy.stats.map((s, index) => (
-              <motion.div
-                key={s.label}
-                {...reveal(index * 0.1)}
-                className="flex flex-col-reverse gap-3 py-10 md:py-14 md:px-10 first:md:pl-0 last:md:pr-0 border-b md:border-b-0 border-border/60 last:border-b-0"
-              >
-                <dt className="text-sm font-body font-light text-muted-foreground leading-relaxed max-w-xs">{s.label}</dt>
-                <dd className="font-heading font-light text-primary text-5xl md:text-[3.25rem] leading-none tracking-tight whitespace-nowrap">
-                  <PendingText text={s.value} />
-                </dd>
-              </motion.div>
-            ))}
-          </dl>
-        </section>
-      )}
 
       {/* Porquê a Lealia: diferenciadores sempre visíveis, cada um com a sua prova */}
       <section className="relative py-24 md:py-32">
